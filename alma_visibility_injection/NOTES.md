@@ -1,9 +1,9 @@
 # ALMA 2018.A.00023.S: visibility-plane injection test
 
 Status: both execution blocks (X10526, X10f75) imported from the raw ASDMs in scan batches, calibrated with the
-observatory's stored tables, self-calibrated, imaged. 6 of the queued cases finished before the run stopped
-(container restart, then a usage limit): base, and lines injected at FWHM 2/5/10 km/s depth 1e-4 at v=0,
-FWHM 5 km/s at v=-20 km/s, FWHM 5 km/s depth 2e-5. The case at v=+20 km/s and any later cases did not finish.
+observatory's stored tables, self-calibrated, imaged. All 8 queued cases finished: base, and lines injected at
+FWHM 2/5/10 km/s depth 1e-4 at v=0, FWHM 5 km/s at v=-20 and v=+20 km/s, FWHM 5 km/s at depths 5e-5 and 2e-5.
+(The v=+20 and depth 5e-5 cases were completed on 2026-12-15 after the earlier run stopped.)
 
 Checks
 - Checkpoint A: my whole-disc spectrum vs the archive QA3 cube: r = 0.997, slope 0.97, rms difference 5e-6.
@@ -19,6 +19,10 @@ Results (whole disc)
   10 km/s lines at high polynomial order). So the image-plane recovery table carries over.
 - At the phosphine frequency the 15 recipes give naive SNR -16 to +8; at line-free offsets of -20 and +20 km/s they give
   +1 to +15 and +1 to +18. Off-line positions show line-sized features as large as on-line ones: no detection.
+
+- Final two cases: v=+20 km/s gives response 0.151 (0.169 > 33 m), centre 20.00 km/s, FWHM 5.02; depth 5e-5 gives
+  0.151 (0.169), centre 0.00, FWHM 5.02. The response is linear in depth (2e-5, 5e-5, 1e-4 all ~0.15) and the same
+  at -20, 0 and +20 km/s, so it is a fixed property of the imaging, not of the line position or strength.
 
 Caveats: two antenna-baseline variants only;
 whether published abundances already correct for the 0.15 response was not checked.
