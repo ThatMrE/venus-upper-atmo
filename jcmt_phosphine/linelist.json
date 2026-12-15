@@ -9,42 +9,42 @@
    "v_rel_PH3_kms": 1945.62
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265242.7376,
    "log10I300": -5.7996,
    "Elow_cm": 260.6248,
    "v_rel_PH3_kms": 1911.18
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265250.0007,
    "log10I300": -6.8505,
    "Elow_cm": 410.1426,
    "v_rel_PH3_kms": 1903.02
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265257.1181,
    "log10I300": -5.2618,
    "Elow_cm": 260.6248,
    "v_rel_PH3_kms": 1895.03
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265281.9678,
    "log10I300": -6.4714,
    "Elow_cm": 306.9356,
    "v_rel_PH3_kms": 1867.12
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265347.1515,
    "log10I300": -7.1073,
    "Elow_cm": 989.0785,
    "v_rel_PH3_kms": 1793.92
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265347.1515,
    "log10I300": -7.1669,
    "Elow_cm": 989.0785,
@@ -58,7 +58,7 @@
    "v_rel_PH3_kms": 1701.27
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265452.752,
    "log10I300": -4.6477,
    "Elow_cm": 23.9333,
@@ -86,35 +86,35 @@
    "v_rel_PH3_kms": 1634.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265512.6348,
    "log10I300": -7.9938,
    "Elow_cm": 2415.329,
    "v_rel_PH3_kms": 1608.07
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265529.4678,
    "log10I300": -4.2218,
    "Elow_cm": 520.5487,
    "v_rel_PH3_kms": 1589.17
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265529.4679,
    "log10I300": -5.2525,
    "Elow_cm": 520.5487,
    "v_rel_PH3_kms": 1589.17
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265529.4679,
    "log10I300": -4.2218,
    "Elow_cm": 520.5487,
    "v_rel_PH3_kms": 1589.17
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265529.4679,
    "log10I300": -5.3032,
    "Elow_cm": 520.5487,
@@ -128,14 +128,14 @@
    "v_rel_PH3_kms": 1561.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265564.6731,
    "log10I300": -6.1685,
    "Elow_cm": 56.9519,
    "v_rel_PH3_kms": 1549.63
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265564.8334,
    "log10I300": -6.4948,
    "Elow_cm": 56.9519,
@@ -149,7 +149,7 @@
    "v_rel_PH3_kms": 1547.01
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265570.1722,
    "log10I300": -4.5029,
    "Elow_cm": 23.9294,
@@ -163,28 +163,28 @@
    "v_rel_PH3_kms": 1500.61
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265609.7544,
    "log10I300": -6.4702,
    "Elow_cm": 306.9356,
    "v_rel_PH3_kms": 1499.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265631.7389,
    "log10I300": -7.8082,
    "Elow_cm": 2299.7943,
    "v_rel_PH3_kms": 1474.31
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265637.3952,
    "log10I300": -6.5193,
    "Elow_cm": 418.9904,
    "v_rel_PH3_kms": 1467.96
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265639.1457,
    "log10I300": -5.1159,
    "Elow_cm": 293.0948,
@@ -198,161 +198,161 @@
    "v_rel_PH3_kms": 1465.5
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265639.6012,
    "log10I300": -7.688,
    "Elow_cm": 379.9846,
    "v_rel_PH3_kms": 1465.48
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265660.0272,
    "log10I300": -7.4129,
    "Elow_cm": 2170.9833,
    "v_rel_PH3_kms": 1442.54
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265691.6309,
    "log10I300": -6.4985,
    "Elow_cm": 123.4346,
    "v_rel_PH3_kms": 1407.05
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265717.2372,
    "log10I300": -6.9649,
    "Elow_cm": 245.2057,
    "v_rel_PH3_kms": 1378.29
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265721.362,
    "log10I300": -5.6236,
    "Elow_cm": 1289.8761,
    "v_rel_PH3_kms": 1373.66
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265724.7877,
    "log10I300": -6.9567,
    "Elow_cm": 1289.876,
    "v_rel_PH3_kms": 1369.81
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265754.6906,
    "log10I300": -7.0203,
    "Elow_cm": 1289.8761,
    "v_rel_PH3_kms": 1336.23
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265758.1163,
    "log10I300": -5.6235,
    "Elow_cm": 1289.876,
    "v_rel_PH3_kms": 1332.38
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265772.2405,
    "log10I300": -6.7081,
    "Elow_cm": 812.715,
    "v_rel_PH3_kms": 1316.52
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265772.2405,
    "log10I300": -6.7081,
    "Elow_cm": 812.715,
    "v_rel_PH3_kms": 1316.52
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265793.2337,
    "log10I300": -7.8106,
    "Elow_cm": 297.3314,
    "v_rel_PH3_kms": 1292.95
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265822.509,
    "log10I300": -7.2768,
    "Elow_cm": 438.9784,
    "v_rel_PH3_kms": 1260.07
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265822.9575,
    "log10I300": -7.2768,
    "Elow_cm": 438.9784,
    "v_rel_PH3_kms": 1259.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265861.3281,
    "log10I300": -5.6399,
    "Elow_cm": 148.5708,
    "v_rel_PH3_kms": 1216.47
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265869.7854,
    "log10I300": -8.0306,
    "Elow_cm": 117.9145,
    "v_rel_PH3_kms": 1206.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265904.9232,
    "log10I300": -6.1083,
    "Elow_cm": 148.5693,
    "v_rel_PH3_kms": 1167.51
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265931.1896,
    "log10I300": -7.9172,
    "Elow_cm": 392.4453,
    "v_rel_PH3_kms": 1138.01
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265953.1682,
    "log10I300": -4.9617,
    "Elow_cm": 946.9626,
    "v_rel_PH3_kms": 1113.33
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265953.2019,
    "log10I300": -6.3301,
    "Elow_cm": 946.9626,
    "v_rel_PH3_kms": 1113.29
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265953.619,
    "log10I300": -6.275,
    "Elow_cm": 946.9626,
    "v_rel_PH3_kms": 1112.83
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265953.6527,
    "log10I300": -4.9617,
    "Elow_cm": 946.9626,
    "v_rel_PH3_kms": 1112.79
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265985.7241,
    "log10I300": -7.0305,
    "Elow_cm": 695.0186,
    "v_rel_PH3_kms": 1076.77
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 265985.7241,
    "log10I300": -7.0305,
    "Elow_cm": 695.0186,
@@ -394,7 +394,7 @@
    "v_rel_PH3_kms": 1026.41
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266123.4609,
    "log10I300": -6.1931,
    "Elow_cm": 1576.686,
@@ -408,42 +408,42 @@
    "v_rel_PH3_kms": 879.85
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266163.6671,
    "log10I300": -7.7033,
    "Elow_cm": 1576.6846,
    "v_rel_PH3_kms": 876.93
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266186.0467,
    "log10I300": -4.0873,
    "Elow_cm": 32.7879,
    "v_rel_PH3_kms": 851.8
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266236.416,
    "log10I300": -5.2907,
    "Elow_cm": 489.325,
    "v_rel_PH3_kms": 795.23
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266236.416,
    "log10I300": -4.1738,
    "Elow_cm": 489.325,
    "v_rel_PH3_kms": 795.23
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266236.416,
    "log10I300": -4.1738,
    "Elow_cm": 489.325,
    "v_rel_PH3_kms": 795.23
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266236.416,
    "log10I300": -5.2414,
    "Elow_cm": 489.325,
@@ -457,28 +457,28 @@
    "v_rel_PH3_kms": 758.67
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266325.6338,
    "log10I300": -6.8392,
    "Elow_cm": 885.489,
    "v_rel_PH3_kms": 695.03
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266325.6338,
    "log10I300": -7.0755,
    "Elow_cm": 885.489,
    "v_rel_PH3_kms": 695.03
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266327.5042,
    "log10I300": -7.0264,
    "Elow_cm": 1124.766,
    "v_rel_PH3_kms": 692.93
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266327.5545,
    "log10I300": -7.0264,
    "Elow_cm": 1124.766,
@@ -520,7 +520,7 @@
    "v_rel_PH3_kms": 621.07
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266399.3923,
    "log10I300": -4.4676,
    "Elow_cm": 27.1965,
@@ -534,14 +534,14 @@
    "v_rel_PH3_kms": 595.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266431.1274,
    "log10I300": -7.3658,
    "Elow_cm": 1325.6927,
    "v_rel_PH3_kms": 576.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266433.5289,
    "log10I300": -7.3658,
    "Elow_cm": 1325.6926,
@@ -562,7 +562,7 @@
    "v_rel_PH3_kms": 560.87
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266445.7495,
    "log10I300": -7.6381,
    "Elow_cm": 1576.686,
@@ -590,14 +590,14 @@
    "v_rel_PH3_kms": 533.13
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266485.9556,
    "log10I300": -6.192,
    "Elow_cm": 1576.6846,
    "v_rel_PH3_kms": 514.98
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266559.8673,
    "log10I300": -5.3314,
    "Elow_cm": 236.3142,
@@ -611,7 +611,7 @@
    "v_rel_PH3_kms": 415.99
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266650.5015,
    "log10I300": -8.0042,
    "Elow_cm": 1507.0102,
@@ -646,14 +646,14 @@
    "v_rel_PH3_kms": 258.04
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266748.0483,
    "log10I300": -6.7478,
    "Elow_cm": 46.5008,
    "v_rel_PH3_kms": 220.64
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266748.0779,
    "log10I300": -6.9023,
    "Elow_cm": 46.5008,
@@ -737,56 +737,56 @@
    "v_rel_PH3_kms": 138.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266821.8599,
    "log10I300": -6.7118,
    "Elow_cm": 1834.8311,
    "v_rel_PH3_kms": 137.75
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266890.1106,
    "log10I300": -5.0988,
    "Elow_cm": 458.8854,
    "v_rel_PH3_kms": 61.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266890.1106,
    "log10I300": -4.1293,
    "Elow_cm": 458.8854,
    "v_rel_PH3_kms": 61.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266890.1106,
    "log10I300": -4.1293,
    "Elow_cm": 458.8854,
    "v_rel_PH3_kms": 61.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266890.1106,
    "log10I300": -5.1483,
    "Elow_cm": 458.8854,
    "v_rel_PH3_kms": 61.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266905.8047,
    "log10I300": -6.7542,
    "Elow_cm": 910.4358,
    "v_rel_PH3_kms": 43.47
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266905.8047,
    "log10I300": -6.7542,
    "Elow_cm": 910.4358,
    "v_rel_PH3_kms": 43.47
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 266911.413,
    "log10I300": -6.9615,
    "Elow_cm": 236.3025,
@@ -842,14 +842,14 @@
    "v_rel_PH3_kms": -69.92
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267017.5411,
    "log10I300": -8.0211,
    "Elow_cm": 343.3018,
    "v_rel_PH3_kms": -82.01
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267078.5866,
    "log10I300": -5.3944,
    "Elow_cm": 237.6361,
@@ -870,28 +870,28 @@
    "v_rel_PH3_kms": -168.04
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267112.0125,
    "log10I300": -6.5092,
    "Elow_cm": 195.6282,
    "v_rel_PH3_kms": -188.11
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267115.7015,
    "log10I300": -5.3943,
    "Elow_cm": 237.6348,
    "v_rel_PH3_kms": -192.25
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267135.1472,
    "log10I300": -6.8677,
    "Elow_cm": 1014.4389,
    "v_rel_PH3_kms": -214.09
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267135.1492,
    "log10I300": -6.8677,
    "Elow_cm": 1014.4389,
@@ -912,21 +912,21 @@
    "v_rel_PH3_kms": -284.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267207.6047,
    "log10I300": -5.9091,
    "Elow_cm": 1157.6613,
    "v_rel_PH3_kms": -295.47
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267231.7389,
    "log10I300": -6.7542,
    "Elow_cm": 787.4833,
    "v_rel_PH3_kms": -322.57
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267231.7389,
    "log10I300": -6.819,
    "Elow_cm": 787.4833,
@@ -947,21 +947,21 @@
    "v_rel_PH3_kms": -462.44
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267356.7038,
    "log10I300": -6.2045,
    "Elow_cm": 46.5008,
    "v_rel_PH3_kms": -462.91
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267356.7335,
    "log10I300": -6.7467,
    "Elow_cm": 46.5008,
    "v_rel_PH3_kms": -462.94
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267360.5398,
    "log10I300": -5.4627,
    "Elow_cm": 67.9568,
@@ -975,56 +975,56 @@
    "v_rel_PH3_kms": -543.34
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267455.6239,
    "log10I300": -4.881,
    "Elow_cm": 906.4051,
    "v_rel_PH3_kms": -574.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267455.6366,
    "log10I300": -6.1143,
    "Elow_cm": 906.4051,
    "v_rel_PH3_kms": -574.02
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267455.8042,
    "log10I300": -6.1702,
    "Elow_cm": 906.4051,
    "v_rel_PH3_kms": -574.21
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267455.8169,
    "log10I300": -4.881,
    "Elow_cm": 906.4051,
    "v_rel_PH3_kms": -574.22
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267493.9996,
    "log10I300": -5.1415,
    "Elow_cm": 429.2315,
    "v_rel_PH3_kms": -617.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267493.9996,
    "log10I300": -4.0884,
    "Elow_cm": 429.2315,
    "v_rel_PH3_kms": -617.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267493.9996,
    "log10I300": -4.0884,
    "Elow_cm": 429.2315,
    "v_rel_PH3_kms": -617.1
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267493.9996,
    "log10I300": -5.0931,
    "Elow_cm": 429.2315,
@@ -1045,7 +1045,7 @@
    "v_rel_PH3_kms": -665.9
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267655.3882,
    "log10I300": -3.3436,
    "Elow_cm": 58.671,
@@ -1059,21 +1059,21 @@
    "v_rel_PH3_kms": -870.73
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267736.7749,
    "log10I300": -4.0992,
    "Elow_cm": 33.8343,
    "v_rel_PH3_kms": -889.75
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267810.2895,
    "log10I300": -5.9899,
    "Elow_cm": 238.9796,
    "v_rel_PH3_kms": -972.31
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267815.5878,
    "log10I300": -6.4303,
    "Elow_cm": 238.9796,
@@ -1101,28 +1101,28 @@
    "v_rel_PH3_kms": -1027.91
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267863.9927,
    "log10I300": -6.3786,
    "Elow_cm": 670.2884,
    "v_rel_PH3_kms": -1032.62
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267863.9927,
    "log10I300": -6.8279,
    "Elow_cm": 670.2884,
    "v_rel_PH3_kms": -1032.62
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267864.0357,
    "log10I300": -6.8279,
    "Elow_cm": 670.2884,
    "v_rel_PH3_kms": -1032.67
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267864.0357,
    "log10I300": -6.1384,
    "Elow_cm": 670.2884,
@@ -1150,28 +1150,28 @@
    "v_rel_PH3_kms": -1040.56
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267877.6858,
    "log10I300": -6.5047,
    "Elow_cm": 760.9487,
    "v_rel_PH3_kms": -1048.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267877.6858,
    "log10I300": -7.0308,
    "Elow_cm": 760.9487,
    "v_rel_PH3_kms": -1048.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267877.6892,
    "log10I300": -7.0308,
    "Elow_cm": 760.9487,
    "v_rel_PH3_kms": -1048.01
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 267877.6892,
    "log10I300": -6.3481,
    "Elow_cm": 760.9487,
@@ -1213,154 +1213,154 @@
    "v_rel_PH3_kms": -1202.67
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268021.4148,
    "log10I300": -7.5385,
    "Elow_cm": 168.9307,
    "v_rel_PH3_kms": -1209.42
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268032.4319,
    "log10I300": -5.6154,
    "Elow_cm": 62.6211,
    "v_rel_PH3_kms": -1221.79
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268046.9744,
    "log10I300": -5.5233,
    "Elow_cm": 1243.1954,
    "v_rel_PH3_kms": -1238.12
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268048.4609,
    "log10I300": -6.9682,
    "Elow_cm": 1243.1953,
    "v_rel_PH3_kms": -1239.79
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268051.2392,
    "log10I300": -7.0346,
    "Elow_cm": 62.6211,
    "v_rel_PH3_kms": -1242.91
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268051.2908,
    "log10I300": -4.9507,
    "Elow_cm": 400.3644,
    "v_rel_PH3_kms": -1242.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268051.2908,
    "log10I300": -4.0515,
    "Elow_cm": 400.3644,
    "v_rel_PH3_kms": -1242.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268051.2908,
    "log10I300": -4.0515,
    "Elow_cm": 400.3644,
    "v_rel_PH3_kms": -1242.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268051.2908,
    "log10I300": -4.9992,
    "Elow_cm": 400.3644,
    "v_rel_PH3_kms": -1242.97
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268062.264,
    "log10I300": -6.9098,
    "Elow_cm": 1243.1954,
    "v_rel_PH3_kms": -1255.29
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268063.7505,
    "log10I300": -5.5233,
    "Elow_cm": 1243.1953,
    "v_rel_PH3_kms": -1256.96
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268065.0459,
    "log10I300": -6.7084,
    "Elow_cm": 857.1821,
    "v_rel_PH3_kms": -1258.42
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268065.0459,
    "log10I300": -7.2413,
    "Elow_cm": 857.1821,
    "v_rel_PH3_kms": -1258.42
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268065.0462,
    "log10I300": -7.2413,
    "Elow_cm": 857.1821,
    "v_rel_PH3_kms": -1258.42
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268065.0462,
    "log10I300": -6.5053,
    "Elow_cm": 857.1821,
    "v_rel_PH3_kms": -1258.42
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268067.8796,
    "log10I300": -6.4981,
    "Elow_cm": 695.0678,
    "v_rel_PH3_kms": -1261.6
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268067.8796,
    "log10I300": -6.7801,
    "Elow_cm": 695.0678,
    "v_rel_PH3_kms": -1261.6
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268072.7323,
    "log10I300": -6.2014,
    "Elow_cm": 585.2053,
    "v_rel_PH3_kms": -1267.05
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268072.7326,
    "log10I300": -6.6313,
    "Elow_cm": 585.2053,
    "v_rel_PH3_kms": -1267.05
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268073.2346,
    "log10I300": -6.6313,
    "Elow_cm": 585.2053,
    "v_rel_PH3_kms": -1267.61
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268073.2349,
    "log10I300": -6.0021,
    "Elow_cm": 585.2053,
    "v_rel_PH3_kms": -1267.61
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268082.6215,
    "log10I300": -5.044,
    "Elow_cm": 478.7105,
@@ -1409,77 +1409,77 @@
    "v_rel_PH3_kms": -1377.0
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268282.3541,
    "log10I300": -7.5198,
    "Elow_cm": 1412.7765,
    "v_rel_PH3_kms": -1502.46
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268288.4113,
    "log10I300": -7.5198,
    "Elow_cm": 1412.7763,
    "v_rel_PH3_kms": -1509.27
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268298.8799,
    "log10I300": -6.7544,
    "Elow_cm": 784.4451,
    "v_rel_PH3_kms": -1521.02
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268298.8799,
    "log10I300": -6.7544,
    "Elow_cm": 784.4451,
    "v_rel_PH3_kms": -1521.02
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268299.575,
    "log10I300": -6.7073,
    "Elow_cm": 1834.8249,
    "v_rel_PH3_kms": -1521.8
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268366.5951,
    "log10I300": -4.855,
    "Elow_cm": 117.9145,
    "v_rel_PH3_kms": -1597.07
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268395.5116,
    "log10I300": -7.4602,
    "Elow_cm": 958.9832,
    "v_rel_PH3_kms": -1629.55
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268395.5116,
    "log10I300": -6.8632,
    "Elow_cm": 958.9832,
    "v_rel_PH3_kms": -1629.55
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268395.5116,
    "log10I300": -6.7339,
    "Elow_cm": 958.9832,
    "v_rel_PH3_kms": -1629.55
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268395.5116,
    "log10I300": -7.4602,
    "Elow_cm": 958.9832,
    "v_rel_PH3_kms": -1629.55
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268446.4024,
    "log10I300": -6.5312,
    "Elow_cm": 123.4336,
@@ -1542,28 +1542,28 @@
    "v_rel_PH3_kms": -1732.01
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268564.9774,
    "log10I300": -4.9991,
    "Elow_cm": 372.2855,
    "v_rel_PH3_kms": -1819.87
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268564.9774,
    "log10I300": -4.0187,
    "Elow_cm": 372.2855,
    "v_rel_PH3_kms": -1819.87
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268564.9774,
    "log10I300": -4.0187,
    "Elow_cm": 372.2855,
    "v_rel_PH3_kms": -1819.87
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268564.9774,
    "log10I300": -4.9515,
    "Elow_cm": 372.2855,
@@ -1577,42 +1577,42 @@
    "v_rel_PH3_kms": -1828.61
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268584.0724,
    "log10I300": -6.1071,
    "Elow_cm": 505.7024,
    "v_rel_PH3_kms": -1841.31
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268584.0762,
    "log10I300": -6.4391,
    "Elow_cm": 505.7024,
    "v_rel_PH3_kms": -1841.31
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268589.5495,
    "log10I300": -6.439,
    "Elow_cm": 505.7022,
    "v_rel_PH3_kms": -1847.46
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268589.5532,
    "log10I300": -5.8073,
    "Elow_cm": 505.7022,
    "v_rel_PH3_kms": -1847.47
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268655.6433,
    "log10I300": -7.059,
    "Elow_cm": 36.846,
    "v_rel_PH3_kms": -1921.69
   },
   {
-   "species": "SO2 (other)",
+   "species": "DNO3",
    "freq_MHz": 268655.6476,
    "log10I300": -5.2378,
    "Elow_cm": 36.846,
