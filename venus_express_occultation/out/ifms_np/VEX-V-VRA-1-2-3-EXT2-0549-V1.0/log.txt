@@ -1,0 +1,9 @@
+ICL2 D2X: 52820 Doppler samples 8.123611111111112..9.590805555555558  gaps>0.1s 0  count dt median 0.100000 s  NCO f range 156838.0..341065.3 Hz  spurious 0
+ICL2 AG1: 52820 AGC samples
+dropped 2611 of 52819 10 Hz samples as loop dropouts
+1 s samples 4996, noise floor -104.5 dBm, free-space level -66.1 dBm (38.5 dB above noise)
+free-space fit (pre, 368 s): k = 8.417448e+09 (k/F 0.9999), rms 0.012 Hz with drift; without drift k/F 0.9999 rms 0.013 Hz
+in      in lat   69 LST 15.0 D   3783 km | baseline deg 2 rms 0.015 Hz (368 s) | 496 samples, h 43.4..250.3 km, alpha max 53.2 mrad
+
+eg      eg lat   -3 LST 14.7 D  11845 km | baseline deg 1 rms 0.101 Hz (266 s) | 309 samples, h 47.6..251.9 km, alpha max 37.6 mrad
+

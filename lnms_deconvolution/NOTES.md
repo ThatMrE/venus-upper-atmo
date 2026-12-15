@@ -1,0 +1,175 @@
+# LNMS notes
+
+## Aerosol-pyrolysis test (06 to 08), 15 Dec 2026
+Data: PDS4 pv_lnms_gas_samples gas_samples.csv (scratchpad copy). Run:
+  python3 -I 06_aerosol_pyrolysis.py gas_samples.csv .   -> aerosol_pyrolysis.json
+  python3 -I 07_pyrolysis_checks.py gas_samples.csv aerosol_pyrolysis.json -> aerosol_pyrolysis_checks.json
+  python3 -I 08_pyrolysis_figure.py gas_samples.csv aerosol_pyrolysis.json lnms_aerosol_pyrolysis.png
+Model per channel, 70 eV scans 64.2 to 32.3 km: bkg + a*CO2 + b*(excess SO2) + c*(excess H2O), all >= 0, Poisson.
+Controls: O+ (15.995) goes to outside gas; SO+ (47.966) goes to released gas.
+Results:
+- Released gas starts at 50.3 km (H2O/CO2 x4, x13, x29 at 50.3, 49.4, 48.4 km). 51.3 km shows none.
+- P+ 30.973: outside-gas model beats released-gas model by 68 log-units; 0 counts in all six clog scans;
+  6 to 14 ppm of CO2 counts in cloud, 2 to 17 below; not raised at 51.3 (11 obs, 18 exp).
+  At 22 eV P+/CO2 stays ~13 ppm while O+/CO2 drops 19x (7 counts only).
+- Clog-released mass 34 (33.992 sum 35, 45.2 to 32.3 km) with P+ = 0: phosphine would give ~11 P+ (p 1e-5),
+  or 8 with fragment ratio 25% lower (p 2e-4). So released mass-34 gas is H2S.
+- 51.3 km: 33.992 obs 19 vs 10 predicted from other in-cloud scans (p 0.008); 33.966+33.992+34.005 obs 55 vs 33 (p 2e-4).
+  Released-gas share at 51.3 < 1%. S+ at 51.3 is low (128 vs 192 expected); O2 normal.
+- Released H2O/SO2 molar 13.5 (x2 sensitivity: 6.7 to 27; 5.5 to 9.2 if SO2 continued through 30.1/28.1 km scans).
+  Predictions: 75 to 98% acid 1.1 to 2.8; 2025 composition 10.6 to 16.3. Implied acid ~30 wt% (17 to 49).
+  Caveat: SO3 (80) channel zero; sulfur stuck in inlet would mimic wet aerosol. O2/SO2 molar 0.18 vs 0.5.
+Sensitivity factors: 70 eV total ionization x parent fraction: H2O 2.28 x 0.74, SO2 5.9 x 0.50, O2 2.44 x 0.85 (approx.).
+
+## Printout check of the 51.3 km scan (09_scan51_checks.py, 10_nonlinearity.py)
+- Scanned printout (pspa00649_pv_lnms_data.pdf, 29 pages) matches the CSV exactly: ~576 in-cloud values on pages 2, 6-10; blanks at 55.4 and 48.4 km on the low-mass pages are blank on paper too.
+- Compression: every value >= 64 is m*2^k, 32 <= m <= 63 (3471/3471); values < 64 exact. CO2 step at 51.3 km about +/-0.9%.
+- Mass-34 excess at 51.3 km holds for all seven flow tracers (09).
+- 51.3 km has the highest in-cloud CO2 count (1.77M, ~2x any other in-cloud 70 eV scan; only near-surface scans are higher). Many weak channels are raised; off-peak positions 9-11 amu read 70-78 vs <=16 elsewhere in cloud.
+- Off-peak floor at 51.3 km = 1.38x (68%: 1.16-1.63) the linear prediction from 64.2-58.3 km. Floor ~ CO2^1.4 aloft, ~CO2^2.0 near surface.
+- Mass-34 group with that factor: ref 64.2-55.4 km -> 44.6 predicted vs 55 (P 0.07; range 0.005 to 0.4); ref 64.2-58.3 km -> 55.9 vs 55 (P 0.57). 33.992 alone: excess vanishes without the 55.4 km reference.
+- Reading: the 19 counts are real but their excess is consistent with an instrument background effect at high gas load. Next: full background model over the descent.
+
+## Background model over the whole descent (11_background_model.py): corrects the section above
+- LNMS had two multiplier channels read simultaneously: 1-16 amu and 15-208 amu (bundle user guide). The 9-11 amu off-peak positions are on the low-mass detector; mass 34 is on the high-mass one. The 1.38 factor from 10_nonlinearity.py does not apply to mass 34.
+- Low-mass detector: off-peak / C+(12) fraction = 2.0e-4 + 3.7e-10 x CO2 above the clog (51.3 km on the line); steeper after the clog (1.8e-3 near surface). Pressure-scattering tail.
+- High-mass detector: 113 empty channels sum to 39 at 51.3 km vs 14-34 above and 36 pre-launch. No floor rise.
+- Leave-one-out (two nearest scans in same regime, CO2-scaled) residuals of weak high-mass channels: pooled robust sd 1.31 x Poisson (n 1421); 51.3 km 1.40, typical.
+- Mass-34 group 55 vs 29.7: p 0.005 (Gaussian with null sd) to 0.03 (empirical 3-channel null; exceedances are real gas changes at 20.3, 25.9, 7.0 km).
+- 32.985 (HS+/PH2+) 18 vs 5.2 (z 3.5); 18.034 66 vs 33 (z 3.7). P+ 11 obs: PH3 would give 26.5 (p 0.0006), H2S 18.4 (p 0.05).
+- Reading: modest real excess, not instrumental; H2S from first droplets favoured over PH3.
+
+## Release-term refit of the 51.3 km scan (12_h2s_release_fit.py)
+- Outside gas: joint Poisson fit of reference sums (64.2-55.4 km) and 51.3 km, CO2-scaled, gas-load factor g shared by weak channels (lognormal prior sd 0.2), free for strong ones; 34S+ in 33.966 follows S+. Peak shape R 732, offset 195 ppm (script 04).
+- 2 dlnL vs outside gas alone: H2S 8.8 (p 0.0015, boundary half chi-square), PH3 5.4 (p 0.01); both = H2S (PH3 adds nothing).
+- H2S parent counts 13.9 (68% 10-18, 95% 6-22). PH3 95% upper limit with H2S free: 11.
+- Water release at 51.3 km (18.010+18.034): 435 +/- 140 counts. Clog ratio: 3.2e-3 mass-34 group counts per released water count. Tied H2S = 0.6 counts, no improvement (2 dlnL 0.7).
+- Needed release is ~22x richer in H2S than the clog; molar H2S/H2O ~0.02 (factor 2).
+- Reading: excess is H2S, either early desorption of dissolved/adsorbed H2S from first droplets, or a real ambient rise. The baseline from scans above is unresolved between PH3 and H2S.
+
+## H2S-equivalent profile vs the 2025 reanalysis (13_h2s_mixing_ratio.py, 14_h2s_profile_figure.py)
+- Source: Mogul et al. 2025 JGR Planets (10.1029/2024JE008582), section on sulfides: preliminary H2S about 14 to 600 ppm (about 17 to 2,000 counts) rising toward the surface; read as released from decomposing aerosol in the inlet. No point-by-point profile given.
+- Conversion: (33.992+34.005 - bk)/1.86 parent share, x (3.5*0.77)/(4.5*0.54)*0.965 / CO2 counts. Matches the 2025 high-end pair (implied 0.53-0.65 vs 0.58 here); low-end pair implies ~2.5x higher.
+- Profile (ppm H2S-eq): 59.9-55.4 km 4-6; 51.3 km 12.9 (10.8-15.3); clog 50.3/49.4/48.4: 15/10/4; after clog 25.9-23.0: 38-50; near surface ~1000.
+- Refit excess 8.4 ppm (95% 3.6-13.3) on 5.2 ppm baseline.
+- Shape supports an outside-gas step (mass 34 follows CO2 throughput, not water, through the clog onset; 51.3 km ~2x a smooth curve). Size does not: models ~32 ppb at 47 km (Krasnopolsky EPSC 2013), cloud-top limit 23 ppb. Reading: in-cloud mass 34 is mostly not ambient H2S; likely sulfur gas made in the inlet.
+
+## P+ overlap with 15NO+ and CF+ (15_pplus_overlap.py)
+- 15NO+ excluded: 29.997 is explained by C18O+; even all-NO gives 15NO+ <= 1.4 of 11 counts in 30.973 at 51.3 km.
+- CF+ unlikely: if 31.006 were all CF+, partners missing: CF2+/CF+ < 0.35, C2F3+/CF+ < 0.20, C2F4+/CF+ < 0.12 (95%). No channel at CF3+ 69.00.
+- Decomposition (eps, R interpolated to 31 from calibration at 15 and 40 amu): neighbour tail share of in-cloud 30.973: 15NO 79%, CF 54%, HNO 24%, CH3O 6%.
+- Model-free: below-cloud 30.973/31.006 = 0.219 bounds the tail ratio; in cloud 27 vs tail <= 9.6 -> excess >= 17.4 (p 3e-6); 51.3 km 11 vs <= 5.7 (p 0.03).
+- P+ peak >= 17.8 vs mass-34 parent 30.8 in cloud: ratio >= 0.58 vs 0.32 for PH3 (chance ~0.07). Too strong for a PH3 fragment alone.
+- Corrects earlier "P+ shows no cloud-layer signal". 2025 paper (Sec 4.3.2): P+ <= 8 counts in clouds, none in clog, <= 30 below 25 km.
+
+## Identity of the 31.006 ion (16_ion_31006.py)
+- Mass constraint from below-cloud 30.973/31.006 = 0.219 (509/2321): neighbour mass >= ~31.003. Allowed fraction of draws: 15NO+ 7%, CF+ 20%, SiH3+ 32%, HNO+ 72%, CH3O+ 99%.
+- Best tracer C2H5+ (29.039): ratio cloud 0.024, clog 0.032, below 0.056 (within 2.3x), scatter 0.21 below. CO2 changes 5x; water/SO2/HF+ 10-50x.
+- Steps 17 -> 46 counts between 20.3 and 19.1 km at constant CO2, then 110-160; rises 4x per CO2 at 50.3 km (clog onset, warm inlet). Inlet organic outgassing -> CH3O+/CH2OH+ most likely.
+- Consequence: tail into 30.973 ~3%; below-cloud 30.973 is also a real ion. P+-position ion follows CO2 (scatter 0.22 below), ~8 ppm of CO2 counts in cloud, ~13 below, zero in clog. Real at all altitudes, not cloud-specific; supersedes the "below the clouds mostly neighbour tail" wording.
+
+## Joint P+ / mass-34 fit with the instrument's own fragment ratios (17_instrument_fragments.py)
+- Instrument/NIST at 70 eV (peak amplitudes, per-scan responses): OH+/H2O+ 1.08, SO+/SO2+ 1.17, S+/SO2+ 0.86, O+/CO2+ 1.70 (CO2+ read 1.14x low by 13CO2 check), HS+/H2S+ 0.89 (clog release, 0.37 vs 0.42; 68% 0.25 to 0.55).
+- Law: inst/NIST = (m_f/m_p)^-0.24 +/- 0.28, molecule scatter 19%. PH3 instrument ratios: P+ 0.33 (90% 0.22 to 0.49), PH+ 0.13, PH2+ 0.33.
+- In-cloud pooled: needed P+/PH3+ 0.61; chance PH3 alone 0.094.
+- 51.3 km refit: NIST 2dlnL(H2S vs PH3) 3.46, PH3 < 11.4; instrument central 2.99, < 12.5; PH3-favourable end 0.63, < 20.2. The single scan does not separate the gases within instrument-ratio uncertainty.
+- Low energy: fragment ratio at 22 eV / 70 eV: O+/CO2+ 0.02 to 0.04, OH+/H2O+ ~0, S+/SO2+ 0.23, SO+/SO2+ 0.67. At 52.7 km (22 eV) P+ 7, mass-34 group 8: p(PH3) 0.040 with no fall, 0.019 with SO+-like fall, 0.0047 with S+-like fall. P+/CO2+ 13.4 ppm at 22 eV vs 8.1 at 70 eV: parent-like.
+- Fisher combination with in-cloud test (approximate): 0.025 (no fall), 0.004 (S+-like fall).
+- Runtime about 12 min (part 3 profiles).
+
+## P+-position ion from its 30 and 22 eV behaviour (18_pplus_energy.py)
+- Yield ratio R(E) = (ion/CO2)_E / (ion/CO2)_70, CO2 from 13CO2+ (44.991), Poisson profile likelihood, background + CH3O+ tail (per-scan mass scale).
+- In cloud (70 eV 59.9 to 51.3; 30 eV 54.0; 22 eV 52.7): R30 1.02 (95% 0.42 to 2.14), R22 1.18 (0.39 to 2.75). Parent-like.
+- Below clouds (70 eV 12.2 to 6.2; 30 eV 9.1; 22 eV 8.2): R30 0.32 (0 to 0.86), R22 0 (< 0.20); 0 counts at 8.2 km vs ~14 expected. Fragment-like.
+- Equal R22 in and below clouds: 2dlnL 10.7, p 0.001. Robust to tail x0, x0.5, x1.
+- References: parents R22 0.70 to 1.10; SO+/SO2+ 0.67; S+/SO2+ 0.23; OH+/H2O+ 0.00 to 0.15; O+/CO2+ 0.04; CO2++ and Xe++ (raw, internal standard) ~0 at 30 and 22 eV.
+- Singly charged (R30 too high for doubly). Only P+ (30.974) or 30SiH+ (30.982) fit; 30SiH+ would need hundreds of 28Si counts in 31.006. So phosphorus.
+- P+ from PH3 appearance energy 17.2 eV (Innsbruck PH3/PD3 electron-impact study); thermochemical minimum 16.0 eV (P+ + H2 + H).
+- Phosphine-fragment expectation R22: 0.25 (S+-like x max parent rise) -> in-cloud one-sided p 0.006; most generous 0.73 (SO+-like) -> 0.18. Fisher with in-cloud strength test 0.094: 0.005 / 0.08.
+- Parent-like P+ needs free P atoms (IE 10.49 eV); P2, PO, PN, PCl3 break at 15.5 to 17 eV or more. Possible route: P gas or deposit cracked on the hot filament (would also deplete PH3+, raising P+/mass 34). Lab test with a hot-filament source needed.
+- Partner channels: 47.000 is 13C16O18O+, not PO+; 62.994 does not follow P+; SiH+ region swamped by 13CO+.
+
+## Script 19: filament-cracking check (19_filament_cracking.py -> filament_cracking.json)
+- H2S control below clouds: HS+/H2S+ 0.372 at 70 eV (clog 0.37); falls to 0.89 (30 eV) and 0.61 (22 eV). No cracking.
+- Hydride parent rise (H2S+ per CO2): 1.29 at 30 eV, 2.35 at 22 eV. Script 18 wrongly used a flat parent (about 1.1).
+- Corrected phosphine-fragment test: in cloud p 0.05 (30 eV) / 0.07 (22 eV), steep case 0.021, gentle >0.25. Below cloud still p 0.001.
+- In-cloud PH2+/HS+ (32.985) R22 0.17 (fragment-like, p 0.0004 vs hydride). PH+ position mostly O2+ tail.
+- In-cloud mass-34 group R30 0.17, R22 0.53 vs hydride 1.29/2.35 (p 1e-9, 3e-8; without 51.3 km 4e-5, 8e-4).
+
+## Script 20: oxygen ions and P-O carriers (20_po_oxygen.py -> po_oxygen.json)
+- 13C18O+ predicted from 13CO+ (28.997 at 70 eV; O+-like fall-off at low energy) x 18O/16O. Check: 12C16O18O+/13CO2+ at 0.95 of prediction.
+- In cloud 70 eV: 13C18O+ gives 25.4 of 44 counts at 31.006 and 5.6 of 27 at 30.973. 14N17O+ under 1. HC18O+ dropped (29.003 not a clean HCO+ channel).
+- P+ net: cloud 20.4 / 7.6 / 5.9 (70/30/22 eV); below 319 / 4.3 / -4.9. Needed P+/PH3+ in cloud 0.74.
+- Cloud PO+/P+ <= 2.8 (95%); POCl3 4.0 p 0.004; SO2 analogue 6.4 p 1.5e-6; 1.0 allowed (p 0.59). Heavy P-O ions <= 0.03 to 0.55 x P+.
+- Below cloud: 47 excess vs P+ r 0.65; PO+/P+ allowed up to about 6; at 22 eV 47 excess R 1.44 while P+ is 0.
+
+## Script 21: 22 eV test with 13C18O+ removed (21_pplus_energy_o18.py -> pplus_energy_o18.json)
+- In cloud: 70 eV net 20.4 (13C18O+ and 14N17O+ 5.8 of 6.6 background). R30 1.12 (95% 0.41 to 2.68), R22 1.44 (0.44 to 3.61). Script 18: 1.02, 1.18.
+- Below clouds: R30 0.31 (0 to 0.90), R22 0 (<0.22). Equal R22 in and below: p 0.001.
+- Phosphine fragment (script 19 expectation): cloud typical p 0.051 (30 eV), 0.047 (22 eV), combined (Fisher) 0.017; steep 0.015; gentle 0.42. Below: 0.0015 typical, 5.5e-7 gentle.
+- Robustness, 13C18O+ x0 to 1.5 and CH3O+ tail x0 to 1: cloud R22 1.18 to 1.80, phosphine p 0.010 to 0.073, equal-R22 p 2.5e-5 to 0.0012.
+
+## Script 22: same-scan mass-34 parent test (22_mass34_parent.py -> mass34_parent.json; runtime about 15 min, mostly toys)
+- H0: all net P+ (script 21 background) is phosphine; P+/PH3+ at E = 0.33 (or 0.49) x fragment drop (script 19 expectation / H2S+ rise). Mass 34 bounds PH3+ from above (any excess allowed).
+- In cloud, mass 34 summed: 30 eV needs 36 to 137 PH3+ counts vs 4.2 net (toys p 0.001 to 0.002); 22 eV needs 44 to 284 vs 8.2 (toys 0.001 to 0.006). Joint 30+22: toys <= 0.001 (toy floor) in every case.
+- 70 eV in cloud summed: needs 90 to 134 vs 77; toys 0.015 (median ratio) to 0.07 (90% high).
+- Channel-by-channel version stronger (70 eV p 0.001 to 0.004) but depends on peak shape; not quoted.
+- 95% upper phosphine share of low-energy P+: about 7 to 8% (typical fall), 27 to 36% (gentlest fall, high ratio).
+- Below clouds: mass 34 has thousands of counts, no constraint.
+
+## Script 23: same-scan PO+ test for P-O carriers (23_po_parent.py -> po_parent.json)
+- Per scan: P+ ~ Pois(bP + A rP); 47.000 ~ Pois(CO2 isotopologues + kE A rPO + X), X >= 0. kE = k70 (flat) or k70 x SO+/S+ rise (2.56 at 30, 2.97 at 22 eV).
+- 47.000 excess in cloud: 70 eV 16.2, 30 eV 1.0, 22 eV -0.2.
+- Toy-calibrated p (asymptotic overstates at 70 eV): 70 eV alone k 2.8 0.35, 4.0 0.12, 5.0 0.043, 6.4 0.013.
+- 30+22 eV: flat k70 max about 2.6 (k 2.8 toys 0.079); SO2-like k70 max about 1 (k 1.0 0.076, k 2.0 0.002).
+- All six cloud scans: flat k 2.8 0.14, 4.0 0.026, 6.4 0.0005; SO2-like k 2.0 0.025, 2.8 0.0035, 4.0 0.0015.
+- Correction: script 20's in-cloud limit (k <= 2.8, POCl3 p 0.004, SO2 1.5e-6) fixed the P+ amplitude; superseded.
+- Below clouds: 47 excess hundreds of counts, k70 up to about 16 allowed.
+
+## Script 24: same-scan PO+ test below the clouds at 70 eV (24_po_below.py -> po_below.json)
+- 20 scans, 23.0 to 0.9 km. Bound with X >= 0 per scan, toys: k 8 p 0.098, 9 0.073, 10 0.025 -> PO+/P+ <= about 9.5.
+- Limiting scans 19.1 to 23.0 km (P+ present, 47 excess small): alone k 6 0.16, 8 0.028 -> about 7.5. 12.2 to 6.2 km: no bound to 12. 4.5 to 0.9 km: k 12 0.044.
+- Estimate is tracer-dependent: rest of 47 = CO2, 62.994 or SO+ -> k about 11 (at grid edge); rest = H2O -> k 0. Not a measurement.
+- CCl+ (46.9685) degenerate with PO+; 37Cl check in 48.974 fails (2815-count unrelated excess, r 0.07 with 47 excess).
+- Subset bounds run with scratchpad helper po_below_sub.py (2000 toys).
+
+## Script 25 and 25b: PO+ test with water as tracer (25_po_water.py -> po_water.json; 25b_po_water_k0.py -> po_water_k0.json)
+- Vectorised fit with analytic gradients and tracer rescaling. Script 24's "water gives k = 0" was an optimiser failure (unscaled H2O counts); superseded.
+- Below clouds, 20 scans: k_hat CO2+H2O 8.37 (k=0 costs 15.5, toys p 0.007); +62.994 4.97 (6.7, p 0.037); +SO+ 8.38 (14.8, p 0.007). CO2-only family 10.8 to 11.8.
+- Below-cloud upper limits with water: toys p 0.15 to 0.22 up to k 12; no ceiling.
+- In cloud, 4 scans: k_hat 1.32 for every tracer; k=0 costs 0.4. Water: k 4 p 0.10, 5 0.04, 6 0.025; +SO+: 0.13 to 0.15 at 4 to 6.
+- Tension: 22 eV 47 excess R 1.44 at 8.2 km while P+ R22 < 0.22; a PO+ half-share would need the rest to rise about 3x. Not yet quantified.
+
+## Script 26: joint 70 + 22 eV PO+ fit near 8 km (26_po_joint22.py; results in po_joint22_partial.log, 17 of 18 cases)
+- 22 eV scan 40 (8.2 km): P+ 0 (bg 5.2); 47.000 200 (CO2 pred 36.4, excess 163.6). H2O per CO2 at 22 eV about 0.81 of the 70 eV neighbours; 47 excess about 1.4.
+- Rest cases: 'water' (rest follows H2O counts measured in scan 40 plus CO2-like part <= 1.1), <= 1.1, <= 2.35. PO+ cases: coupled SO2-like (RPO <= 2.97 RP), SO+-like (<= 0.67), parent-like (<= 1.1).
+- Five scans 12.2 to 6.2 km: k_hat 0 in all 9. SO+-like with water or 1.1 rest: k <= about 1 (k 1 costs 2.0). Coupled with water/1.1: k 1 to 4 cost 4.4 to 7.7, but large k not excluded (profile falls to 2.6 at 15). Hydride rest: k up to 6 to 8. Parent-like: no limit.
+- All 20 scans: coupled water 10.8 (k0 cost 21.8), coupled 1.1 8.7 (8.1), coupled 2.35 6.0 (14.1), SO+-like 2.35 7.3 (15.3), parent water 11.9 (23.2), parent 1.1 7.7 (9.9); toys p 0.01 to 0.02 (toy floor 0.01, 100 toys). SO+-like water 0 (k <= about 0.5); SO+-like 1.1 4.4 but k0 costs 0.2.
+- First run had non-monotonic profiles from poor scaling; rescaled to order 1, Powell polish, forward and backward profile sweeps. Some profiles still bimodal.
+- Run stopped at the 60 min limit before 'all 20 | parent-like | 2.35'; json not written.
+
+## Script 27: identity of the 47.000 excess below the clouds (27_mass47_identity.py -> mass47_identity.json)
+- NIST spectra in scratchpad dl_nist_m47 (methanethiol, DMS, ethanethiol, DMDS, chloromethane, formic acid, OCS); HNO3 and HONO not in NIST.
+- Energy (9.1 / 8.2 km vs 12.2 to 6.2 km): 47 excess R30 1.30 (1.10 to 1.49), R22 1.49 (1.26 to 1.78). H2S+ 1.35 / 2.42; H2O+ 0.72 / 0.89; C2H5+ 1.06 / 1.39; OCS+ 1.66 / 1.78; SO2+ 1.55 / 1.21.
+- "Rises at low energy" means low threshold relative to CO2 (IE 13.8), not only hydrides; earlier wording corrected.
+- Tracking (log-ratio scatter, 20 scans): CH3O+ 0.31, H2O 0.32, H2S 0.35, C2H5+ 0.41; OCS 0.62, CO2 0.66, SO2 0.66.
+- Excluded: CH3Cl (m/z 50 needs 40832 vs room 9381), HONO (NO+ needs 3063 vs 2212), formic acid (no 47), DMS (H3S+ 990 vs 653). Ethanethiol: m/z 62 short in 6 lowest scans (at most about 2/3).
+- Methanethiol: 47.966 fit (free SO+/SO2+ 0.587) wants m/z 48 at 0.48 per 47 (zero p 0.021; 0.90 p 0.042); 47.966 rest falls at 22 eV (R22 0, < 0.61). Disfavoured.
+- 45.995 companion checks unusable: channel model off by -0.8% (about 1000 counts), larger than the needed CH2S+.
+- SO+/SO2+ in the clog scans scatters 0.50 to 0.69, so the 47.966 room is uncertain by about 800 counts; part D fits the ratio instead.
+
+## Script 28: mass-47 excess as a mix of sulfur organics
+- Usage: python3 -I 28_sulfur_organic_mix.py gas_samples.csv calibration_fits.csv outdir nist_dir [ntoys, default 50] -> sulfur_organic_mix.json. Runtime about 50 s.
+- Model over the 20 scans at 70 eV: 47.000 = CO2 isotopologues + a_i CH3S+ (a_i free per scan); 47.966 = background + rho SO2+ (rho free) + a_i f48 CH4S+; ceilings (only a shortfall costs) at 61.977, 60.968, 35.005, 78.924, 93.920, 29.039 (ethanethiol only), 33.992. Companion ratios from NIST per m/z 47.
+- Shares on a simplex grid (step 0.05 forced; 0.1 with a 'none' share). Free reference fit: f48 free, no other companions; f48 0.59.
+- Forced best: methanethiol 0.65, ethanethiol 0.35 (DMS interchangeable), rho 0.576; 2dlnL vs free 0.0; toys (50) p 0.92. 95% ranges: MeSH 0.30 to 1.00, DMS 0 to 0.50, EtSH 0 to 0.70, DMDS 0 (needs m/z 94 at 5.2 per 47; 93.920 holds 83 counts total). Alone: MeSH +1.7, DMS +161, EtSH +65, DMDS +3608.
+- With 'none': none share 0 to 0.80; companions do not require sulfur organics.
+- rho held fixed: 0.50 -> f48 1.35; 0.55 -> 0.85; 0.60 -> 0.35; 0.65 and 0.69 -> 0. The methanethiol signal exists only if SO+/SO2+ (pure SO2, 70 eV) < ~0.62.
+- 22 eV (scan 40): 47.966 296 counts vs SO+ 376 at the 70 eV ratio, so SO+/SO2+ must fall by >= 0.79 at 22 eV. Script 27's "47.966 rest R22 0" assumed no fall and is withdrawn. At fall 0.67: mix flat p 0.48, MeSH alone with parent rising 1.6x p 0.0002; at fall <= 0.5 all fit. Not decisive without a lab SO+/SO2+ calibration.
+- Report: new sub-bullet after the script 27 bullet; script 27 22 eV clause withdrawn; lab gaps row added.
+
+## Script 29: published SO+/SO2+ fall, and DMSO
+- Usage: python3 -I 29_so_fall_dmso.py gas_samples.csv calibration_fits.csv 28_sulfur_organic_mix.py nist_m47_dir dmso_jdx > so_fall_dmso.log (seconds). Reuses script 28's setup by exec of its top part.
+- Lindsay et al. 1996 (JGR 101, 21151; doi 10.1029/96JE02264; Rice data page table): SO+/SO2+ 0.019 at 15 eV, 0.271 at 20, 0.630 at 25, 0.800 at 30, 0.82 at 70 (interp). Fall vs 70 eV: 0.50 at 22 eV, 0.97 at 30 eV. NIST 70 eV spectrum (no. 191): 48/64 = 0.493. LNMS about 0.58. Absolute ratio is collection dependent.
+- Scan 39 (30 eV) allows SO+ fall <= 0.91 (rho 0.576), so effective energy >= 1.5 eV below nominal on the Lindsay curve. Offsets 0 to 4 eV: implied m/z 48 per 47 is 0 to 0.81 at 30 eV and 1.40 to 2.88 at 22 eV. Script 28's "fall 0.67" reference is not supported by the published curve (which gives 0.21 to 0.50).
+- DMSO (NIST C67685) per m/z 47: 63 10.1, 78 7.7, 61 1.71, 62 1.08, 48 0.91, 35 0.62. 62.994 (CH3SO+ 62.990, resp 0.98) needs 29,921 vs 7,131 above background; 19 of 20 scans short; corr with 47 excess 0.11. Also short at 35.005 and 60.968. DMSO <= about 25% overall, about 12% near the surface. 78.053 unusable (large unrelated signal).

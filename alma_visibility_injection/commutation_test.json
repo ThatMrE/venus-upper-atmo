@@ -1,0 +1,38 @@
+{
+ "fwhm_kms": 2.0,
+ "depth": 0.01,
+ "shapes": [
+  [
+   2,
+   383,
+   75680
+  ],
+  [
+   2,
+   383,
+   75680
+  ]
+ ],
+ "flags_identical": true,
+ "info_pre": {
+  "fwhm_kms": 2.0,
+  "depth": 0.01,
+  "v0_kms": 0.0,
+  "rows": 75680,
+  "mean_topo_to_source_shift_kms": -11.715884925732045,
+  "profile_peak": 0.9996562985620888
+ },
+ "info_post": {
+  "fwhm_kms": 2.0,
+  "depth": 0.01,
+  "v0_kms": 0.0,
+  "rows": 75680,
+  "mean_topo_to_source_shift_kms": -11.715884925732045,
+  "profile_peak": 0.9852911751133057
+ },
+ "mean_profile_peak_pre": 0.009839831382588524,
+ "mean_profile_peak_post": 0.0098425857699412,
+ "max_abs_diff_of_mean_profiles_over_depth": 0.00034812252856838283,
+ "rms_diff_per_vis_over_depth_bright_half": 0.0012831064209873448,
+ "median_abs_diff_per_vis_over_depth": 0.0
+}

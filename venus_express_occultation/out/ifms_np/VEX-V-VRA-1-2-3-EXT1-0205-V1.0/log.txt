@@ -1,0 +1,9 @@
+ICL2 D2X: 49130 Doppler samples 8.977777777777778..10.342472222221808  gaps>0.1s 0  count dt median 0.100000 s  NCO f range -17473.5..193083.3 Hz  spurious 35
+ICL2 AG1: 49130 AGC samples
+dropped 10780 of 49129 10 Hz samples as loop dropouts
+1 s samples 3715, noise floor -101.5 dBm, free-space level -63.4 dBm (38.1 dB above noise)
+free-space fit (pre, 124 s): k = 8.420742e+09 (k/F 1.0003), rms 0.008 Hz with drift; without drift k/F 0.9998 rms 0.029 Hz
+Traceback (most recent call last):
+  File "/home/user/venus_express_occultation/25_bend_x.py", line 27, in <module>
+eg      eg lat  -37 LST  2.2 D  13103 km | baseline deg 1 rms 0.007 Hz (167 s) | 160 samples, h 49.0..250.0 km, alpha max 32.9 mrad
+

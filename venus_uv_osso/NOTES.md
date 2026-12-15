@@ -1,0 +1,80 @@
+# OSSO search in ultraviolet data (MESSENGER MASCS VIRS, Venus flyby 2, 5 June 2007)
+
+Data: PDS Geosciences Node, mess-e_v_h-mascs-3-virs-cdr-caldata-v1/messmas_2101/data/cdr/vf2/mascs20070605/virs/vis/virsvc_vf2_07156_225458.dat
+(960 spectra, 214 to 1053 nm, 2.3 nm pixels). Solar spectrum: TSIS-1 HSRS (LASP LISIRD), smoothed to 5 nm.
+Cross-sections: cis and trans OSSO calculated (Frandsen 2020, MPI-Mainz atlas); SO2 Bogumil 2003.
+Downloads live in the scratchpad (dl_mascs, dl_solar, dl_osso_xs, dl_so2); run Python with -I.
+
+Scripts
+- 01_read_virs.py: parses the CDR binary (offsets from label/virsvc.fmt).
+- 02_reflectance.py: I/F = pi L d^2 / F, d = 0.7205 AU; keeps 256 footprints with incidence < 75 and emission < 70 deg.
+- 03_fit_osso.py: fits ln R = a + b x + c (500/lam)^4 minus sum N sigma to (a) the median spectrum and (b) PC1 of colour residuals
+  (ln R minus ln R at 650 nm, after a quadratic airmass trend). PC1 holds 94.7% of the colour variance and is the absorber contrast spectrum.
+  Also scans rigid energy shifts (up to 0.4 eV) and 1.5x broadening of the calculated bands.
+- 04_figure.py: osso_uv_test.png.
+
+Results (results.json)
+- PC1 rms: no absorber 0.0251; cis only 0.0250; trans only 0.0112; cis+trans as calculated 0.0099;
+  one Gaussian (370 nm, FWHM 110 nm) 0.0041; cis+trans with bands 1.5x broader, no shift 0.0036; with free shifts up to 0.4 eV 0.0026.
+  Bootstrap over footprints: rms spread about 1% of each value, so the ranking is stable.
+- Calculated OSSO fails at 400 to 440 nm (too little absorption) and 470 to 560 nm (too much continuum curvature).
+- With broadened bands the trans:cis column ratio from PC1 is 1.04.
+- Median spectrum, broadened shapes: effective slant columns cis 1.5e16, trans 2.3e16 per cm2; divided by median airmass 3.18:
+  5e15 and 7e15 (above-cloud equivalent). Real vertical columns are larger if the absorber is mixed into the cloud.
+- SO2 is not separable from the continuum terms in this range (fitted column 0).
+
+Interpretation
+- The spectral shape neither confirms nor excludes OSSO. A cis+trans pair with bands 1.5x broader than calculated fits as well as any
+  single broad band. Shape alone cannot pick between OSSO, ferric chloride and other broad absorbers at VIRS resolution and SNR.
+- Abundance is the problem: the needed columns are 25 to 100 times the photochemical prediction (about 2e14).
+- The cis share (about 5e15 above-cloud equivalent) sits at the top of the ALMA cis-OSSO ceiling (1.1e15 to 4.8e15). Trans is invisible to ALMA.
+- Infrared: not tested. VIRS NIR (850 to 1450 nm) has no predicted OSSO bands; S=O stretches near 8 to 9 um overlap SO2 and H2SO4 aerosol.
+  VEx SPICAV/VIRTIS need an ESA login (HTTP 401).
+
+# Ferric chloride test (05_fit_iron.py, 06_iron_figure.py -> fecl3_uv_test.png, results_iron.json)
+Lab spectra: Egan et al. 2025, Zenodo 10.5281/zenodo.15364165 (CC BY 4.0), Figure 5 (molar absorptivities of FeCl3 in HCl,
+ferric sulfate in H2SO4) and Figure 7 (mixed FeCl3 + ferric sulfate sample in H2SO4, its fitted chloride part, and the
+Perez-Hoyos 2018 absorber from MESSENGER). Fit range 300 to 700 nm (several lab spectra start at 300). All amounts held >= 0.
+Two cloud approximations: linear (ln R ~ -N sigma, thin absorbing layer) and deep cloud (ln R ~ -sqrt(absorption), semi-infinite).
+rms on PC1, linear / deep:
+- one Gaussian 0.0041 / 0.0041; no absorber 0.0282
+- OSSO as calculated 0.0102 / 0.0052; OSSO 1.5x broader 0.0036 / 0.0078
+- Perez-Hoyos absorber 0.0109 / 0.0070
+- FeCl3 in H2SO4 day 1 (chloride part) 0.0168 / 0.0085; FeCl3 4.15 M HCl 0.0178 / 0.0089; 12.2 M 0.0195 / 0.0112; 1.54 M 0.0252 / 0.0189
+- ferric sulfate fits as zero (peaks near 220 to 290 nm). Best chloride+sulfate mix = 90% chloride, no gain.
+Linear-mode Fe effective slant columns from the mean spectrum: 3e16 to 5e16 Fe per cm2.
+Reading: the ranking flips with the cloud model, and the retrieved MESSENGER absorber itself only scores 0.007 to 0.011,
+so differences below about 0.005 are model error, not evidence. Proper radiative transfer is the missing step.
+Earlier bug noted: first pass allowed negative amounts in PC1 fits (sulfate fitted as an anti-absorber); fixed.
+
+# Infrared and other ESA data
+VEx PSA ftp is open without login as of 15 Dec 2026: VIRTIS (VEX-V-VIRTIS-2-3-*), SPICAV UV cleaned RDRs (VEX-V-SPI-2-UVRDR-CLEANED-*),
+SPICAV IR, VMC. No credentials used.
+
+# SPICAV UV below-320 nm test (07 to 10)
+Data: PSA VEX-V-SPI-2-UVRDR-CLEANED-V1.0 (level 1A, dark-corrected counts, no radiometric or wavelength calibration), open without login.
+46 dayside nadir files (2006 to 2007; GEO_VENUS.TAB incidence < 70, emission < 30), 1.1 GB in scratchpad dl_spicav/fits.
+- 07: wavelength from solar lines (TSIS-1 HSRS): lambda = 214.9 - 0.526 (pixel - 200) nm, PSF 2.5 nm FWHM, corr 0.67 to 0.69, same in 3 files.
+- 08: PCA of within-orbit ln-count variations (2587 spectra of 20 s, 46 orbits). Dominated by smooth shapes; any smooth candidate
+  (FeCl3, sulfate, even with negative amount) lowers the misfit as a curvature term. Not interpretable. Kept for the record.
+- 09: DOAS-style fit in 285 to 312 nm: cubic + band part of SO2 (Blackie 2011, 198 K) + shift + offset terms; smooth tilt from the cubic.
+  Within-orbit SO2 slant-column scatter 4.7e16 cm-2 (formal error 0.7e16). Null tests (env NULL): template shifted by
+  -3/-2/-1.3/-0.6/+0.6/+1.3/+2/+3 nm gives 3.1/3.6/4.6/5.1/4.1/3.5/2.7/2.0e16; mirrored 3.4e16. So the band signal is at most a weak
+  excess over structured instrument noise. Smooth tilt vs SO2: r = -0.95 (real), -0.91 (mirrored), opposite sign to SO2's own effect:
+  an instrument common mode, not chemistry.
+- Conclusion: the below-320 nm test cannot be done with public level 1A counts. It needs calibrated reflectance (the SPICAV team's
+  level 1B/2 or published SO2 maps) and a full radiative-transfer fit.
+
+# Comparison with the SPICAV team's published SO2 (11, 12)
+Published products: no derived SO2 table or map is public. Marcq et al. 2020 (Icarus 335, 113368) reprocessed 2006 to 2014 and
+planned PSA delivery, but the PSA SPICAV ftp holds only EDR/RDR level 1A (checked 15 Dec 2026). Compared instead with the values
+printed in Marcq et al. 2011 (Icarus 211, 58) and Marcq et al. 2013 (Nature Geoscience 6, 25): low latitudes 5 to 50 um-atm
+(median about 10), falling poleward of about 25 deg to below 5; conversion about 10 ppbv at 72 km per um-atm (2013).
+- Overlap: 15 of the 19 orbits in Marcq 2011 Table 2 are in our 46 files (86, 100, 108, 110, 111, 149 to 153, 325, 326, 328, 332, 334).
+- Only within-orbit deviations can be compared (orbit mean is removed), so absolute columns and the 2007 rise cannot be tested.
+- Poleward gradient of vertical SO2 (|lat| > 25, 19 orbits): real template +0.030 +/- 0.006 um-atm/deg; Marcq-like expectation
+  -0.1 to -0.3. Wrong sign and 3 to 10 times too small. Null templates give the same sign: mirrored +0.019, shifts -2 to +1.3 nm
+  +0.016 to +0.030; only +3 nm gives about zero.
+- Within-orbit vertical scatter 0.65 um-atm (real) against 0.28 to 0.70 for null templates; published variation is tens of um-atm.
+- Conclusion: the level 1A band fit does not recover the published latitude structure. The fitted "SO2" is dominated by an
+  instrument or viewing-geometry common mode, which confirms that the below-320 nm test needs the calibrated products.

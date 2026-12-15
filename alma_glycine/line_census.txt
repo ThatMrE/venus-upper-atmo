@@ -1,0 +1,43 @@
+A. Window rest frequencies (set by the observers, proposal "Detecting and Mapping cis-OSSO on Venus"): strongest catalogue line within 0.5 MHz
+  245.256763 GHz: glycine II 245256.3850 MHz logI -2.64 Elow 203 K; cis-S2O2 (OSSO) 245256.7632 MHz logI -3.24 Elow 158 K
+  245.325906 GHz: cis-S2O2 (OSSO) 245325.9057 MHz logI -3.27 Elow 151 K
+  245.384298 GHz: cis-S2O2 (OSSO) 245384.2983 MHz logI -3.29 Elow 144 K
+  245.954189 GHz: cis-S2O2 (OSSO) 245954.1891 MHz logI -3.22 Elow 69 K
+  247.500804 GHz: cis-S2O2 (OSSO) 247500.8036 MHz logI -3.17 Elow 59 K
+  248.502329 GHz: cis-S2O2 (OSSO) 248502.3292 MHz logI -3.13 Elow 54 K
+  258.255826 GHz: SO 258255.8259 MHz logI -2.22 Elow 44 K
+  259.024109 GHz: cis-S2O2 (OSSO) 259024.1093 MHz logI -3.29 Elow 95 K
+  259.869650 GHz: cis-S2O2 (OSSO) 259869.6460 MHz logI -3.13 Elow 69 K
+  260.987374 GHz: cis-S2O2 (OSSO) 260987.3744 MHz logI -3.09 Elow 62 K
+  261.880182 GHz: cis-S2O2 (OSSO) 261880.1816 MHz logI -3.05 Elow 58 K
+
+B. Claimed glycine lines: every catalogue line within +-3 MHz (about +-3.5 km/s), strongest first
+  245.203 GHz:
+     glycine I        245203.5667 MHz (+0.69 km/s)  logI300  -4.19  Elow   226 K  36 730      35 729
+  245.234 GHz:
+     glycine I        245234.4769 MHz (+0.58 km/s)  logI300  -4.77  Elow   231 K  37 532      36 631
+  245.237 GHz:
+     glycine I        245234.4769 MHz (-3.08 km/s)  logI300  -4.77  Elow   231 K  37 532      36 631
+     glycine I        245237.8936 MHz (+1.09 km/s)  logI300  -5.37  Elow   830 K  652045      651946
+  245.311 GHz:
+     glycine I        245311.7706 MHz (+0.94 km/s)  logI300  -5.32  Elow   666 K  62 953      62 854
+  245.318 GHz:
+     glycine I        245318.4548 MHz (+0.56 km/s)  logI300  -5.31  Elow   546 K  3632 4      3532 3
+     glycine I        245318.4548 MHz (+0.56 km/s)  logI300  -5.31  Elow   546 K  3632 5      3532 4
+     glycine I        245315.9029 MHz (-2.56 km/s)  logI300  -5.32  Elow   666 K  621053      62 954
+  260.888 GHz:
+     glycine I        260888.5489 MHz (+0.63 km/s)  logI300  -4.40  Elow   351 K  381919      371918
+     glycine I        260888.5489 MHz (+0.63 km/s)  logI300  -4.40  Elow   351 K  381920      371919
+  261.000 GHz:
+     glycine I        261000.9267 MHz (+1.06 km/s)  logI300  -5.65  Elow  1117 K  762254      762155
+  261.034 GHz:
+     glycine II       261034.1994 MHz (+0.23 km/s)  logI300  -4.68  Elow  1000 K  731459      731460
+  261.845 GHz:
+     SO               261843.7210 MHz (-1.46 km/s)  logI300  -2.12  Elow    35 K   6 7         5 6
+     glycine II       261845.9887 MHz (+1.13 km/s)  logI300  -4.97  Elow   835 K  632241      632142
+  261.879 GHz:
+     cis-S2O2 (OSSO)  261880.1816 MHz (+1.35 km/s)  logI300  -3.05  Elow    58 K  1210 2      11 9 3
+     glycine I        261879.3851 MHz (+0.44 km/s)  logI300  -4.70  Elow    73 K  1313 0      1212 1
+     glycine I        261879.3851 MHz (+0.44 km/s)  logI300  -4.70  Elow    73 K  1313 1      1212 0
+  261.905 GHz:
+     glycine I        261905.4799 MHz (+0.55 km/s)  logI300  -4.97  Elow   108 K  24 817      23 716
