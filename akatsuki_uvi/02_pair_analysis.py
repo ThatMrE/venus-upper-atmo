@@ -16,9 +16,13 @@ def fsun(c, fw=14.0):
     w = np.exp(-0.5 * ((sw - c) / (fw / 2.3548)) ** 2); return float((sf * w).sum() / w.sum())      # W m-2 nm-1 at 1 AU
 FS = {283: fsun(283.0), 365: fsun(365.0)}
 AU = 1.495978707e8
+def geo(f):
+    import re as _re
+    a = _re.sub(r'_l2b_v\d+\.fit$', '_geo.fit', f); b = _re.sub(r'_l2b_', '_geo_', f)
+    return a if os.path.exists(a) else b
 def load(f):
     h = fits.open(f); L = h[1].data.astype(float); H = h[1].header
-    g = fits.open(f.replace('_l2b_', '_geo_')); lat, lon, lt, ph, inc, emi = (g[i].data.astype(float) for i in range(1, 7))
+    g = fits.open(geo(f)); lat, lon, lt, ph, inc, emi = (g[i].data.astype(float) for i in range(1, 7))
     band = int(H['FILTER'].split()[0]); d = float(H['S_DISTVS']) / AU
     IF = np.pi * L * 1e-9 / (FS[band] / d ** 2)                                          # W m-2 sr-1 m-1 -> per nm
     ok = np.isfinite(IF) & np.isfinite(lat) & (inc < 60) & (emi < 60) & (ph < 90) & (IF > 0)
@@ -29,12 +33,12 @@ def grid(lat, lon, R):
     s = np.bincount(k, R, 90 * 180); n = np.bincount(k, None, 90 * 180)
     G = np.full(90 * 180, np.nan); G[n >= 3] = s[n >= 3] / n[n >= 3]; return G.reshape(90, 180)
 res = []
-for f283 in sorted(glob.glob(D + '/uvi_*_283_l2b_v10.fit')):
+for f283 in sorted(glob.glob(D + '/uvi_*_283_l2b_v*.fit')):
     day = os.path.basename(f283)[4:12]
-    c365 = sorted(glob.glob(D + f'/uvi_{day}_*_365_l2b_v10.fit'))
-    if not c365 or not os.path.exists(f283.replace('_l2b_', '_geo_')): continue
+    c365 = sorted(glob.glob(D + f'/uvi_{day}_*_365_l2b_v*.fit'))
+    if not c365 or not os.path.exists(geo(f283)): continue
     f365 = c365[0]
-    if not os.path.exists(f365.replace('_l2b_', '_geo_')): continue
+    if not os.path.exists(geo(f365)): continue
     try:
         b1, t1, ph1, la1, lo1, lt1, R1 = load(f283); b2, t2, ph2, la2, lo2, lt2, R2 = load(f365)
     except Exception as e:
