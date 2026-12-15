@@ -131,3 +131,10 @@ Run Python with `-I`, from a directory outside the data, with the data paths pas
 | 4 | -0.0288 ± 0.0143 | -0.091 | -0.006 |
 
 - **Conclusion.** The band excess is insensitive to the leakage weights over a factor of 16: the neighbouring orders carry nearly the same acid continuum. Leakage as modelled does not explain the deficit. Remaining candidates: order-dependent transmittance calibration or wavenumber scale at orders 128 to 132.
+
+## Extinction near 3.0 um against Wilquet et al. 2012 (item 1)
+- soir_ext30.py: orders 148 to 150, slant opacity from the median transmittance (pixels 100 to 220), exponential fit over 74 to 90 km. Output results_ext30/soir_ext30.json.
+- |lat| < 30: beta(80 km) 4.2e-3 km-1 (10 to 90%: 2.5e-3 to 8.7e-3), slant opacity 1 at 82.9 km, n 43.
+- 30 to 60: 4.8e-3 km-1, opacity 1 at 83.0 km, n 22.
+- |lat| > 60: 4.2e-4 km-1 (2.5e-4 to 6.8e-4), opacity 1 at 71.3 km, n 109.
+- Wilquet et al. 2012: 1.3e-3 to 5.5e-3 km-1 at 80 km near the equator, at least 10 times lower at the poles; opacity 1 at 82 km (equator) and 73 km (pole). Agreement within the spread. The absolute calibration at 3.0 um is consistent with the team's, so the C-H deficit is not a gross transmittance error at these orders. The team published nothing at 3.4 um.

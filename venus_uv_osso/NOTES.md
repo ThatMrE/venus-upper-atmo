@@ -78,3 +78,26 @@ printed in Marcq et al. 2011 (Icarus 211, 58) and Marcq et al. 2013 (Nature Geos
 - Within-orbit vertical scatter 0.65 um-atm (real) against 0.28 to 0.70 for null templates; published variation is tens of um-atm.
 - Conclusion: the level 1A band fit does not recover the published latitude structure. The fitted "SO2" is dominated by an
   instrument or viewing-geometry common mode, which confirms that the below-320 nm test needs the calibrated products.
+
+# Layered radiative-transfer fit (13_layered_rt.py -> results_layered.json), item 4
+Two-stream, delta-Eddington adding model with these layers:
+- CO2 Rayleigh.
+- Haze: tau free, conservative.
+- Upper cloud: tau 10, g 0.75.
+- Semi-infinite lower cloud: flat co-albedo free.
+- I/F scale and a linear calibration tilt, both free.
+
+The absorber column is placed in the haze, the upper cloud or the lower cloud. The fit covers 300 to 700 nm, mean MESSENGER spectrum.
+- No absorber: rms 0.187 in ln I/F.
+- Calculated cis+trans OSSO: best 0.129 (upper cloud). Worse than every ferric chloride spectrum; its narrow calculated bands cannot match the broad absorber once multiple scattering shapes them.
+- FeCl3 in 12.2 M HCl: 0.064 (upper cloud). Egan chloride part: 0.068. FeCl3 in 4.15 M: 0.080. FeCl3 in 1.54 M: 0.076.
+- Perez-Hoyos empirical absorber: 0.081 (haze). It does not fit better than FeCl3, so the remaining misfit is mostly the model's continuum, not the candidate.
+- Placement: every lab candidate fits best in the upper cloud (57 to 70 km). Haze-only is worse by 0.01 to 0.05. The lower cloud is excluded (rms 0.15 or worse), consistent with the absorber sitting at or near the cloud tops.
+- Ranking reverses relative to the Beer-Lambert fits (OSSO 0.040 against FeCl3 0.074 there). The empirical fit's lambda^-4 term let a narrow band pair imitate a broad absorber. With layering and only a linear tilt, the broad iron band is preferred.
+- Limits:
+  - Two-stream, not a full phase function.
+  - Disc-mean geometry.
+  - Fixed cloud optical depth.
+  - No SO2 (minor above 300 nm).
+  - Calculated OSSO bands only; no measured gas-phase spectrum exists.
+  - VIRTIS spectra were not fitted (download not attempted, size). The latitude and year band-shape map uses Akatsuki 283/365 nm instead (akatsuki_uvi).
