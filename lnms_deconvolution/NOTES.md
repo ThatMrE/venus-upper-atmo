@@ -173,3 +173,10 @@ Sensitivity factors: 70 eV total ionization x parent fraction: H2O 2.28 x 0.74, 
 - Lindsay et al. 1996 (JGR 101, 21151; doi 10.1029/96JE02264; Rice data page table): SO+/SO2+ 0.019 at 15 eV, 0.271 at 20, 0.630 at 25, 0.800 at 30, 0.82 at 70 (interp). Fall vs 70 eV: 0.50 at 22 eV, 0.97 at 30 eV. NIST 70 eV spectrum (no. 191): 48/64 = 0.493. LNMS about 0.58. Absolute ratio is collection dependent.
 - Scan 39 (30 eV) allows SO+ fall <= 0.91 (rho 0.576), so effective energy >= 1.5 eV below nominal on the Lindsay curve. Offsets 0 to 4 eV: implied m/z 48 per 47 is 0 to 0.81 at 30 eV and 1.40 to 2.88 at 22 eV. Script 28's "fall 0.67" reference is not supported by the published curve (which gives 0.21 to 0.50).
 - DMSO (NIST C67685) per m/z 47: 63 10.1, 78 7.7, 61 1.71, 62 1.08, 48 0.91, 35 0.62. 62.994 (CH3SO+ 62.990, resp 0.98) needs 29,921 vs 7,131 above background; 19 of 20 scans short; corr with 47 excess 0.11. Also short at 35.005 and 60.968. DMSO <= about 25% overall, about 12% near the surface. 78.053 unusable (large unrelated signal).
+
+## Script 30: DMSO as a solvent, and apparent water
+- Usage: python3 -I 30_dmso_solvent_water.py gas_samples.csv calibration_fits.csv 28_sulfur_organic_mix.py nist_m47_dir dmso_jdx outdir > dmso_solvent_water.log. Output dmso_solvent_water.json.
+- Assumptions: 70 eV total cross sections CO2 3.52, H2O 2.28, SO2 4.1, DMSO 8 to 12 (no measurement; 1e-16 cm2). Ion-current shares CO2+ 0.77, H2O+ 0.79, SO2+ 0.48, DMSO m/z 63 0.289 (NIST). CO2+ from 44.991 / 0.0120. Mass-dependent transmission not modelled (factor about 2).
+- In-cloud (64.2 to 51.3 km): m/z 63 raw 1, background 2.0. DMSO < 0.61 to 0.91 ppm (95%).
+- Clog (50.3 to 32.3 km): DMSO/SO2 < 0.0034 to 0.0050 (95%). m/z 63/78 counts 0.025 against 1.57 for DMSO; DMSO could give at most 10 of the 639 m/z 78 counts.
+- Apparent water (cross-section scaled): 370 to 880 ppm at 59.9 to 51.3 km; 6,000 to 52,000 ppm below the clouds, peak near 10 km. Clog ratios are not mixing ratios (CO2 throttled). Literature gas: about 30 ppm below the clouds (Marcq et al. 2018). So LNMS water is inlet water from acid and hydrates.

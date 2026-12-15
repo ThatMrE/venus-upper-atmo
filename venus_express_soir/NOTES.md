@@ -107,7 +107,7 @@ Run Python with `-I`, from a directory outside the data, with the data paths pas
   - By altitude: -0.032 at 65 to 80 km, -0.023 at 80 to 95 km, -0.024 at 95 to 110 km.
   - By latitude: -0.027 above 60°, -0.019 below 60°.
   - By detector bin: -0.027 for bin 1, -0.035 for bin 2.
-  - This points to an order-dependent instrument effect, most likely the AOTF side-lobe weights.
+  - This points to an order-dependent instrument effect. The leakage test below rules out the AOTF side-order weights.
 - **Wide range (all orders, two sizes, cold acid).**
   - Most held-out orders fall within about 40% (ln 0.4).
   - Orders 121 to 133 run low and 145 to 156 run high; orders 148, 153, 165 and 166 are off by a factor of 1.6 to 9.
@@ -117,3 +117,17 @@ Run Python with `-I`, from a directory outside the data, with the data paths pas
   - The formal limit is f < 0.011 (95%, most permissive variant).
   - The roughly 3% on-band deficit survives every acid and size model.
   - If an unidentified depression were cancelling a real band, f could still reach about 0.1 to 0.2.
+
+## Leakage tests (item 1)
+- **Ghost-line regression (soir_leakage.py).** Regress each pixel's gas-line residual on the same-pixel residual shifted to the neighbouring orders. On the four-occultation subset the fitted scales were 0.19 to 2.7 between occultations and bins, with small formal errors. Not usable: HCl R-branch spacing (about 20 cm-1) is close to the free spectral range (22.4 cm-1), so a pixel's own lines and its ghosts coincide.
+- **Leakage scaling (run_leak.sh, SOIR_LEAK).** Main variant (Myhre 76% 213 K, modes 0.2/0.8, share 0.6), side-order AOTF weights multiplied by L and renormalised. Results in results_leak/.
+
+| L | On-band excess | f | f upper 95% |
+|---|---|---|---|
+| 0.25 | -0.0290 ± 0.0132 | -0.094 | -0.020 |
+| 0.5 | -0.0290 ± 0.0141 | -0.094 | -0.017 |
+| 1 (main) | -0.029 ± 0.014 | -0.093 | -0.013 |
+| 2 | -0.0287 ± 0.0142 | -0.091 | -0.011 |
+| 4 | -0.0288 ± 0.0143 | -0.091 | -0.006 |
+
+- **Conclusion.** The band excess is insensitive to the leakage weights over a factor of 16: the neighbouring orders carry nearly the same acid continuum. Leakage as modelled does not explain the deficit. Remaining candidates: order-dependent transmittance calibration or wavenumber scale at orders 128 to 132.

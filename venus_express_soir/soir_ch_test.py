@@ -36,8 +36,9 @@ WIN = [int(v) for v in os.environ.get('SOIR_WIN', '0,999').split(',')]   # order
 FIXR = float(os.environ.get('SOIR_FIXR', '0'))   # >0: hold lognormal rg (um) fixed
 MODES = [float(v) for v in os.environ['SOIR_MODES'].split(',')] if os.environ.get('SOIR_MODES') else None
 NKLAB = os.environ.get('SOIR_NKLABEL', '')
+LEAK = float(os.environ.get('SOIR_LEAK', '1'))
 TAG = f"wt{WT:g}_sg{SG:g}_win{WIN[0]}-{WIN[1]}" + (f"_{'eta' if os.environ.get('SOIR_MODES') else 'r'}{FIXR:g}" if FIXR > 0 else '') + \
-      (f"_bi{MODES[0]:g}-{MODES[1]:g}" if MODES else '') + (f"_{NKLAB}" if NKLAB else '')
+      (f"_bi{MODES[0]:g}-{MODES[1]:g}" if MODES else '') + (f"_{NKLAB}" if NKLAB else '') + (f"_leak{LEAK:g}" if LEAK != 1.0 else '')
 
 # ---------------- calibration ----------------
 aotf = {}
@@ -138,6 +139,8 @@ def weights(n, b, g, af):
     if A is None:
         A = aotf.get((n, 1))
     W = np.array([np.interp(m * g - nuA, AOFF, A, left=0, right=0) for m in ms])
+    if LEAK != 1.0:
+        W[ms != n] *= LEAK            # scale the side-order (leakage) weights
     W /= W.sum(0, keepdims=True)
     return ms, W, nuA
 
