@@ -402,3 +402,37 @@ formaldehyde-derived tars.
 9D Literature only: probe material outgassing/pyrolysis and lab tests of desulfonation, pyrolysis and heated
 formaldehyde or acetone in sulfuric acid (research_notes/lnms_contamination_sources.md,
 research_notes/aromatic_sulfonic_lab_tests.md).
+
+## Amendment 10 (2026-12-16): the four open items
+Written before the data tests below were run and before the four literature notes (research_notes/so2_depletion.md,
+organic_uv_absorber.md, phosphorus_carrier.md, mode3_particles.md) came back. Already known: the VeRa SO2 retrieval
+at 51 to 54 km (median 49 ppm, Amendment notes in venus_express_occultation/NOTES.md), the in-cloud P+ result
+(preprint Appendix B.1). LNMS channels 61.977, 65.961, 100.990, 123.920 have not been looked at in this session.
+
+10A SO2 sink budget. Needed loss flux phi = Kzz n dX/dz across the depletion layer, from published SO2 profiles and
+the published Kzz range (numbers taken from so2_depletion.md, written down before computing). For each proposed
+sink, the largest published or computed reactant supply (cations: the iron budget of Amendment 4 plus dust,
+volcanic and meteoric delivery; NH3; O2; photochemical oxidant). Stoichiometric sink: capable if its largest
+supply >= the smallest needed phi; incapable otherwise. Catalytic sink: capable if a published rate law, applied at
+cloud conditions with the measured or bounded catalyst and oxidant amounts, reaches the smallest phi; untestable if
+no rate law exists for 75 to 98 wt% H2SO4.
+10B Organic UV absorber. Shapes fitted with the layered model, 310 to 690 nm, rule of 3A/4B (against FeCl3 0.0501;
+with SO2 against 0.0305): (1) power law sigma ~ lambda^-AAE, AAE from 1 to 12 in steps of 0.5, best AAE reported
+(one extra free parameter, noted); (2) exponential sigma ~ exp(-S (lambda - 365)), S from 0.005 to 0.05 per nm;
+(3) every digital organic spectrum found. Mass budget: organic column needed = tau365 floor (0.238) / MAC(365);
+MAC range from the literature note. Compare with the SOIR organic limit (1% of droplet volume) applied to the
+cloud mass column above 57 km (from the literature). Verdict: organics allowed if a shape is not disfavoured and the
+needed column is below the SOIR-based ceiling; disfavoured if every shape is disfavoured or the column exceeds the
+ceiling by > 3.
+10C P+ carrier (LNMS). At the 51.3 km scan and below-cloud scans: predicted counts of P4+ (123.920), P2+ (61.977),
+PCl+ (65.961), PCl2+ (100.990) from NIST 70 eV patterns of P4 and PCl3 (if obtained), scaled to the P+ counts.
+Carrier excluded at a scan if a prediction exceeds the observed count's 95% upper limit by more than 3x; allowed
+otherwise. Channel offsets (0.02 to 0.08 amu from the ions) reduce response; a prediction that fails only through a
+0.08 amu channel is reported as weak. Instrument-source test: Spearman of P+/CO2 with n78/CO2 over post-clear 70 eV
+scans; instrument source indicated if > 0.6.
+10D Mode 3 particles. Ceiling on cloud liquid X-band absorption: per profile, the median of (alpha minus CO2) at 51
+to 54 km in out/offset_diag.npz (polar, HGA1, 2008 to 2012); report the population median and 84th percentile.
+Prediction: Rayleigh absorption of liquid H2SO4 (75 to 98 wt%, permittivity at 8.4 GHz from mode3_particles.md)
+for the published LCPS mode 3 mass loading at 51 to 54 km. Verdict: mode 3 as liquid acid excluded at that loading
+(for polar clouds) if prediction > 3x the 84th percentile ceiling; not testable if below the median; marginal
+between. Pioneer Venus sampled 4 N; the occultations are polar: stated as a caveat.
