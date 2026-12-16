@@ -318,3 +318,35 @@ The VeRa data cannot decide whether mode 3 is liquid. Caveats: the ceiling profi
 Literature notes (research_notes/mode3_particles.md): the LCPS raw data are not archived anywhere found; the nephelometer forced
 a factor 3 cut in mode 3 numbers; Toon 1984 fits all probe data with mode 3 as the tail of the acid mode. Dual X/Ka occultation
 (Akins 2023) reaches about 10 to 18 mg/m3, roughly the mode 3 signal, and is the realistic next test.
+
+## Post hoc follow-ups to Amendment 10 (not pre-registered)
+
+### Slow O2 mixing model for the SO2 loss (so2_budget/02_slow_mixing_model.py, 03_slow_mixing_figure.py, slow_mixing_model.png)
+1D steady state, 40 to 80 km: SO2 + 1/2 O2 in the droplets (48 to 70 km), O2 made at 72 km (5.8e12 cm-2 s-1, all of it
+allowed to reach SO2), rate constant fitted per mixing case. Results (misfit in dex against 52, 57, 62, 70 km points):
+
+| K in cloud | misfit | SO2 at 57 km (ppm) | O2 at 70 km (ppm) | O2 column above 65 km |
+|---|---|---|---|---|
+| 1e3 | 3.8 (SO2 gone above 59 km) | 9.4 | 3.5e4 | 5e22 |
+| 3e3 | 0.70 | 31 | 264 | 4e20 |
+| 1e4 | 0.83 | 49 | 54 | 8e19 |
+| 3e4 | 1.20 | 89 | 5.1 | 1.6e19 |
+| 1e5 | 1.68 | 103 | 1.0 | 1e19 |
+
+Observed limits: O2 under 3 ppm above the clouds, column under 8e17. Every case slow enough to remove SO2 overshoots O2 by
+1 to 4 orders; the cases that respect the O2 limit leave SO2 nearly untouched in the cloud. Slow O2 mixing therefore cannot
+explain the SO2 loss on its own. This is the known "O2 problem" of Venus models seen from the SO2 side.
+
+### P+ energy dependence and gas-flow test (lnms_deconvolution/38_p_energy_dependence.py, p_energy_dependence.json)
+Efficiency at E = [P+(E)/P+(70)] / [13CO2+(E)/13CO2+(70)], neighbours log-interpolated, exact Poisson 95% intervals.
+- In cloud, 22 eV (52.7 km): 1.47 [0.59, 3.03]; 30 eV (54.0 km): 1.08 [0.49, 2.04].
+- Below cloud, 22 eV (8.2 km): 0 counts, expected 14.1 if CO2-like, upper bound 0.26 (P = 7e-7); 30 eV (9.1 km): 0.44 [0.21, 0.80].
+- Predicted ratios (research_notes/p_filament_tests.md: BEB for P atoms, threshold estimates for parents, Song 2024 CO2):
+  free P atoms 1.3 to 2.0, P4 1.0 to 1.4, P2 0.9 to 1.1, PH3 0.56 to 0.73.
+- Reading: below the clouds P+ is a high-threshold fragment (onset near 20 eV), not atoms, P4, P2 or PH3. In the cloud the
+  value favours atoms or P4 mildly but cannot exclude PH3 (7 counts). With the coarse 43.991 peak instead: 1.89 [0.76, 3.88].
+- Gas-flow test, in-cloud 70 eV scans: P+ proportional to 13CO2 beats a constant background by delta logL 12.6.
+  The literature agent's clog test (10 frames, 1 count vs 6.4 per frame expected) excludes a stored filament reservoir at P about 1e-26.
+- Not excluded: an incoming P-bearing gas cracked to atoms on the hot tungsten filament. Ruling that in or out needs lab
+  scans (protocol in research_notes/p_filament_tests.md) or the filament settings in the PVLP Final Report at NASA Ames.
+- Caveat: the 31.006 neighbour (8 to 26 counts in cloud, 90 to 150 below) is not deconvolved here.

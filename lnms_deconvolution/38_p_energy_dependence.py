@@ -6,7 +6,8 @@ For each 22 or 30 eV scan: the 70 eV-equivalent P+ and CO2+ (43.991) are log-int
 in units of the CO2+ yield ratio at the same E. Confidence intervals: exact Poisson on the P(E) counts (others treated fixed).
 Second test: in-cloud 70 eV P+ counts vs a constant background (filament-resident source independent of gas flow)
 or proportional to CO2 (source carried in by the sample gas). Likelihood ratio on Poisson counts.
-Usage: python3 -I 38_p_energy_dependence.py gas_samples.csv out.json"""
+Normalizer: 44.991 (13CO2+, default; the 43.991 main peak is coarsely quantized near 2^19 to 2^21 and may be saturated) or 43.991.
+Usage: python3 -I 38_p_energy_dependence.py gas_samples.csv out.json [normalizer mass]"""
 import sys, csv, json
 import numpy as np
 from scipy import stats
@@ -14,7 +15,7 @@ r = list(csv.reader(open(sys.argv[1]))); h = r[0]
 rows = [x for x in r[1:] if x[h.index('alt')].strip() and x[h.index('eV')].strip()]
 g = lambda x, k: float(x[h.index(k)] or 'nan')
 z = np.array([g(x, 'alt') for x in rows]); ev = np.array([int(g(x, 'eV')) for x in rows])
-P = np.array([g(x, '30.973') for x in rows]); C = np.array([g(x, '43.991') for x in rows])
+P = np.array([g(x, '30.973') for x in rows]); NORM = sys.argv[3] if len(sys.argv) > 3 else '44.991'; C = np.array([g(x, NORM) for x in rows])
 ok70 = (ev == 70) & np.isfinite(P) & np.isfinite(C)
 def interp70(zz, v):
     i_hi = np.where(ok70 & (z > zz))[0]; i_lo = np.where(ok70 & (z < zz))[0]
