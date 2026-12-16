@@ -227,3 +227,64 @@ the same decision rule against FeCl3 (best rms 0.050): favoured if better by mor
 - Each candidate + SO2 (Bogumil cross-section), upper cloud, compared against FeCl3 + SO2 (rms 0.0305, found in the
   exploratory 320 nm run, not pre-registered then).
 An iron sulfate candidate "replaces FeCl3" if it is comparable or favoured both alone and with SO2.
+
+## Amendment 5 (2026-12-16): three explanations for the iron shortfall
+
+Amendment 4 found that no supply route holds the 1e16 to 1e17 Fe/cm2 the iron fits need (best steady route:
+meteoric 1.6e5 plus FeCl2 vapour 3.2e6 = 3.4e6 Fe/cm2/s). Three explanations, H1 iron is recycled for centuries,
+H2 the absorber needs much less iron, H3 the absorber is not iron. Six steps. Written and committed before any of
+them was run or any literature value for them was collected.
+
+Step 1 (H2): minimum iron column.
+- Required absorption optical depth at 365 nm, tau365 = tau_abs_peak x shape(365)/max(shape), from the layered fits
+  in results_layered.json (300 to 700 nm), for FeCl3 (12.2 M) and the Perez-Hoyos empirical absorber, every
+  placement with rms within 0.005 of that shape's best. The floor is the smallest such tau365.
+- Per-Fe cross-section at 365 nm (sigma365) for this list, from published values (sources recorded):
+  FeCl4- (ours, 12.2 M HCl); Fe(III) sulfate in 73 and 80 wt% H2SO4 (ours); FeOH2+ and Fe2(OH)2 4+; FeSO4+;
+  hematite, goethite and ferrihydrite or schwertmannite nanoparticles (small-particle absorption from n, k at about
+  365 nm, in a medium of index 1.43, per Fe atom); jarosite; [2Fe-2S] and [4Fe-4S] proteins; Fe(III) catecholate
+  siderophore; ferrioxalate; Fe(III) thiocyanate; Prussian blue; heme (Fe porphyrin, Soret band).
+- N_min = tau365 / sigma365.
+- Rule: H2 is dead for iron if N_min >= 1e15 Fe/cm2 for every species (ten times the best steady supply column of
+  about 1e14). Otherwise H2 survives for the species that fall below 1e15, which are named.
+
+Step 2 (H3, iron fingerprint): FeCl4- two-band ratio.
+- Decompose the 12.2 M HCl FeCl3 spectrum into Gaussians in wavenumber (bands near 240, 315 and 362 nm, 230 to
+  600 nm). Lab ratio = A315/A362.
+- Layered model, upper cloud, 300 to 690 nm, MESSENGER mean spectrum: absorber = A362 G362 + A315 (G315 + G240 at
+  its lab ratio to G315), plus SO2 (Bogumil), all amplitudes free and non-negative. rho = fitted ratio / lab ratio.
+  Second fit with rho fixed at 1.
+- Rule: FeCl4- fingerprint present if 0.5 <= rho <= 2 and forcing rho = 1 costs <= 0.005 rms. Absent if rho
+  outside 0.5 to 2 or forcing costs > 0.005. Absent counts against the chloride complex only, not all iron.
+
+Step 3 (H1): recycling column model.
+- 1D steady state, 0 to 70 km, VIRA air density. Fe enters at the cloud top. In the cloud (48 to 70 km) it rides in
+  droplets (mode 2, r 1 um, or mode 3, r 3.5 um) that settle (Stokes-Cunningham); below 48 km it is in dry residues
+  (r 0.1, 0.3 or 1 um). Eddy diffusion K: 1e3, 1e4 or 1e5 cm2/s below the cloud, 1e3 to 1e5 in the cloud. Surface:
+  perfect sink, or settling only.
+- Output: tau_eff = in-cloud (48 to 70 km) Fe column / supply flux.
+- Needed: 3e16 / 3.4e6 = 280 yr. Rule: H1 dead if tau_eff < 28 yr everywhere on the grid; alive if tau_eff >= 280 yr
+  somewhere on the grid; marginal otherwise.
+- Also reported (no rule): the altitude below which Fe2(SO4)3 is unstable to Fe2O3 + SO3 (JANAF), with SO3 from
+  H2SO4 vapour at 1 to 10 ppm below the cloud.
+
+Step 4 (H1, observation): is there an iron reservoir in the lower haze?
+- Collect in-situ particle composition and size data below and in the clouds (Vega 1 and 2 X-ray fluorescence,
+  Venera 12 to 14, Pioneer Venus LCPS lower haze).
+- H1's prediction: the steady Fe mass density in the haze for the best grid point of step 3.
+- Rule: H1 contradicted if a published Fe upper limit is below the prediction; supported if Fe is reported at or
+  above it; inconclusive otherwise.
+
+Step 5 (H3, behaviour in time): Akatsuki UVI morning against afternoon.
+- The 14 usable 283/365 nm pairs (akatsuki_uvi/). Per image, |lat| < 30 deg, incidence and emission < 70 deg:
+  fit ln(I/F) = a + k ln(mu0) + (k - 1) ln(mu) (Minnaert), keep residuals. A = median residual for local time 13 to
+  16 h minus 8 to 11 h. A365 and A283 per pair.
+- In-situ photochemistry from SO2 predicts opposite signs (365 nm darker in the afternoon while SO2, 283 nm, is used
+  up). An inert transported absorber (iron or any other) predicts the same sign (both follow the same air).
+- Rule: favours in-situ production if >= 10 of 14 pairs have opposite signs; favours an inert absorber if >= 10 have
+  the same sign; else inconclusive. Thermal tides confound this, so it is a consistency test, not a kill.
+
+Step 6: what a probe must measure.
+- Predicted Fe/S atom ratio in upper-cloud particles (57 to 70 km, H2SO4 mass loading 0.3 to 3 mg/m3, 80 wt%) for
+  (a) the iron absorber (1.5e16 to 9e16 Fe/cm2) and (b) supply-limited iron (1e14 Fe/cm2). No rule: this gives the
+  detection limit an X-ray fluorescence or mass spectrometer must reach to tell them apart.
