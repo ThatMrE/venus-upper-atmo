@@ -234,3 +234,32 @@ supply or recycling physics holds more than about 1e14. H1 and H2 fail. The one 
 the LNMS iron, which is far larger than either and sits below the absorbing layer. H3 (not iron) is the simplest
 reading, unless the LNMS iron is real and its holding mechanism is found.
 Figure: iron_tests/iron_hypotheses.png.
+
+## Amendment 6B (2026-12-16): heme family, missing iron species, non-iron candidates (iron_tests/08_amendment6b.py)
+Sources: research_notes/iron_uv_cross_sections_2.md, research_notes/uv_absorber_alternatives_and_probes.md.
+Minimum column (tau365 floor 0.238; under 1e15 Fe/cm2 needs eps > 62,000 per Fe):
+| Species | eps ~365 (per Fe or molecule) | N_min | status |
+|---|---|---|---|
+| hematin, acetic acid | 72,800 | 8.6e14 | verified |
+| hemin monomer / pi-pi dimer / mu-oxo dimer | 36,000 / 55,000 / 46,000 | 1.7e15 / 1.1e15 / 1.4e15 | figure |
+| Fe(TPrP)Cl (Fe(TPP)Cl analogue, 378 nm) | 57,500 | 1.1e15 | proxy |
+| Fe2(OH)2 4+ | 315 (table) to 500 (figure) | 1.2e17 to 2.0e17 | verified table |
+| ferrioxalate | 625 | 1.0e17 | figure |
+| FeSCN2+ (band max, not water) | 13,700 | >= 4.5e15 | upper bound |
+| PPIX ester / H4TPP2+ / chlorin e6 / B12 (no Fe) | 42,900 / 25,300 / 47,800 / 24,900 | 1.5e15 / 2.5e15 / 1.3e15 / 2.5e15 molecules | verified |
+| ferrihydrite, schwertmannite, jarosite | no UV n,k found | - | - |
+By the letter of the step 1 rule, H2 survives for one iron species: hematin (Fe protoporphyrin IX) in acetic acid.
+Chemistry caveat: Fe porphyrins are demetallated by 96% H2SO4 within 15 min (Pleyer et al. 2022, Astrobiology,
+doi 10.1089/ast.2021.0144); the ligand survives as the dication, which carries no iron.
+Shape fits (310 to 690 nm, rule of 3A/4B, FeCl3 0.0501, FeCl3 + SO2 0.0305): every digital spectrum is disfavoured.
+| Candidate | best layer | rms | vs FeCl3 | +SO2 rms | vs FeCl3+SO2 |
+|---|---|---|---|---|---|
+| hematin | upper | 0.1532 | +0.103 | 0.0796 | +0.049 |
+| PPIX dimethyl ester | lower | 0.1744 | +0.124 | 0.0904 | +0.060 |
+| H4TPP2+ dication | lower | 0.1580 | +0.108 | 0.1202 | +0.090 |
+| chlorin e6 | lower | 0.1598 | +0.110 | 0.0864 | +0.056 |
+| vitamin B12 | haze | 0.1761 | +0.126 | 0.1203 | +0.090 |
+Porphyrin Soret bands are 30 to 40 nm wide; the Venus absorber spans about 300 to 500 nm.
+Deviation: no fit for S3, S4, Sx, NOHSO4 or Cl2. Only hot-gas (723 to 843 K) S3/S4 spectra exist, Sx has no
+lab spectrum, and the literature already rejects Cl2 and NOHSO4 (Petkowski et al. 2024) and polysulfur at
+cloud top (Lefevre et al. 2026). Recorded here, not run.
