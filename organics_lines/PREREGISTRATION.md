@@ -318,3 +318,32 @@ research_notes/iron_uv_cross_sections_2.md and research_notes/uv_absorber_altern
 - Non-iron: S3, S4, polysulfur Sx, NOHSO4, Cl2, and any other candidate with a spectrum.
 Fits and decision rule: identical to Amendment 3A/4B (layered model, best placement, 310 to 690 nm, against FeCl3
 0.050: favoured < -0.005, comparable within 0.005, disfavoured > +0.005; with SO2 against FeCl3 + SO2 0.0305).
+
+## Amendment 7 (2026-12-16): is the LNMS 70/72 signal an instrument artifact or a measurement artifact?
+Prompt: the user notes that a ratio that sits at the same value in every altitude band could be an error.
+Two kinds of error are tested separately.
+- Measurement error: counting noise, background choice, the analysis itself.
+- Instrument error: counts the instrument makes itself (pressure-scaled ion-source background, electronic
+  crosstalk from a large peak, metal from the inlet hardware).
+Note on the premise: one real species also gives one fixed isotope ratio at every altitude, so a constant ratio
+alone does not separate a real signal from an artifact. The tests below look at what the counts follow.
+Not blind: the 70 eV per-scan counts of 43.991 (CO2), 69.971, 71.973, 74.927 and the HCl channels were printed
+before this amendment was written. Rules were set after that view and are marked as such.
+Data and background as in 6A unless stated. Per-scan net counts n70, n72 = raw minus 6A background.
+
+7A (measurement: is the ratio constant within counting noise?). Chi-square test of the 70:72 split over the
+21 signal scans (scans with n70 + n72 < 5 pooled with their neighbour). Logistic slope of the split vs altitude.
+Rule: p < 0.01 in either test = ratio varies beyond counting noise.
+7B (measurement: background choice). R recomputed with 4 other backgrounds: none; 55.4 to 64.2 km only;
+32.3 to 48.4 km (clogged inlet) only; 24.4 to 25.9 km only. Rule: robust if every R falls in the 6A interval
+(0.221 to 0.335).
+7C (instrument: pressure-scaled background). Ratio n72 / CO2(43.991) per scan. Rule: if its coefficient of
+variation over the signal scans is < 30% the 72 counts scale with ion-source pressure (instrument or ambient
+gas). If n72 has an interior maximum (peak scan not at the lowest altitude, and lowest-altitude n72 < 50% of
+peak) while CO2 rises monotonically, the signal is a transient tied to an inlet event, not ambient gas.
+7D (instrument: hardware metal). Stainless steel corroded by acid would release Cr with Fe. Channel 51.980 is
+52Cr+ (51.940) or HOCl+ (51.971). Spearman correlation over the signal scans of n52 (background subtracted)
+with n72 and with H37Cl (37.968). Rule: hardware Cr indicated if rho(52, 72) > 0.6 and rho(52, 72) >
+rho(52, HCl) + 0.2. Not indicated otherwise. Ni (58, 60) has no usable channel.
+7E (instrument: crosstalk). For each channel with a peak count > 500 in the signal scans, the coefficient of
+variation of n72 / channel. Rule: crosstalk candidate if any CV < 30% and that channel is within 6 amu of 72.
