@@ -60,7 +60,7 @@ Krasnopolsky 2006 adds: "Some of these data and identifications are rather uncer
   - Lower limit of Cl 0.3 mg/m3.
   - No Fe reported.
   - Titov 2018 restates these values as "0.3 mg/m3 for chlorine, compared to 2 mg/m3 for sulphur" [READ].
-  - Zolotov: "2–10 mg m−3 for sulfur and >0.3 mg m−3 for Cl in the lower cloud aerosol" [READ].
+  - Zolotov: "2-10 mg m−3 for sulfur and >0.3 mg m−3 for Cl in the lower cloud aerosol" [READ].
 - **Not obtained:** the Fe count rates, Fe/S or Fe/Cl numbers, and mg/m3 values in Andreichikov 1987a,b.
 
 ## 2. Venera 12, 13 and 14 cloud aerosol XRF (Petryanov, Surkov, Andreichikov)
@@ -94,7 +94,7 @@ Krasnopolsky 2006 adds: "Some of these data and identifications are rather uncer
 | Lower haze | 31-47.5 | 482-367 | 0.1-0.2 | (2) 20 | 0.2 | H2SO4 + contaminants |
 | Precloud layers | 46 and 47.5 | 378, 367 | 0.05, 0.1 | 50, 150 | bimodal 0.3 and 2.0 | H2SO4 + contaminants |
 
-The diameter column in the table was partly scrambled in the PDF text. Petkowski 2024 Table lists the lower haze as N "2–20" cm-3, 0.2 µm, composition "Unknown". [READ]
+The diameter column in the table was partly scrambled in the PDF text. Petkowski 2024 Table lists the lower haze as N "2-20" cm-3, 0.2 µm, composition "Unknown". [READ]
 
 **Table 4.** Lower haze mode 1 (log-normal) parameters:
 
@@ -136,7 +136,7 @@ The diameter column in the table was partly scrambled in the PDF text. Petkowski
   - The authors say: "If chlorine turns out to be a measurement artifact, then sulfates are the preferred choice."
   - Surkov's 2 mg m-3 Cl "is about a factor of 10 less than the integrated mass of mode 3 for the same altitude column."
 - Other in-situ haze data:
-  - Vega data "suggest a dense (0.1–2 mg m−3) sub-cloud haze of small (<0.25 μm) particles down to ≈35 km" [READ: Zolotov, citing Gnedykh et al. 1987].
+  - Vega data "suggest a dense (0.1-2 mg m−3) sub-cloud haze of small (<0.25 μm) particles down to ≈35 km" [READ: Zolotov, citing Gnedykh et al. 1987].
   - This disagrees with the LCPS ≈0.006 mg m-3 lower-haze mean by 1-3 orders of magnitude.
 
 ## 4. Later reanalyses and discussions of Fe

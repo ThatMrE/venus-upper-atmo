@@ -192,3 +192,45 @@ spectra fit? Pre-registered in commit 044d0f8 before any run.
 - Limits: global mixing assumed; no recycling of iron between the haze below the clouds and the droplets; JANAF
   values at 740 K with surface minerals at unit activity; meteoric Fe treated as all delivered and soluble.
 Figure: iron_source/iron_source_and_sulfate.png.
+
+# Three explanations for the iron shortfall (iron_tests/, akatsuki_uvi/03_localtime.py; Amendment 5)
+Pre-registered in a37b180 before any step ran. Literature inputs: research_notes/iron_uv_cross_sections.md and
+research_notes/venus_cloud_iron_insitu.md (each value marked verified, read off a figure, or snippet).
+
+| Step | Hypothesis | Result | Verdict (pre-registered rule) |
+|---|---|---|---|
+| 1 | H2 less iron | tau365 floor 0.24 (Perez-Hoyos shape in the haze). Lowest N_min measured at 365 nm: deoxyhemoglobin 1.8e15, oxyhemoglobin 2.8e15; FeCl4- 1.3e16; hematite 3.9e16; Fe(III) in H2SO4 2.1e17 | H2 dead for iron |
+| 2 | iron fingerprint | FeCl4- 315:362 ratio 0.96 x lab; forcing lab ratio costs 0.0000 | fingerprint present, but see power check |
+| 3 | H1 recycling | tau_eff 0.2 to 18.5 yr over the whole grid (needed 280, kill line 28) | H1 dead |
+| 4 | H1 reservoir | H1 best case predicts 2e-4 mg/m3 Fe at 48-51 km; Mogul et al. 2027 report 0.8 +/- 0.5 | "supported" by the letter of the rule |
+| 5 | in-situ vs inert | only 5 of 14 pairs cover both 8-11 h and 13-16 h; all 5 same sign | inconclusive |
+| 6 | probe target | iron absorber Fe/S 8e-4 to 5e-2; supply-limited 5e-6 to 5e-5 | (no rule) a probe needs about 1e-4 |
+
+Notes on each step:
+- Step 1. The only way under 1e15 is a heme Soret band (131,000 per Fe at 414 nm) moved to 365 nm, an upper bound
+  that no known heme meets, and heme's narrow Soret band does not match the broad Venus absorber. Missing data:
+  Fe2(OH)2 4+, ferrihydrite, schwertmannite, jarosite, ferrioxalate, FeSCN2+, goethite (limonite stand-in only).
+  Band-maximum values used as upper bounds favour H2, so the verdict is conservative for those rows.
+- Step 2 power check (02b_power.py, not pre-registered): rms 0.0407 with no 315 nm band (rho 0), 0.0381 at rho 1,
+  0.0398 at rho 2, 0.0442 at rho 4. Removing the 315 nm band costs 0.0026, below the 0.005 model error, because SO2
+  covers the same range. The test passes but has little power: the spectrum allows FeCl4- without requiring it.
+- Step 3. Recycled particles mix through the whole column and about 98% of the air is below 48 km, so even iron that
+  never leaves the atmosphere (settling-only surface, total residence up to 420 yr) spends little of it in the cloud.
+  Fe2(SO4)3 stays stable to within 0.3 km of the surface (JANAF, SO3 1 to 10 ppm), so breakdown is not the limit.
+  Deposition velocities of 0.01 and 0.1 cm/s (deviation, added) change nothing.
+- Step 4. The Mogul et al. (EPSL 699, 120500; Pioneer Venus LNMS reanalysis) Fe is 3600 times what the best recycling
+  case can hold, and as a column (2.6e18 Fe/cm2 at 48-51 km) 30 to 260 times what the UV fits need, but in the lower
+  cloud, under most of the cloud optical depth. Formally H1 "supported", physically a contradiction: either the LNMS
+  Fe is not cloud iron (inlet or instrument origin), or a process not in any model here holds iron in the cloud.
+  The Fe:sulfate mole ratio of 2 is also 40 to 2500 times the iron-absorber prediction for the upper cloud.
+  Literature note: the Petryanov et al. 1981 Fe/Cl X-ray detection is Venera 12; Titov 2018 and Petkowski 2024
+  attribute it to Venera 13/14.
+- Step 5. All five usable pairs are brighter in the afternoon in both bands, which looks like leftover photometry
+  (Minnaert k differs strongly between bands and images). The archive sample does not test the question.
+- Step 6. A probe resolving Fe/S near 1e-4 in 57 to 70 km particles separates an iron absorber from supply-limited
+  iron by more than a factor of 10 on either side.
+Conclusion: within iron, the absorber needs at least about 1e16 Fe/cm2 (every measured species), and nothing in the
+supply or recycling physics holds more than about 1e14. H1 and H2 fail. The one datum that points the other way is
+the LNMS iron, which is far larger than either and sits below the absorbing layer. H3 (not iron) is the simplest
+reading, unless the LNMS iron is real and its holding mechanism is found.
+Figure: iron_tests/iron_hypotheses.png.
