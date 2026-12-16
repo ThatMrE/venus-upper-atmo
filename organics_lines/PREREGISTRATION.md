@@ -379,3 +379,26 @@ null. Otherwise 3 sigma upper limit on the slant column per altitude bin.
 8G Not testable, recorded without analysis: ALMA and JCMT (benzene has no permanent dipole, so no pure rotational
 lines), MESSENGER VIRS and Akatsuki UVI (no benzene absorption above 275 nm), radio occultation (no species
 identification).
+
+## Amendment 9 (2026-12-16): SO2 co-release, aromatic sulfonic acids, contamination, lab analogues
+Not blind: the 70 eV 63.962 (SO2+) profile was printed earlier (Amendment 7 table). 47.966 (SO+) and 79.958
+(SO3+ 79.957) have not been examined.
+9A SO2/SO3 co-release. 70 eV scans at <= 25.9 km. x = net n78 / CO2(43.991); y = channel / CO2 for 63.962,
+47.966 and 79.958. Spearman rho(y, x): co-release indicated if rho > 0.6, not indicated if rho < 0.3,
+unclear between. For 63.962, linear fit y = a + b x; desulfonation (one SO3 or SO2 per ring) predicts
+b = 0.47 (SO2+ per SO2 2.9 A2 x 0.5 parent share; C6H6+ per benzene 16 A2 x 0.387); consistent if the 95%
+bootstrap interval of b overlaps 0.16 to 1.4 (factor 3). Interpretation limit set now: hot trapped H2SO4 also
+gives SO3 + H2O by itself, so co-release cannot prove desulfonation; absence of co-release argues against it.
+9B Candidate compounds in LNMS (benzenesulfonic acid, mesitylene, toluene, phenol, p-toluenesulfonic acid,
+dibenzothiophene, if NIST EI spectra are obtained). For each of the 6 strongest NIST peaks, the LNMS channel
+within 0.08 amu of the exact ion mass, if any. Each available channel: Spearman with n78 over post-clear 70 eV
+scans and ratio to n78 against NIST. Verdict per compound: inconsistent if a peak >= 50% of base has a channel
+and that channel shows no transient (rho < 0.3); consistent if every available peak >= 20% tracks (rho > 0.6);
+untestable if no channel; mixed otherwise.
+9C Spectra. If a mesitylene gas UV cross-section is found: SPICAV search as 8E. If a gas IR cross-section is
+found: SOIR order 136 as 8F. If a UV spectrum of benzenesulfonic acid or a sulfonated tar in acid is found:
+layered MESSENGER fit as 3A (rule against FeCl3 0.050). The earlier red-oil fit (Amendment 3A) stands for
+formaldehyde-derived tars.
+9D Literature only: probe material outgassing/pyrolysis and lab tests of desulfonation, pyrolysis and heated
+formaldehyde or acetone in sulfuric acid (research_notes/lnms_contamination_sources.md,
+research_notes/aromatic_sulfonic_lab_tests.md).
