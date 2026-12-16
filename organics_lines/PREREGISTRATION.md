@@ -108,3 +108,51 @@ Statistic, per order file:
 
 Decision rule: as for the millimetre search. HCl must reach z >= 4 for the test to count as sensitive.
 Limits: 3 x sd(null) in x, as a mixing ratio near 70 to 100 km (order of magnitude, because N_air is a simple model).
+
+## Amendment 3 (committed before any red-oil fit and before the raw total-power data were calibrated)
+
+### 3A. Red oil in the MESSENGER ultraviolet spectrum
+
+Reason: acid-catalysed formaldehyde chemistry would leave its products in the cloud droplets as "red oil", a mixture
+of conjugated compounds whose absorption broadens and spreads to longer wavelengths as it ages. Gas-phase searches
+above 70 km cannot see it. The test asks whether the measured spectra of such mixtures fit the Venus ultraviolet
+absorber.
+
+Lab spectra: Spacek, Lee, Rimmer and Petkowski, arXiv 2505.00880 (CC BY 4.0). No numeric data are published, so the
+curves are digitized from the figure images (venus_uv_osso/red_oil/01_digitize.py, with an overlay check image):
+- Fig. 4: formaldehyde after 60 min at 120 C in 85% w/w H2SO4 (310 to 694 nm).
+- Fig. 5: glucose products in 85% H2SO4 at 60 C, initial, 1 h and 5 h, an ageing series (used from 300 nm).
+Only the shapes are used. The amount is a free parameter.
+
+Fits, on the same MESSENGER VIRS spectra as before:
+1. Layered radiative transfer (13_layered_rt.py model): each candidate in the haze, the upper cloud or the lower cloud.
+2. Beer-Lambert fit to PC1, the contrast spectrum (05_fit_iron.py model).
+3. Two components: FeCl3 in 12.2 M HCl plus each red-oil shape, layered model, upper cloud.
+All fits use 310 to 690 nm, the range where every candidate has data. No absorber, FeCl3 (12.2 M) and the
+Perez-Hoyos absorber are refitted on that range so that the comparison is like for like.
+
+Decision rule. Earlier work put model error at about 0.005 in rms. With the best placement for each candidate:
+- Favoured: rms below the FeCl3 rms by more than 0.005.
+- Comparable: within 0.005.
+- Disfavoured: worse than FeCl3 by more than 0.005.
+In the two-component fit, red oil counts as a contributor only if adding it lowers the FeCl3-only rms by more than
+0.005 with a non-zero red-oil amount. The glucose initial, 1 h and 5 h shapes are reported in order of age, to see
+whether ageing moves the fit towards or away from Venus. That ordering is descriptive, not a test.
+
+### 3B. Raw total-power data of 2021.2.00096.S, without baseline subtraction
+
+Reason: the TP21 archive cubes failed the positive control (HDO z = +2.1), apparently because the pipeline baseline
+fit removed the broad Venus lines.
+
+Data: ASDM uid://A002/Xf8816f/X749f (2.1 GB) and the observatory calibration tables from the member's auxiliary
+products. Processing in CASA 6.7:
+- importasdm (autocorrelations).
+- applycal with the stored Tsys, sky (position switch) and Jy/K tables, as in the archive calapply.txt.
+- sdatmcor with the pipeline's parameters.
+- No sdbaseline.
+- tsdimaging for spws 17, 19, 21 and 23, all four antennas, on the pipeline's grid, in the source (Venus) frame.
+
+Spectrum: mean of the 3 x 3 pixels at the ephemeris centre, y = S / median(S) - 1 for each spw (line to continuum,
+as for JCMT). Search: 02_search.py unchanged (species, widths, null, injections, decision rule). The positive
+control is HDO 225.897 GHz, which must reach z >= 4. Formaldehyde 225.698 GHz is the main target. If the control
+fails, the set is reported as insensitive and no limits are given.
