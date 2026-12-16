@@ -1,0 +1,63 @@
+# Small-molecule search in public millimetre spectra of Venus: notes
+
+Pre-registration: `PREREGISTRATION.md`, commit 6f81fe0 (before the search), Amendment 1 commit b51df3f (before the
+new spectra were extracted).
+
+Scripts
+- `01_build_spectra.py`: Venus-frame l:c stacks for JCMT 2022, 2023, 2025 (J22, J23, J25), ALMA 12 m 2019 (A12), ACA 2019 (ACA).
+- `03_build_extra.py`: Amendment 1 sets: ALMA total power 2022 (TP21), ACA 7 m 2022 (ACA21), ALMA total power 2016 (TP16).
+- `02_search.py spectra.npz[,extra.npz] catdir catdir.cat results.json`: the matched filter, null and injection.
+- `04_figure.py results.json organics_mm_search.png`.
+Outputs: `results.json`, `search.log`, `organics_mm_search.png`. Spectra and archive downloads are in the session
+scratchpad and are not preserved. The JCMT index and files are the phosphine-test ones (see ../jcmt_phosphine/NOTES.md).
+
+## Changes to the plan
+
+1. JCMT stacking: the first version kept only grid points covered by every observation, which cut J23 to 0.74 GHz
+   because the LO tuning differs between nights. Changed before the search was run to: remove each observation's
+   linear trend, then keep grid points covered by at least 90% of the total weight. The pre-registration only said
+   "stacked with weights 1/rms^2", so this fills in a detail.
+2. Lines closer than one FWHM share a box (the box model sums them), so blended lines are not counted twice.
+3. Added CO, 13CO and C18O to the control masks for the Amendment 1 sets (CO lines are in TP16).
+
+## Results
+
+Positive controls (z >= 4 needed for a set to count as sensitive):
+- J23: SO2 z +5.3 (FWHM 2) and +4.6 (FWHM 5); HDO +3.9 and +3.3. Sensitive.
+- A12: HDO +5.9 and +4.7. Sensitive (archive-cube scale: the cube shows about 15% of a disc-wide line).
+- J22 (HDO +3.0, SO2 -1.6), J25 (HDO +2.4, SO2 +0.9), ACA (SO +0.6): controls fail. Reported, not used for limits.
+- TP21 (HDO +2.1), ACA21 (HDO -0.9), TP16 (SO2 -0.1, C18O +3.0 at FWHM 5): controls fail. In TP21 the HDO 225.9 GHz
+  line is barely visible; the total-power pipeline removes baselines and probably most of the broad Venus lines.
+
+Search result: no tested species shows absorption with z >= 3 in any set. Every |z| >= 3 result is either a control
+or emission-signed (ACA HO2 at 262.004 GHz sits on the last channels of a window, an edge effect; ACA21 H2CS -3.2,
+KCl -3.4; J22 C2H5OH -3.1 at FWHM 5).
+
+Formaldehyde: not tested in a sensitive set. JCMT and the ALMA 12 m windows hold no H2CO line. The ACA 2019 windows
+hold one weak line. The three archive sets that hold strong H2CO lines (225.698, 218.476, 218.760 GHz) fail their
+positive controls. H2CO z values there: TP21 -0.7, TP16 -1.5, ACA21 +0.9, so no narrow line is seen, but no calibrated
+limit can be set.
+
+3-sigma limits in the sensitive sets (FWHM 2 km/s; column N for continuum Tb 300 to 250 K and Tex 200 K; the ppb
+column divides by a rough air column of 4.6e23 cm^-2 above 70 km and is only an order of magnitude):
+
+| Set | Species | Lines | z (FWHM 2 / 5) | N limit (cm^-2) | Rough ppb above 70 km |
+|---|---|---|---|---|---|
+| J23 | CH3OH | 6 | -0.1 / -0.1 | 8.8e14 to 1.5e15 | 1.9 to 3.2 |
+| J23 | NH2CHO (formamide) | 1 | +0.4 / +0.3 | 2.0e13 to 3.3e13 | 0.04 to 0.07 |
+| J23 | CH2NH | 5 | -1.7 / -1.5 | 8.0e13 to 1.3e14 | 0.2 to 0.3 |
+| J23 | CH3COCH3 (acetone) | 60 | +0.3 / +0.3 | 5.9e14 to 9.9e14 | 1.3 to 2.2 |
+| J23 | H2O2 | 1 | +0.8 / +1.0 | 1.6e15 to 2.7e15 | 4 to 6 |
+| J23 | HNO3 | 111 | +0.1 / +0.2 | 1.8e15 to 2.9e15 | 4 to 6 |
+| J23 | CH3OCH3 | 15 | -0.5 / -0.6 | 2.2e15 to 3.6e15 | 5 to 8 |
+| J23 | CH3NH2 | 43 | -0.4 / -0.2 | 4.3e15 to 7.2e15 | 9 to 16 |
+| A12 | CH3CHO (acetaldehyde) | 7 | +0.1 / +0.1 | 3.5e15 to 5.9e15 (cube scale) | 8 to 13 (x about 6.6 for the cube response) |
+
+HCOOH, HO2 and NO have only weak lines in these bands, so their limits are not useful. HCN, HNC, CS, H2S and ClO have no
+catalogued line in any set (HCN 265.886 GHz sits just below the JCMT coverage).
+
+Limits of this test
+- Narrow lines only (FWHM 2 and 5 km/s), so it probes the mesosphere above about 70 km. Broad, pressure-broadened
+  absorption from the upper cloud is removed by the cubic baseline and is not tested.
+- Line strengths at a single temperature (200 K) and a single contrast factor. The ppb column is rough.
+- Archive products, not my own calibration. The total-power products look baseline-subtracted.

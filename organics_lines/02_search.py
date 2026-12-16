@@ -7,7 +7,7 @@ box = Neff x mean over the box of sum_j sigma_j g(v - v_j) (sigma at T = 200 K);
 boxes (weights from the window residual sd). Null: the same at shifts u in [-100, 100] km/s, |u| >= 15, step 1,
 skipping shifts with any box within 10 km/s of a control line. z = Neff / sd(null).
 
-Usage: python3 -I 02_search.py spectra.npz <JPL catalogue dir> <catdir.cat> out.json
+Usage: python3 -I 02_search.py spectra.npz[,more.npz] <JPL catalogue dir> <catdir.cat> out.json
 """
 import sys, os, json
 import numpy as np
@@ -15,11 +15,12 @@ import numpy as np
 spf, catd, catdir_f, outf = sys.argv[1:5]
 C = 299792.458; T = 200.0; WIN = 40.0
 rng = np.random.default_rng(11)
-z = np.load(spf)
-SETS = ['J22', 'J23', 'J25', 'A12', 'ACA']
-SPEC = {}
-for s in SETS:
-    SPEC[s] = (z[s + '_f'], z[s + '_y'], z[s + '_seg'])
+SPEC = {}; SETS = []
+for fn in spf.split(','):                                           # one or more spectra files, comma separated
+    z = np.load(fn)
+    for k in z.files:
+        if k.endswith('_f'):
+            s = k[:-2]; SETS.append(s); SPEC[s] = (z[s + '_f'], z[s + '_y'], z[s + '_seg'])
 
 SPECIES = {  # name: JPL tag
     'H2CO': '030004', 'CH3OH': '032003', 'HCOOH': '046005', 'CH3CHO': '044003', 'CH2CO': '042002',
@@ -28,8 +29,8 @@ SPECIES = {  # name: JPL tag
     'CH3OCHO': '060003', 'CH3CCH': '040001',
     'H2S': '034002', 'NH3': '017002', 'NO': '030008', 'N2O': '044004', 'HO2': '033001', 'H2O2': '034004',
     'ClO': '051002', 'HNO3': '063001', 'NaCl': '058002', 'KCl': '074001',
-    'SO2': '064002', 'HDO': '019002', 'SO': '048001', 'OCS': '060001'}
-CONTROLS = ['SO2', 'HDO', 'SO', 'OCS']
+    'SO2': '064002', 'HDO': '019002', 'SO': '048001', 'OCS': '060001', 'C18O': '030001', '13CO': '029001', 'CO': '028001'}
+CONTROLS = ['SO2', 'HDO', 'SO', 'OCS', 'C18O', '13CO', 'CO']
 FAMILY = {k: 'formaldehyde family' for k in ['H2CO', 'CH3OH', 'HCOOH', 'CH3CHO', 'CH2CO']}
 FAMILY.update({k: 'control' for k in CONTROLS})
 
