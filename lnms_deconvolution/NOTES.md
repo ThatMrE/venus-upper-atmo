@@ -350,3 +350,17 @@ Efficiency at E = [P+(E)/P+(70)] / [13CO2+(E)/13CO2+(70)], neighbours log-interp
 - Not excluded: an incoming P-bearing gas cracked to atoms on the hot tungsten filament. Ruling that in or out needs lab
   scans (protocol in research_notes/p_filament_tests.md) or the filament settings in the PVLP Final Report at NASA Ames.
 - Caveat: the 31.006 neighbour (8 to 26 counts in cloud, 90 to 150 below) is not deconvolved here.
+
+### Acid-stable dye candidates against MESSENGER (venus_uv_osso/iron_tests/11_dye_bands.py, 12_dye_fairness.py)
+Gaussian bands from research_notes/acid_stable_dyes.md, same layered model and rule (FeCl3 0.0501; FeCl3 + SO2 0.0305).
+- Single bands are all disfavoured, alone and with SO2: protonated dienal/dienone 372/60 (0.1246; +SO2 0.0458),
+  polymethylbenzenium 380/65 (0.1496; 0.0568), dienyl cation 396/60 (0.1715; 0.0796), triphenylpyrylium (0.1471; 0.0624),
+  quinine-like 348/45 (0.0716; 0.0700). The band alone is too narrow; the data need absorption down to 310 nm as well.
+- Ladder fit, three free bands at 300/45, 372/60 and 455/70 (one-, two- and three-double-bond rungs of a protonated enal
+  oligomer series, per the literature agent's reading of Van Wyngarden 2015): rms 0.0304, +SO2 0.0303 (comparable).
+  Band peak amounts about 3.1 : 1.1 : 0.07, i.e. falling with chain length, which is what an aldol oligomer mix would give.
+- Fairness check with equal free bands: FeCl3 + 300/45 + 455/70 gives 0.0349, +SO2 0.0294. So the ladder and FeCl3 tie
+  once both get the same extra freedom. In the ladder fit the 300 nm band takes the place of SO2 (SO2 amount near zero),
+  which conflicts with the SO2 known to sit at the cloud top; the ladder is not preferred.
+- The 455 nm rung comes out at about 6% of the 372 nm band, above the about 3.5% the literature agent estimated the
+  Spacek 2026 target allows. Band strengths (eps) for these cations are unverified, so no mass budget is computed.
