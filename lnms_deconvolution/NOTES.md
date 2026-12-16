@@ -301,3 +301,20 @@ Reading: every delivered stoichiometric sink is short by 4 to 6 orders. Only oxi
 mixing in the gradient is slow (Kzz under about 1e4). Caveats: most O2 is made above 60 km, cloud-top O2 limits are low
 (under 3 ppm), and that O2 already feeds H2SO4 production, so 1.2e13 is an upper bound. At Dai 2023's high Kzz no listed
 mechanism comes close. The SO2 loss stays unexplained; the test narrows it to "slow mixing plus O2" or "an unknown base or oxidant".
+
+### 10D, mode 3 radio test (venus_express_occultation/45_cloud_liquid_ceiling.py, 46_mode3_rule.py, out/mode3_rule.json)
+Ceiling at 51 to 54 km: median 5.8e-4, p84 1.48e-3 dB/km (n 119). Liquid acid absorption at X band 0.03 to 0.19 dB/km per g/m3
+(lab model extrapolated from 30 to 100 GHz; static permittivity and ionic conduction unknown).
+
+| Mass loading | Predicted (dB/km) | Verdict |
+|---|---|---|
+| Middle cloud mean 6.7 mg/m3 (the altitude of the ceiling) | 2.0e-4 to 1.3e-3 | not testable to marginal |
+| Lower cloud mean 20 mg/m3 | 6.0e-4 to 3.8e-3 | marginal |
+| Table 4 peak 93 mg/m3 at 49 km | 2.8e-3 to 1.8e-2 | marginal to excluded |
+
+Verdict: at the altitude the ceiling covers, a liquid mode 3 is not testable to marginal. The only "excluded" case uses the
+paper's peak at 49 km, below the ceiling's altitude range, and the high end of an extrapolated absorption, so it does not count.
+The VeRa data cannot decide whether mode 3 is liquid. Caveats: the ceiling profiles are mostly polar, the LCPS entry was at 4 N.
+Literature notes (research_notes/mode3_particles.md): the LCPS raw data are not archived anywhere found; the nephelometer forced
+a factor 3 cut in mode 3 numbers; Toon 1984 fits all probe data with mode 3 as the tail of the acid mode. Dual X/Ka occultation
+(Akins 2023) reaches about 10 to 18 mg/m3, roughly the mode 3 signal, and is the realistic next test.
