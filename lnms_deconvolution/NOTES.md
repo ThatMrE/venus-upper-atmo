@@ -281,3 +281,23 @@ Spacek 2026 reached the same conclusion for red-oil tars independently (research
 - Literature notes (research_notes/phosphorus_carrier.md): PH3, P4, P2 and PCl3 have P+ appearance energies of 14 to 21 eV,
   yet P+ persists at 22 eV. A P-bearing species cracked to P atoms on the hot filament fits that, but is an inference.
 - Post hoc lead only: below 26 km the 61.977 and 62.994 channels rise to 50 to 720 counts; isobars (Na2O+, Cu+) not assessed.
+
+### 10A, SO2 sink budget (so2_budget/01_so2_sink_budget.py, so2_sink_budget.json)
+Required flux across the 50 to 57 km gradient (Venera 14: 50 to 10 ppm): phi = 8.4e8 x Kzz cm-2 s-1.
+Literature Kzz 1e2 to 5e8 gives phi 8.4e10 to 4.2e17. The literature agent's scaling (2e9 x Kzz) agrees within a factor of 2.4.
+
+| Mechanism | Max supply (SO2 cm-2 s-1) | Verdict | Works only if Kzz below |
+|---|---|---|---|
+| Meteoric Fe, 1 per SO2 | 1.6e5 | not capable | 2e-4 |
+| Best Fe supply (Amendment 4) | 3.4e6 | not capable | 4e-3 |
+| Exogenous hydroxide salts | 6e6 | not capable | 7e-3 |
+| Polysulfur aerosol flux | 5.5e8 | not capable | 0.65 |
+| Photochemical O2 above 47 km, 2 SO2 per O2 | 1.2e13 | capable | 1.4e4 |
+| NH3 (Bains 2021) | no independent bound | untestable | |
+| Fe/Mn catalysed autoxidation | catalytic, no rate law in 75 to 98 wt% acid | untestable | |
+| Physical dissolution | needs 1 to 40 M S(IV), solubility gives 1e-5 to 1e-4 M | untestable as coded; fails by 4 to 6 orders on the literature numbers | |
+
+Reading: every delivered stoichiometric sink is short by 4 to 6 orders. Only oxidation by O2 has enough supply, and only if
+mixing in the gradient is slow (Kzz under about 1e4). Caveats: most O2 is made above 60 km, cloud-top O2 limits are low
+(under 3 ppm), and that O2 already feeds H2SO4 production, so 1.2e13 is an upper bound. At Dai 2023's high Kzz no listed
+mechanism comes close. The SO2 loss stays unexplained; the test narrows it to "slow mixing plus O2" or "an unknown base or oxidant".
