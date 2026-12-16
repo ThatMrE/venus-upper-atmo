@@ -364,3 +364,46 @@ Gaussian bands from research_notes/acid_stable_dyes.md, same layered model and r
   which conflicts with the SO2 known to sit at the cloud top; the ladder is not preferred.
 - The 455 nm rung comes out at about 6% of the 372 nm band, above the about 3.5% the literature agent estimated the
   Spacek 2026 target allows. Band strengths (eps) for these cations are unverified, so no mass budget is computed.
+
+## Amendment 11 results and follow-ups
+
+### 11A. Akatsuki 283/365 discriminator (pre-registered b417c37; venus_uv_osso/iron_tests/13_akatsuki_discriminator.py)
+Observed contrast slope (12 pairs, r >= 0.6): p16 0.72, median 1.17, p84 1.54.
+| Model | MESSENGER rms | Predicted slope | Verdict |
+|---|---|---|---|
+| (1) FeCl3 | 0.0501 | 0.97 | consistent |
+| (2) FeCl3 + SO2 | 0.0305 | 0.00 | needs SO2 co-variation |
+| (3) enal ladder + SO2 | 0.0303 | 0.78 | consistent |
+| (4) single 372/60 + SO2 | 0.0458 | 0.00 | needs SO2 co-variation |
+| (5) FeCl3 + 300/45 + 455/70 + SO2 | 0.0294 | 0.00 | needs SO2 co-variation |
+FeCl3 is not ruled out by 11A. Post hoc diagnosis (14_posthoc_283_ratio.py, 15_posthoc_discriminator_276.py): with the fit
+starting at 310 nm the SO2 amount is unconstrained and saturates the 283 nm band in the cloud layer; refitting from 276 nm
+(data set SO2) worsens every fit (rms 0.071 to 0.13) and leaves all SO2 models with slopes 0.00 to 0.04. The layered
+two-stream model cannot predict 283 nm contrast; the test has no power to separate FeCl3 from the ladder. Its one
+robust reading: in every SO2-bearing model the 283 nm contrast seen by Akatsuki must come from SO2 varying with the absorber.
+
+### Ferric chloride: combined verdict
+Spectrally tied with the enal ladder, but excluded physically by earlier tests: the absorber needs at least about 1e16 Fe/cm2
+and no supply or recycling route holds more than about 1e14 (Amendments 4A and 5); chloride leaves the droplets as HCl,
+and without it Fe(III) absorbs 30 to 50 nm too blue (4B); the LNMS "iron" signal follows the sealant artifact (Amendment 7).
+FeCl3 is treated as ruled out on supply and chemistry, not on spectrum.
+
+### Where could the oxygen go? (research_notes/oxygen_sinks.md)
+- Known sinks (ClCO cycle 57%, S + O2 43% in Krasnopolsky 2012) are already in every model, and every model still exceeds
+  the O2 column limit by 2 to 10 times; the "O2 problem" is open (Calder 2025 calls for an undiscovered sink).
+- Hidden carriers fail on supply: total chlorine about 0.4 ppm (280 times short), O3 10 to 20 ppb (about 2000 times short),
+  H2O2 production at most 1.5% of the need, droplet-borne peroxides would need 8 to 80 O per H2SO4.
+- Carrier-independent CO test: each O atom from CO2 photolysis leaves a CO. Oxidizing 130 ppm SO2 photochemically should
+  leave about 130 ppm extra CO above the cloud; observed CO rises only 10 to 20 ppm (about 25 to 30 ppm at 35 km to about
+  40 ppm at the cloud top). At most about 10 to 15% of the SO2 loss can be oxidation by photochemical oxygen.
+- Answer: the oxygen never existed in the needed amount. Most of the SO2 must be removed without photochemical oxidation:
+  stored by a base (salts, NH3) or dissolved, or oxidized by something made inside the cloud whose reduced partner is not CO.
+
+### What P carrier matches the quantity? (lnms_deconvolution/39_p_quantity.py, p_quantity.json; post hoc)
+P+/CO2+ at 70 eV in cloud 7.9e-6. Needed mixing ratio: free P atoms 5.7 ppm, PH3 20 ppm, P4 17 ppm, POCl3 81 ppm,
+TMP 73 ppm, PF3 110 ppm, PCl3 157 ppm (molecular cross sections estimated, +/-50%; inlet enrichment ignored).
+Remote PH3 limits are about 1 to 20 ppb, so PH3 is 1000 to 20000 times too little; any P gas at tens of ppm would be a
+major trace gas seen remotely. Aerosol phosphorus at the VeGa level (P of the order of S, 1 to 5 mg/m3) equals 0.9 to 4.6
+ppm of P atoms if fully captured and atomized: the only candidate that matches the quantity. Fits the clog test (no flow,
+no P+), the atom-like 22 eV behaviour in cloud, and a different, fragment-like P+ below the cloud (inlet deposits
+volatilized as oxides). Tension: VeGa saw no P above 52 km, while LNMS P+ is present from 59.9 km.
