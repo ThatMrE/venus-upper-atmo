@@ -1,0 +1,4 @@
+lab bands (nm, rel amp): [(np.float64(240.4), np.float64(0.944)), (np.float64(314.7), np.float64(0.455)), (np.float64(364.5), np.float64(0.601))] lab fit rms 0.0164
+free fit rms 0.0381: A315 0.809 A362 1.11 SO2 120 -> fitted ratio 0.728, lab ratio 0.757, rho 0.962
+lab ratio forced: rms 0.0381 (cost +0.0000)
+FeCl4- fingerprint PRESENT

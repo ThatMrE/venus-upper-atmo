@@ -1,0 +1,10 @@
+needed tau_eff 280 yr; pre-registered grid: tau_eff from 0.205 to 18.5 yr -> H1 dead
+  surface sink     : tau_eff 0.205 to 17.1 yr (median 0.927)
+  surface settling : tau_eff 0.212 to 18.5 yr (median 1.35)
+  surface 0.01     : tau_eff 0.209 to 17.1 yr (median 0.932)
+  surface 0.1      : tau_eff 0.206 to 17.1 yr (median 0.928)
+  best point: {'Kc': 100000.0, 'Kb': 1000.0, 'r_drop_um': 1.0, 'r_res_um': 0.09999999999999999, 'surface': 'settling', 'tau_eff_cloud_yr': np.float64(18.535634628866074), 'tau_total_yr': np.float64(416.66092462754835)}
+  droplet fall time through 48-70 km, r 1.0 um: 2.28 yr
+  droplet fall time through 48-70 km, r 3.5 um: 0.21 yr
+  Fe2(SO4)3 unstable below 0.3 km (T 733.0 K) for SO3 = 1e-06
+  Fe2(SO4)3 unstable below 0.0 km (T 793.0 K) for SO3 = 1e-05

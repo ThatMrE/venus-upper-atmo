@@ -1,0 +1,3 @@
+H1 best-case predicted Fe (mg/m3): {'48-51 km': '2.25e-04', 'lower haze 31-47 km': '3.80e-04', 'upper cloud 57-70 km': '3.15e-05'}
+Mogul et al. 0.8 +/- 0.5 mg/m3 at 48-51 km = 3.6e+03 times the H1 best case -> rule: supported (Fe reported above the prediction)
+Mogul Fe as a column over 48-51 km: 2.6e+18 Fe/cm2 (UV fits need 1e16 to 1e17)
