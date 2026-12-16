@@ -347,3 +347,35 @@ with n72 and with H37Cl (37.968). Rule: hardware Cr indicated if rho(52, 72) > 0
 rho(52, HCl) + 0.2. Not indicated otherwise. Ni (58, 60) has no usable channel.
 7E (instrument: crosstalk). For each channel with a peak count > 500 in the signal scans, the coefficient of
 variation of n72 / channel. Rule: crosstalk candidate if any CV < 30% and that channel is within 6 amu of 72.
+
+## Amendment 8 (2026-12-16): benzene across the datasets we have
+Prompt: the user asks for a benzene search in every dataset we can reach, after the post hoc finding (Amendment 7)
+that LNMS channel 78.053 carries a large benzene-like transient. Not blind for LNMS: the 70 eV profiles of 78.053,
+77.040, 51.980, 62.994 and the non-70 eV counts at 78.053 and 43.991 were seen before this was written.
+Reference: NIST MSDC 114388 (70 eV benzene pattern). UV and IR cross-sections recorded in NOTES when found.
+
+8A LNMS identification. Fragments 77.040, 62.994, 51.980, 50.969, 49.974 relative to 78.053, 70 eV scans with
+raw 78.053 > 1000, background as in 6A. Benzene pattern consistent if at least 4 of 5 ratios have CV < 30% across
+scans and a mean within a factor 3 of NIST (channel centres are offset from the ion masses).
+Low electron energy: 77/78 at each 22 and 30 eV scan below 25.9 km against the mean of the two nearest 70 eV
+scans. Benzene (ionization energy 9.24 eV) predicts less fragmentation at low energy: consistent if lower in
+every such scan.
+8B Source. Ratio raw 78.053 / 43.991 (CO2) in three regimes: above cloud (55.4 to 64.2 km), clogged inlet
+(32.3 to 48.4 km), after clearing (<= 25.9 km). Ambient gas if the three ratios are within a factor 3 of each
+other. Inlet source if the clogged ratio exceeds the above-cloud ratio by more than 10.
+8C Release temperature (descriptive). Ambient temperature at onset (first post-clear 70 eV scan with n78 > 100)
+and at the peak.
+8D Ambient upper limit above the clouds from the 55.4 to 64.2 km scans: 95% Poisson upper limit of 78.053 counts
+relative to CO2 counts, converted with 70 eV total ionization cross-sections (benzene 16 A2, CO2 3.5 A2) and
+parent-ion fractions (benzene from NIST; CO2 0.75). Equal channel response assumed.
+8E SPICAV UV (nadir, Level 1A, same 46 orbits as 09_spicav_doas.py). Window 235 to 265 nm. Per binned spectrum:
+ln residual = cubic + SO2 term + benzene differential term (template minus its own cubic). Detection if the mean
+benzene column is > 3 sigma (sigma = standard error over orbits) and the +-3 nm shifted and mirrored templates each
+give < 1/3 of it. Otherwise report the 3 sigma upper limit on the slant column.
+8F SOIR (solar occultation, 65 to 110 km). The diffraction order covering 3040 to 3055 cm-1 (benzene nu12 Q
+branch). Per spectrum, continuum-removed ln T regressed on the benzene template convolved to SOIR resolution,
+with pixels near known lines (HITRAN files at hand) masked. Same detection rule as 8E, with a +-2 cm-1 shift
+null. Otherwise 3 sigma upper limit on the slant column per altitude bin.
+8G Not testable, recorded without analysis: ALMA and JCMT (benzene has no permanent dipole, so no pure rotational
+lines), MESSENGER VIRS and Akatsuki UVI (no benzene absorption above 275 nm), radio occultation (no species
+identification).
