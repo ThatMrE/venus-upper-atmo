@@ -78,3 +78,33 @@ The same statistic, species list, widths and decision rule apply. The total-powe
 interferometer filtering applies. For the 7 m set the continuum-weighted template spectrum is used, as for ACA.
 Positive control rule: HDO (TP21, ACA21) or SO2 (TP16) must reach z >= 4, otherwise the set is reported but not used
 for limits. If an archive product cube is missing or unusable, the set is dropped and the reason recorded in NOTES.md.
+
+## Amendment 2: gas-phase infrared search in SOIR (committed before the line lists were downloaded or fitted)
+
+Reason: the millimetre data cannot test formaldehyde (see NOTES.md). Venus Express SOIR solar occultations resolve
+single rotational lines near 3.5 um, where H2CO (nu1 2782 and nu5 2843 cm-1) and CH4 (nu3 3019 cm-1) have strong
+bands. HCl lines (2800 to 2990 cm-1) are a known SOIR detection and serve as the positive control.
+
+Data: the SOIR level 3 order files already on disk from the aerosol C-H test (orders 107 to 194), transmittance
+spectra at tangent altitudes 70 to 100 km, mean transmittance 0.05 to 0.97, bin 1 unless absent.
+
+Species (HITRAN, those with lines in 2600 to 3200 cm-1): H2CO, CH4, C2H6, C2H4, CH3Cl, C2H2, HCN, H2S, OCS, NH3, PH3.
+Controls: HCl (positive control), CO2 and H2O/HDO (masked and used for the wavenumber shift only).
+HITRAN has no CH3OH or HCOOH lines in this range, so they are not tested here.
+
+Statistic, per order file:
+1. y = -ln T per spectrum. Continuum: quadratic in pixel (pixels 30 to 289), iterative 2.5 sigma clipping of
+   points above the fit (absorption lines). Residual r and its sd s.
+2. Model: tau(p) = x * N_air(z) * sum over orders m = n-4..n+4 of W_m(p) * sum_i S_i(200 K) * G(m g(p) - nu_i - d),
+   with W the AOTF weights of the aerosol test, G a Gaussian of FWHM 0.18 cm-1 (area 1), N_air(z) the slant air column
+   (1.8e17 cm^-3 at 80 km, scale height 4.2 km, path sqrt(2 pi R H)), and x the volume mixing ratio. The model gets
+   the same quadratic continuum removal as the data.
+3. Shift d per file: the value in [-0.4, 0.4] cm-1 (step 0.01) that maximises the fit of the CO2 + H2O + HCl template
+   to the mean residual over the file's spectra. If that fit has z < 5, d = 0.
+4. x by weighted least squares over all pixels of all spectra of all files (weights 1/s^2), pixels within 0.2 cm-1 of a
+   control line deeper than 1% excluded.
+5. Null: the same fit with the species template shifted by D in [-6, 6] cm-1, |D| >= 0.8, step 0.1. z = x / sd(null),
+   empirical one-sided p as before. Injection at 3 and 5 null sd at random D, recovered at z >= 3.
+
+Decision rule: as for the millimetre search. HCl must reach z >= 4 for the test to count as sensitive.
+Limits: 3 x sd(null) in x, as a mixing ratio near 70 to 100 km (order of magnitude, because N_air is a simple model).
