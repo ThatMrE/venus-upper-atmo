@@ -138,3 +138,57 @@ best placement each:
 Conclusion: tar-like red oil, fresh or aged, does not explain the MESSENGER ultraviolet absorber. Limits: digitized
 curves, one formaldehyde preparation (120 C, much hotter than the clouds), relative shapes only, two-stream model.
 Figure: red_oil/redoil_uv_test.png.
+
+# Iron supply and iron sulfate spectra (iron_source/, iron_sulfate/; Amendment 4 in organics_lines/PREREGISTRATION.md)
+Question: if the UV absorber is iron, where does the iron come from, and do the Jiang et al. 2024 iron sulfate
+spectra fit? Pre-registered in commit 044d0f8 before any run.
+
+## 4B. Jiang 2024 raw spectra (iron_sulfate/01_fit_jiang.py -> results_jiang.json, fit.log)
+- Data: Harvard Dataverse doi:10.7910/DVN/LQX7FT. Solid = (liquid + solid) minus liquid, per the readme.
+- After the pre-registered removal of the 750 to 850 nm grey offset, the rhomboclase and AFS solid spectra are
+  flat to 0.02 absorbance. The cuvette difference is mostly scattering. Fits: 0.170 and 0.177, the same as no
+  absorber (0.177). Rhomboclase + AFS: 0.170.
+- The UV absorbance in these files is in the saturated liquid (dissolved Fe(III) sulfato complexes), peaking at
+  310 nm (74 wt%) and 328 nm (84 wt%). Best fit (upper cloud) 0.095 and 0.096 against FeCl3 0.050: disfavoured.
+  With SO2: 0.079 and 0.086 against FeCl3 + SO2 0.0305: disfavoured.
+- PC1: the NNLS gives the dissolved spectra zero weight; AFS 0.020, FeCl3 0.020.
+- Verdict: no Jiang iron sulfate spectrum replaces FeCl3. The Venus absorber peaks near 360 to 370 nm and reaches
+  450 nm; Fe(III) in sulfuric acid absorbs 30 to 50 nm too far to the blue. Chloride complexes are what move Fe(III)
+  absorption to the red, and chloride should not stay in the droplets (cloud_conditions/, section 3).
+  Limit: Jiang's paper matches Venus with processed (normalized) spectra; this test uses the raw files as published.
+
+## 4A. Delivery budget (iron_source/)
+- 01_plume.py: Woods-type plume, no fallout, no wind. Earth validation passed (+15%, +2%, -9%, -8% against Mastin
+  2009 at 1e6 to 1e9 kg/s). Venus with the pre-registered vent (1300 K, 200 m/s, 2 to 7 wt% H2O, vent 1 to 8 km):
+  every column collapses within 1 to 3.5 km of the vent at any rate up to 1e11 kg/s. At 92 bar the gas phase is
+  dense, so the jet never becomes lighter than the air.
+- Deviation (02_plume_sensitivity.py, not pre-registered): with Lefevre et al. 2025's extreme exits (1600 K,
+  340 m/s) or a pyroclast heat capacity of 1600 J/kg/K the column flips to buoyant and rises through the near-neutral
+  lower atmosphere to 70 km or more. The outcome is bimodal and set by vent conditions, so my model cannot give a
+  cloud-reach probability. The Monte Carlo therefore uses three cases: pre-registered (p_cloud = 0), Lefevre et al.
+  2025's published share of plumes reaching 45 km (2.5 to 11%), and a bound where every explosive event delivers
+  its fine ash. Event duration and eruption rate are not used (the reach probability does not depend on them here).
+- 03_budget_mc.py (budget.json, budget.log), 10,000 draws of 1000 years:
+
+| Source | Mean column, 1-year residence (Fe/cm2) | P_persist | Verdict | Residence needed for 3e16 |
+|---|---|---|---|---|
+| Meteoric, all Fe (31 t/day) | 4.9e12 | 0 | unable | 6100 yr |
+| Volcanic, pre-registered | 0 | 0 | unable | never |
+| Volcanic, Lefevre odds | 6e12 (p95 1.3e14) | 0 | unable | 4900 yr |
+| Volcanic, bound | 1.2e14 (p95 2.5e15) | 0 | unable | 250 yr |
+| Volcanic, bound, up to 10 km3/yr | 3.7e14 (p95 1.8e16) | 0.0001 | unable | 82 yr |
+| FeCl3 vapour (hematite + HCl) | 7.6e10 | | unable | |
+| FeCl2 vapour (magnetite-hematite buffer) | 1.0e14 | | unable | |
+
+  Required: 1e16 to 1e17 Fe/cm2 with residence 30 days to 3 years.
+- The strongest steady source is FeCl2 vapour from surface rocks (x 5e-13, flux 3e6 Fe/cm2/s), about 20 times the
+  meteoric flux (1.6e5 Fe/cm2/s), still about 300 times short. It scales with eddy diffusion (1e4 cm2/s assumed) and
+  with HCl squared over H2O. In the clouds it would oxidise to Fe(III) and lose its chloride as HCl.
+- Conclusion: no known supply route holds 1e16 Fe/cm2 in the clouds. Only the most extreme volcanic corner
+  (10 km3/yr, every explosive eruption reaching the cloud, all fine-ash iron leached) touches the required range, and
+  only for a few years after a large eruption, not for 46 years. Either the residence time of iron in the cloud
+  system is centuries (recycling of solids below the cloud base, which is not modelled), or the absorber needs far
+  less iron than FeCl3 implies, or it is not iron.
+- Limits: global mixing assumed; no recycling of iron between the haze below the clouds and the droplets; JANAF
+  values at 740 K with surface minerals at unit activity; meteoric Fe treated as all delivered and soluble.
+Figure: iron_source/iron_source_and_sulfate.png.

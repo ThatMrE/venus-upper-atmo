@@ -1,0 +1,91 @@
+{
+ "meteoric": {
+  "P_time": 0.0,
+  "P_persist": 0.0,
+  "flux_per_cm2_s": 155577.3588174936,
+  "column_at_tau_1yr": 4910021444280.098,
+  "tau_needed_for_3e16_yr": 6105.509706987637
+ },
+ "volcanic": {
+  "prereg": {
+   "P_time": 0.0,
+   "P_persist": 0.0,
+   "mean_flux_median_per_cm2_yr": 0.0,
+   "mean_flux_p95_per_cm2_yr": 0.0,
+   "tau_needed_for_3e16_yr_median": 2.9999999999999997e+46
+  },
+  "prereg_10km3": {
+   "P_time": 0.0,
+   "P_persist": 0.0,
+   "mean_flux_median_per_cm2_yr": 0.0,
+   "mean_flux_p95_per_cm2_yr": 0.0,
+   "tau_needed_for_3e16_yr_median": 2.9999999999999997e+46
+  },
+  "lefevre": {
+   "P_time": 6.706140350877193e-05,
+   "P_persist": 0.0,
+   "mean_flux_median_per_cm2_yr": 6122221331170.79,
+   "mean_flux_p95_per_cm2_yr": 131966298817563.5,
+   "tau_needed_for_3e16_yr_median": 4900.182201394361
+  },
+  "lefevre_10km3": {
+   "P_time": 0.0004462719298245614,
+   "P_persist": 0.0,
+   "mean_flux_median_per_cm2_yr": 19531502421375.992,
+   "mean_flux_p95_per_cm2_yr": 1002969764671566.8,
+   "tau_needed_for_3e16_yr_median": 1535.980149031797
+  },
+  "bound": {
+   "P_time": 0.0010521491228070174,
+   "P_persist": 0.0,
+   "mean_flux_median_per_cm2_yr": 118718936876621.81,
+   "mean_flux_p95_per_cm2_yr": 2447125000605545.5,
+   "tau_needed_for_3e16_yr_median": 252.6976806672164
+  },
+  "bound_10km3": {
+   "P_time": 0.007433289473684209,
+   "P_persist": 0.0001,
+   "mean_flux_median_per_cm2_yr": 366329727610199.0,
+   "mean_flux_p95_per_cm2_yr": 1.8046180360106204e+16,
+   "tau_needed_for_3e16_yr_median": 81.89343571898742
+  }
+ },
+ "gas": {
+  "FeCl3": {
+   "K": 2.735137369492093e-09,
+   "p_bar": 3.51074627365804e-14,
+   "x": 3.816028558323957e-16,
+   "Fe_per_molecule": 1,
+   "Fe_flux_per_cm2_s": 2416.818086938506,
+   "column_tau_1yr": 76274778823.77925,
+   "x_needed_for_3e16_tau_1yr": 1.5009005403241947e-10
+  },
+  "Fe2Cl6": {
+   "K": 1.8575179459414655e-06,
+   "p_bar": 8.37052624009993e-25,
+   "x": 9.098398087065142e-27,
+   "Fe_per_molecule": 2,
+   "Fe_flux_per_cm2_s": 1.1524637576949181e-07,
+   "column_tau_1yr": 3.637175619285162,
+   "x_needed_for_3e16_tau_1yr": 7.504502701620974e-11
+  },
+  "FeCl2 (Fe3O4 + 2HCl = FeCl2 + Fe2O3 + H2O)": {
+   "K": 6.0626549346446295e-05,
+   "p_bar": 4.6480354498942164e-11,
+   "x": 5.052212445537192e-13,
+   "Fe_per_molecule": 1,
+   "Fe_flux_per_cm2_s": 3199734.5488402215,
+   "column_tau_1yr": 100983622361397.39,
+   "x_needed_for_3e16_tau_1yr": 1.5009005403241947e-10
+  }
+ },
+ "verdicts": {
+  "meteoric": "unable",
+  "volcanic_prereg": "unable",
+  "volcanic_prereg_10km3": "unable",
+  "volcanic_lefevre": "unable",
+  "volcanic_lefevre_10km3": "unable",
+  "volcanic_bound": "unable",
+  "volcanic_bound_10km3": "unable"
+ }
+}
