@@ -156,3 +156,74 @@ Spectrum: mean of the 3 x 3 pixels at the ephemeris centre, y = S / median(S) - 
 as for JCMT). Search: 02_search.py unchanged (species, widths, null, injections, decision rule). The positive
 control is HDO 225.897 GHz, which must reach z >= 4. Formaldehyde 225.698 GHz is the main target. If the control
 fails, the set is reported as insensitive and no limits are given.
+
+## Amendment 4 (2026-12-16): iron delivery budget and Jiang 2024 iron sulfate spectra
+
+Written and committed before any fit or Monte Carlo below was run. The only data looked at so far are the Jiang
+2024 raw absorbance files (plotted once, to read the readme mapping and see which spectra carry a UV band).
+
+### 4A. Can volcanoes or meteoroids supply the iron the UV fit needs?
+
+Required iron. The FeCl3 layered fit needs a slant column of about 4.6e16 Fe/cm2, or about 1.5e16 vertical
+(airmass 3). Jiang et al. 2024 propose 1 wt% rhomboclase in the cloud acid; with 5 mg/m3 of liquid over 10 km
+that is about 9e16 Fe/cm2. The required vertical column N_req is drawn log-uniform from 1e16 to 1e17 Fe/cm2.
+Iron leaves the cloud with the sedimenting droplets. The residence time tau is drawn log-uniform from 30 days to
+3 years. Steady column N = F tau, where F is the delivery flux to the cloud deck.
+
+Meteoric source. Carrillo-Sanchez et al. 2020 (Icarus 335, 113395): 31 +/- 15.5 t/day of cosmic dust at Venus,
+41% ablated at 95 to 130 km. Fe is 18.5 wt% of CI material. As an upper bound, all of the Fe (ablated and
+unablated) reaches the cloud and dissolves. Flux drawn normal (truncated at 1 t/day), spread over the whole planet.
+
+Volcanic source.
+1. Plume height: my own 1D steady buoyant-plume model after Woods (1988): top-hat profiles, entrainment 0.09,
+   mixed bulk density (gas plus 2500 kg/m3 solids), magmatic H2O as the gas, no particle fallout, no wind.
+   No fallout and no wind make plumes too high, so the model is an upper bound on height. Atmosphere: VIRA
+   profile (Seiff et al. 1985) from 0 to 90 km, air Cp(T) = 1000 (T/460)^0.35 J/kg/K (Lefevre et al. 2025).
+   Vent: 1300 K, 200 m/s, vent elevation 1 to 8 km, H2O 2 to 7 wt%.
+   Validation: the same code in the US standard atmosphere must give heights within 30% of Mastin et al. 2009,
+   H = 2.00 V^0.241 km (V in m3/s dense rock) at 1e6, 1e7, 1e8 and 1e9 kg/s. If it fails, the volcanic result is
+   reported as unvalidated.
+   Output: the mass eruption rate needed for the column top to reach 48 km (cloud base) and 57 km (upper cloud).
+2. Monte Carlo over 1000-year histories (10,000 draws):
+   - Total eruption rate log-uniform 0.01 to 1 km3/yr dense rock (crater-based range); sensitivity case to
+     10 km3/yr.
+   - Explosive fraction log-uniform 0.01 to 0.2.
+   - Event sizes: cumulative number N(>V) proportional to V^-0.7 between 1e-3 and 1e3 km3; duration log-uniform
+     1e4 to 3e5 s; mass eruption rate = mass / duration.
+   - An event delivers iron to the cloud only if its plume top (vent elevation and H2O drawn per event) reaches
+     48 km. It then delivers: mass x fine-ash fraction (log-uniform 0.05 to 0.5) x Fe 7.8 wt% x
+     acid-leachable fraction (log-uniform 0.1 to 1), spread over the planet.
+   - Column N(t) decays with tau between events.
+3. Gas channel: equilibrium Fe2O3(hematite) + 6 HCl = 2 FeCl3(g) + 3 H2O and the Fe2Cl6 and FeCl2/magnetite
+   analogues at 740 K, 92 bar, HCl 0.5 ppm, H2O 30 ppm, using NIST-JANAF delta-f G. The resulting Fe vapour
+   flux upward is mixing ratio x n x K_eddy / H with K_eddy 1e4 cm2/s, H 15 km.
+
+Outputs and decision rule, per source: P_time = fraction of simulated time (pooled over draws) with
+N(t) >= N_req; P_persist = fraction of draws in which N(t) >= N_req for at least 95% of a randomly placed 46-year
+window (1978 to 2024, the span over which the UV absorber has been seen).
+- A source is "able" if P_persist > 0.5.
+- "Marginal" if 0.05 < P_persist <= 0.5.
+- "Unable" if P_persist <= 0.05.
+Also reported: the residence time each source would need to meet the central N_req of 3e16.
+
+### 4B. Jiang et al. 2024 iron sulfate spectra against MESSENGER
+
+Data: Harvard Dataverse doi:10.7910/DVN/LQX7FT, raw cuvette absorbance (Ocean Optics, 178 to 879 nm). The readme
+maps the files as follows. C1 to C6 are 51.3, 74.2, 79.1, 84.1, 90.2 and 98 wt% H2SO4. CX-1 is the liquid only,
+CX-2 is liquid plus suspended solid. The solid spectrum is CX-2 minus CX-1. Jiang et al. assign rhomboclase to
+74 to 79 wt% and acid ferric sulfate (AFS) to 84 wt% and above.
+
+Candidates (9-channel boxcar, then 5 nm Gaussian onto the VIRS grid):
+- Rhomboclase solid: C2-2 minus C2-1.
+- AFS solid: C4-2 minus C4-1.
+- Dissolved Fe(III) in the saturated liquid at 74 wt% (C2-1) and 84 wt% (C4-1).
+For each, the mean over 750 to 850 nm is subtracted (a grey offset from cuvette scattering, which the model's
+scale and tilt already absorb) and the result is clipped at zero.
+
+Fits: identical to Amendment 3A (310 to 690 nm, layered model in haze, upper or lower cloud; PC1 Beer-Lambert),
+the same decision rule against FeCl3 (best rms 0.050): favoured if better by more than 0.005, comparable within
+0.005, disfavoured if worse by more than 0.005. Also:
+- Rhomboclase + AFS (Jiang's best match), upper cloud.
+- Each candidate + SO2 (Bogumil cross-section), upper cloud, compared against FeCl3 + SO2 (rms 0.0305, found in the
+  exploratory 320 nm run, not pre-registered then).
+An iron sulfate candidate "replaces FeCl3" if it is comparable or favoured both alone and with SO2.
