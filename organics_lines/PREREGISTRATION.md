@@ -60,3 +60,21 @@ Multi-line matched filter, the same as the OSSO search (alma_glycine/04_osso_sta
   Tb 250 and 300 K.
 
 Changes after this commit will be listed in NOTES.md with the reason.
+
+## Amendment 1 (committed before extracting the new spectra)
+
+Reason: the first run showed that the sets above contain no useful formaldehyde line. JCMT and the ALMA 12 m windows
+hold no H2CO line at all, and the ACA windows hold only one weak line (258.296 GHz, log I300 -5.43, 3.4 dex below
+the strongest H2CO line near 281.5 GHz). So formaldehyde was not tested. The ALMA archive has public Venus data that
+cover stronger H2CO lines:
+
+| Set | Data | H2CO line | Control in the same window |
+|---|---|---|---|
+| TP21 | 2021.2.00096.S, total power, member uid://A001/X15a9/X68b | 225.698 GHz (log I300 -2.33), 0.65 km/s channels | HDO 225.897 GHz |
+| ACA21 | 2021.2.00096.S, 7 m, member uid://A001/X15a9/X689 | same | same |
+| TP16 | 2016.1.01489.T, total power, member uid://A001/X898/Xda | 218.476 and 218.760 GHz (log I300 -3.09), 1.55 km/s | C18O 219.560 GHz if present, SO2 |
+
+The same statistic, species list, widths and decision rule apply. The total-power sets see the whole disc, so no
+interferometer filtering applies. For the 7 m set the continuum-weighted template spectrum is used, as for ACA.
+Positive control rule: HDO (TP21, ACA21) or SO2 (TP16) must reach z >= 4, otherwise the set is reported but not used
+for limits. If an archive product cube is missing or unusable, the set is dropped and the reason recorded in NOTES.md.
