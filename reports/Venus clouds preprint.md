@@ -4,26 +4,33 @@
 
 Version 1, December 2026. Not peer reviewed.
 
+## Key Points
+
+- Rerun on their own public data, the claimed signs of phosphine and glycine in and above Venus's clouds do not hold up as detections
+- A test fixed in public before any data were downloaded finds no phosphine line in 692 telescope spectra from 2017 to 2025
+- The claims failed because significance was measured against ideal noise, while the real baseline noise is correlated and far larger
+
 ## Abstract
 
-Several molecules reported in or above Venus's clouds were read as possible signs of life. These include phosphine at 267 GHz, phosphine at mass 34 in the 1978 Pioneer Venus mass spectra, and glycine at 261.879 GHz. I reran each claim that I could test on its own public data. I also ran a pre-registered test on all 692 public JCMT phosphine spectra from 2017 to 2025. "Pre-registered" means I fixed every analysis choice in public before I looked at the data. None of the claims survives as a detection:
+Several molecules reported in or above Venus's clouds were read as possible signs of life: phosphine at 267 GHz, phosphine at mass 34 in the 1978 Pioneer Venus mass spectra, and glycine at 261.879 GHz. I reran each claim that I could test on its own public data. I also ran a pre-registered test on all 692 public JCMT phosphine spectra from 2017 to 2025. None of the claims survives as a detection. The in-cloud mass-34 counts fit hydrogen sulfide as well as phosphine. The ALMA phosphine feature is no larger than features the baseline method makes at line-free positions. No JCMT campaign shows a line, and the cleanest one, 2023, excludes a disc-wide line deeper than about 8e-5 of the continuum. The glycine line is not in the data. The claims share one failure: significance was measured against Gaussian noise, but the real noise is correlated and much larger. Three anomalies remain: SO2 vanishing through the clouds, an unidentified ultraviolet absorber, and large particles of unknown composition. Iron and sulfate chemistry can plausibly explain them. Nothing in the data requires biology.
 
-- The in-cloud mass-34 counts fit hydrogen sulfide as well as phosphine.
-- The ALMA phosphine feature is no larger than features the baseline method makes at line-free positions.
-- No JCMT campaign shows a line. The cleanest one, 2023, excludes a disc-wide line deeper than about 8e-5 of the continuum.
-- The glycine line is not in the data.
+## Plain Language Summary
 
-The claims fail for a shared reason. Their significance was measured against Gaussian noise, but the real noise is correlated and much larger. Three anomalies remain: SO2 vanishing through the clouds, an unidentified ultraviolet absorber, and large particles of unknown composition. Iron and sulfate chemistry can plausibly explain them. Nothing in the data requires biology. All code, data pointers and the pre-registration are public.
+In 2020 astronomers reported phosphine above the clouds of Venus. On Earth this gas is linked to life. Other teams then reported phosphine inside the clouds and the amino acid glycine above them. These reports raised the idea that microbes might live in the clouds. Most of the data behind the reports are public. I downloaded them and repeated each analysis. I also ran each method at places in the same data where no molecule can be, to see how often it finds a "signal" in pure noise. The methods often did. None of the claimed molecules stood out from those false signals. A test of all public telescope data from 2017 to 2025, which I wrote and published before I looked at the data, also found no phosphine. Venus's clouds still hold real puzzles, such as an unknown substance that absorbs ultraviolet light. Ordinary chemistry can plausibly explain them, and laboratory tests on Earth are the cheapest way to find out.
+
+## Keywords
+
+Venus, clouds, phosphine, biosignatures, reanalysis, pre-registration
 
 ## 1. Introduction
 
-In 2020 a team reported phosphine in Venus's atmosphere and suggested that life in the clouds might make it ([Greaves et al. 2020](https://arxiv.org/pdf/2009.06593)). A reanalysis of the 1978 Pioneer Venus mass spectra then reported phosphine inside the clouds ([Mogul et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8244101)). A preprint reported glycine above the clouds ([Manna, Pal and Hazra 2020](https://arxiv.org/abs/2010.06211)). Independent teams found no phosphine ([Villanueva et al. 2021](https://arxiv.org/pdf/2010.14305), [Cordiner et al. 2022](https://web3.arxiv.org/pdf/2210.13519)). The discovery team answered each objection, and the dispute is now six years old ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)).
+In 2020 a team reported phosphine in Venus's atmosphere and suggested that life in the clouds might make it ([Greaves et al. 2020](https://arxiv.org/pdf/2009.06593)). A reanalysis of the 1978 Pioneer Venus mass spectra then reported phosphine inside the clouds ([Mogul et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8244101)). A preprint reported glycine above the clouds ([Manna, Pal and Hazra 2020](https://arxiv.org/abs/2010.06211)). Independent teams found no phosphine ([Snellen et al. 2020](https://arxiv.org/abs/2010.09761), [Villanueva et al. 2021](https://arxiv.org/pdf/2010.14305), [Cordiner et al. 2022](https://web3.arxiv.org/pdf/2210.13519)). The discovery team answered each objection, and the dispute is now six years old ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)).
 
 Most of the raw data behind these claims are public, but the debate has mostly traded new observations, not reruns of the old ones. I asked a narrower question: when I rerun each claim on its own data, with significance measured against the real noise, does it survive?
 
 The layer that matters is 48 to 60 km. There, pressure and temperature are close to Earth's surface. Almost no open dataset measures composition inside it. Remote data see the cloud tops and above, or the gas below the clouds. The one in-situ dataset with composition is the 1978 Pioneer Venus Large Probe mass spectrometer (Appendix A).
 
-## 2. Data and approach
+## 2. Data
 
 I analysed 10 public datasets (Appendix A lists all of them with access details):
 
@@ -38,16 +45,20 @@ I analysed 10 public datasets (Appendix A lists all of them with access details)
 - 14 Akatsuki 283/365 nm image pairs
 - 99 Akatsuki radio occultation profiles
 
+## 3. Methods
+
 Two rules apply to every test.
 
 1. **Measure significance against the data, not against a formula.** For each spectral claim I applied the same method at positions where no line is expected. The share of line-free positions that look as strong as the claimed line is the false-alarm rate.
 2. **Check that the method can find a real line.** I injected synthetic lines of known depth and measured how much of each the method recovered.
 
-For the JCMT data I went one step further. I wrote and committed the full test before I downloaded any spectra. I also hid the velocities near the phosphine line until I froze the code. Appendix B.10 lists the 5 places where I had to change the plan, and why.
+For the JCMT data I went one step further. "Pre-registered" means I fixed every analysis choice in public before I looked at the data. I wrote and committed the full test before I downloaded any spectra. I also hid the velocities near the phosphine line until I froze the code. Appendix B.10 lists the 5 places where I had to change the plan, and why.
 
-## 3. Results
+Appendix B gives the method for each dataset in full, with its limits and the scripts behind it.
 
-Table 1 lists each test and its result. The sections below give the main numbers. Appendix B gives the full analysis, its limits, and the scripts behind it.
+## 4. Results
+
+Table 1 lists each test and its result. The sections below give the main numbers. An interactive version of the main comparisons lets readers step through each claim against its line-free control (Open Research).
 
 **Table 1. Tests on public data.**
 
@@ -62,15 +73,15 @@ Table 1 lists each test and its result. The sections below give the main numbers
 | Organics in the upper haze? | SOIR | No C-H band. Organics below about 1% of droplet volume | None found |
 | Acid vapor below the clouds? | Venus Express radio occultations | 0 to 5 ppm in 2007, rising about threefold at the north pole by 2009 to 2012 | Ordinary chemistry, variable background |
 
-### 3.1 Phosphine in the Pioneer Venus mass spectra
+### 4.1 Phosphine in the Pioneer Venus mass spectra
 
 The claim rests on 19 counts at mass 34 at 51.3 km. Phosphine and hydrogen sulfide differ there by 0.00966 amu. Separating them needs a resolving power of about 3,400 to 3,500, but the instrument reached only about 500 to 900. I fitted the 14 mass channels between 30.973 and 37.968 amu jointly, with peak widths measured from the instrument's own calibration lines. Hydrogen sulfide alone fits as well as any mixture (Figure 1). The scan matches the 1978 printout, and a background model over the whole descent shows that the small mass-34 excess is not an instrument effect.
 
-The channel at the P+ position (30.973 amu) is more interesting. It holds a real phosphorus ion that follows the outside gas. Below the clouds it behaves like a fragment of a larger molecule. In the clouds it is too strong to be a phosphine fragment: 0.74 P+ per mass-34 count, against at most 0.49. At low ionizing energy, the mass-34 counts also fall instead of rising, as a phosphine parent ion must. I could not identify this ion (Section 4.1).
+The channel at the P+ position (30.973 amu) is more interesting. It holds a real phosphorus ion that follows the outside gas. Below the clouds it behaves like a fragment of a larger molecule. In the clouds it is too strong to be a phosphine fragment: 0.74 P+ per mass-34 count, against at most 0.49. At low ionizing energy, the mass-34 counts also fall instead of rising, as a phosphine parent ion must. I could not identify this ion (Section 5.1).
 
 ![Figure 1. Pioneer Venus mass spectrometer at 51.3 km: the counts against single-gas fits, the posterior phosphine share, and fitted counts against altitude.](lnms_deconvolution.png)
 
-### 3.2 Phosphine above the clouds: ALMA and JCMT
+### 4.2 Phosphine above the clouds: ALMA and JCMT
 
 The ALMA claim used a high-order polynomial to remove the baseline ripple. I applied the same method at line-free positions in the same cube. Its naive signal-to-noise scattered by 3 to 12 with no line present, not by 1. Features of "3σ" appeared in 30% to 80% of line-free spectra (Figure 2). The archive cube also shows only about 15% of a disc-wide line, so depths read from it understate a real line about 6.6 times. The phosphine position stands out only if the sign of the line is chosen in advance.
 
@@ -82,11 +93,11 @@ A practical finding came out of this test. The JCMT reduced files carry a primar
 
 ![Figure 3. Pre-registered JCMT phosphine test: the residual at the phosphine position, and the same statistic at line-free positions, for each campaign.](jcmt_preregistered_test.png)
 
-### 3.3 Glycine
+### 4.3 Glycine
 
 The glycine claim reported a line at 261.879 GHz with a signal-to-noise of 16.7. In the same ALMA compact-array data, I measured −0.2 to −3.4. The claimed line sits 1 km/s from the sulfur oxide line that the observation targeted. At line-free positions, the same method gives "3σ" features 11% to 31% of the time.
 
-### 3.4 The ultraviolet absorber
+### 4.4 The ultraviolet absorber
 
 Something at the cloud tops absorbs ultraviolet light, and no one knows what it is. I fitted MESSENGER spectra with a layered cloud model. The model places the absorber in the upper cloud, at or just below the cloud tops.
 
@@ -96,13 +107,13 @@ Something at the cloud tops absorbs ultraviolet light, and no one knows what it 
 
 So the limit on identifying the absorber is laboratory data under cloud conditions, not more spectra of Venus.
 
-### 3.5 Background chemistry
+### 4.5 Background chemistry
 
 Two results set the abiotic background. SOIR shows no organic C-H band in the upper haze, which limits organics to below about 1% of droplet volume. Radio occultations show that acid vapor below the clouds changes by a factor of 2 to 3 between places and years. The polar cloud base is also 20 to 30 K colder than the standard model. A single descent through the clouds therefore cannot tell an anomaly from ordinary variation.
 
-## 4. Discussion
+## 5. Discussion
 
-### 4.1 What remains unexplained
+### 5.1 What remains unexplained
 
 The tests remove the claimed biosignatures, but they leave real puzzles.
 
@@ -112,11 +123,11 @@ The tests remove the claimed biosignatures, but they leave real puzzles.
 - **The ultraviolet absorber.** No candidate is both a good spectral match and chemically sound.
 - **SO2 vanishing through the clouds.** It drops from about 150 ppm below the clouds to sub-ppm above them, and gas-phase chemistry cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)).
 
-### 4.2 Why the claims failed
+### 5.2 Why the claims failed
 
 Each disputed claim turned on choices that someone could make after seeing the data: baseline order, line sign, fragment ratios, velocity frame. With correlated noise, those choices can produce a "3σ" feature where there is no line. Archive products add hidden scale factors: the ALMA cube's 15% response, and the JCMT velocity keyword. Any abundance read from an archive product needs an injection test like the ones here.
 
-### 4.3 Experiments that could settle the open questions
+### 5.3 Experiments that could settle the open questions
 
 I list these from cheapest to most expensive. Appendix C.6 gives the full list.
 
@@ -128,21 +139,27 @@ I list these from cheapest to most expensive. Appendix C.6 gives the full list.
 6. **Observe two phosphine lines at once** (266.9 and 533.8 GHz). One line next to an SO2 line can never settle the question.
 7. **Fly the right instruments.** A mass spectrometer needs a resolving power above about 3,500. A particle inlet needs an acidity sensor. A balloon should stay near 52 to 55 km for days.
 
-### 4.4 Limits of this work
+### 5.4 Limits of this work
 
 All analyses are mine and have not been peer reviewed. I worked from public products. For JCMT these are the reduced files, not the raw data, and 3 of the 11 observations from 2017 have no reduced product. The broad line wings and the July 2026 JCMT data are untested. For the mass spectrometer, the fragment ratios come from generic reference spectra, which widens the phosphine interval. Appendix B ends each test with its own limits.
 
-## 5. Conclusion
+## 6. Conclusions
 
 No signal from Venus's clouds is evidence of life. Every life-relevant claim that I could rerun on its own public data fails. What remains is unexplained chemistry in an environment that excludes all known life. The droplets are more acidic and far drier than anything Earth life grows in. The next progress is cheap and on the ground: laboratory spectra, a droplet-release test, and the same frozen test on each new data release. Fixing analysis choices in advance, in public, costs almost nothing. It would have narrowed this debate much sooner.
 
-## Statement on the use of AI tools
+## Acknowledgments
 
-{Draft for the author to check and edit.} I used an AI assistant (Claude, made by Anthropic) throughout this work. It wrote most of the analysis code, ran the analyses, searched the literature, and drafted and edited the text under my direction. I chose the questions, reviewed the results, and edited the paper. I take full responsibility for every claim, number and citation in it. The AI tool is not an author. The pre-registration, code and notes for each test are public, so anyone can check the work.
+I thank the instrument teams and archives that made these data public (Appendix A).
 
-## Data and code availability
+AI use statement. {Draft for the author to check and edit.} I used an AI assistant (Claude, made by Anthropic) throughout this work. It wrote most of the analysis code, ran the analyses, searched the literature, and drafted and edited the text under my direction. I chose the questions, reviewed the results, and edited the paper. I take full responsibility for every claim, number and citation in it. The AI tool is not an author. The pre-registration, code and notes for each test are public, so anyone can check the work.
 
-All data used are public. Appendix A gives the archive and access details for each dataset. Scripts, notes, results files and the JCMT pre-registration are at https://github.com/ThatMrE/venus-upper-atmo. The JCMT pre-registration was committed on 15 December 2026, before any spectra were downloaded.
+## Open Research
+
+All data used are public. Appendix A gives the archive, identifiers and access details for each dataset.
+
+Software, notes, results files and the JCMT pre-registration are at https://github.com/ThatMrE/venus-upper-atmo {archive a tagged release on Zenodo and cite its DOI here}. The JCMT pre-registration was committed on 15 December 2026, before any spectra were downloaded.
+
+An interactive walkthrough of the evidence is in the same repository, at interactive/index.html {add the public URL once hosted, for example on GitHub Pages}. It shows, for each claim, the claimed signal next to what the same method finds at line-free positions. The script interactive/build_evidence.py reads every number on that page from the results files, so the page and this paper use the same values.
 
 ## References
 
@@ -155,6 +172,7 @@ Titles are given where I checked them. Other entries describe the work in bracke
 - Manna, A., Pal, S., and Hazra, M. (2020). [Glycine at 261.879 GHz in ALMA compact-array data.] https://arxiv.org/abs/2010.06211
 - Mogul, R., et al. (2021). Is phosphine in the mass spectra from Venus' clouds? https://pmc.ncbi.nlm.nih.gov/articles/PMC8244101
 - Petkowski, J. J., et al. (2024). [Review of Venus atmosphere chemical anomalies.] https://arxiv.org/pdf/2401.04708
+- Snellen, I. A. G., et al. (2020). Re-analysis of the 267-GHz ALMA observations of Venus: no statistically significant detection of phosphine. Astronomy and Astrophysics, 644, L2. https://arxiv.org/abs/2010.09761
 - Villanueva, G. L., et al. (2021). No evidence of phosphine in the atmosphere of Venus from independent analyses. https://arxiv.org/pdf/2010.14305
 
 Appendices A to C cite further sources inline.
