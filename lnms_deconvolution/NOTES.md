@@ -407,3 +407,20 @@ major trace gas seen remotely. Aerosol phosphorus at the VeGa level (P of the or
 ppm of P atoms if fully captured and atomized: the only candidate that matches the quantity. Fits the clog test (no flow,
 no P+), the atom-like 22 eV behaviour in cloud, and a different, fragment-like P+ below the cloud (inlet deposits
 volatilized as oxides). Tension: VeGa saw no P above 52 km, while LNMS P+ is present from 59.9 km.
+
+### Amendment 11B results: TD-DFT stand-in for protonated enal spectra
+
+Stand-in for the requested lab spectra (crotonaldehyde, sorbaldehyde, octatrienal in 75 to 96% H2SO4). Method: venus_uv_osso/enal_tddft/01_enal_tddft.py, O-protonated CH3-(CH=CH)n-CHO, B3LYP/def2-SVP geometry, TD-CAM-B3LYP with PCM (eps 100). Scoring: 02_ladder_rule.py -> ladder_rule.json.
+
+| n | cation | calibrated peak (nm) | f | eps_max | registered target | shifted target (post hoc) |
+|---|---|---|---|---|---|---|
+| 1 | crotonaldehyde-H+ | 247 | 0.64 | 13,900 | 300: miss | none |
+| 2 | sorbaldehyde-H+ | 317 | 1.08 | 39,000 | 372: miss | 300: hit |
+| 3 | octatrienal-H+ | 382 | 1.52 | 80,200 | 455: miss | 372: hit |
+| 4 | decatetraenal-H+ | 445 | 1.96 | 139,700 | not registered | 455: hit |
+
+Registered verdict: the n=1..3 ladder assignment FAILS (each rung 50 to 70 nm too blue).
+Post hoc: the ladder shifted by one double bond (n=2, 3, 4) lands within 17 nm of all three fitted bands (300, 372, 455). This is a post hoc fit with one free choice (the offset) and must be pre-registered before it counts.
+Mass budget: n=3 cation alone needs a column of 9.8e14 cm-2 (about 2 mg/m2) to match the 365 nm absorption; with the fitted ladder amounts the n=4 rung is a minor component.
+Deviations: idealised planar start geometry with density fitting (the full builder was too slow); calibration shift (+8.9 nm) set from neutral literature peaks quoted without a checked citation (crotonaldehyde 220 nm, 2,4-hexadienal 270 nm); acid strength and temperature (250 to 300 K) not modelled; geometries optimised in vacuum. TD-DFT peak error is roughly +/-15 nm.
+Next: a real lab measurement of these cations in 75, 85 and 96% H2SO4 is still required.
