@@ -1,0 +1,1960 @@
+{
+ "grid": [
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 3.256380830801222,
+   "tau_total_yr": 131.39403291550255
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 3.3501185849107906,
+   "tau_total_yr": 401.4751446705575
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 3.257763822763038,
+   "tau_total_yr": 135.37876681640347
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 3.2565209911100808,
+   "tau_total_yr": 131.7978686207623
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.5124705410111994,
+   "tau_total_yr": 58.18392570029289
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.5124743617854013,
+   "tau_total_yr": 70.37429967199564
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.512470989188085,
+   "tau_total_yr": 59.61385679463354
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.512470591118742,
+   "tau_total_yr": 58.343796357715824
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.1876423040705215,
+   "tau_total_yr": 9.662738640857324
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.1876423040705215,
+   "tau_total_yr": 9.804453186452125
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.1876423040705215,
+   "tau_total_yr": 9.74706026745569
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.1876423040705215,
+   "tau_total_yr": 9.68089220891456
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.3020156638048847,
+   "tau_total_yr": 128.43741301367703
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.30963535229725625,
+   "tau_total_yr": 398.43221740474047
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.3021280834807836,
+   "tau_total_yr": 132.42087354941384
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.3020270570572902,
+   "tau_total_yr": 128.8411196688341
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.24154520845512073,
+   "tau_total_yr": 55.91224791989746
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.2415455190355213,
+   "tau_total_yr": 68.10261837369058
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.24154524488620754,
+   "tau_total_yr": 57.34217860158726
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.24154521252822733,
+   "tau_total_yr": 56.07211853118478
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.21514079966033425,
+   "tau_total_yr": 7.690140661836
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.21514079966033425,
+   "tau_total_yr": 7.831855207430802
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.21514079966033425,
+   "tau_total_yr": 7.774462288434367
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21514079966033425,
+   "tau_total_yr": 7.708294229893236
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.2895704873474467,
+   "tau_total_yr": 17.381519297446925
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.542628445983913,
+   "tau_total_yr": 342.42998285206755
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.2933040643462927,
+   "tau_total_yr": 22.177232791608184
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.289948869376955,
+   "tau_total_yr": 17.867544309230254
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.2609666025571116,
+   "tau_total_yr": 15.432938842140034
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.2738665116692434,
+   "tau_total_yr": 46.611813578564245
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.262479762136663,
+   "tau_total_yr": 19.090221430488512
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.261135778413015,
+   "tau_total_yr": 15.841834189681427
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.1779327740456123,
+   "tau_total_yr": 7.456286828384876
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.177932953102495,
+   "tau_total_yr": 8.486218521474358
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.177932880586317,
+   "tau_total_yr": 8.069106883531711
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.1779327969827165,
+   "tau_total_yr": 7.588220604175705
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.2234262659864818,
+   "tau_total_yr": 15.315072762967496
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.24399666298011413,
+   "tau_total_yr": 340.13053771895045
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.22372975836224576,
+   "tau_total_yr": 20.107348632746877
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.22345702363822365,
+   "tau_total_yr": 15.800749386250814
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.22110113355884464,
+   "tau_total_yr": 13.392828824036744
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.22214973227926474,
+   "tau_total_yr": 44.559826199393655
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.22122413420831563,
+   "tau_total_yr": 17.048718197710407
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.221114885406589,
+   "tau_total_yr": 13.8015684059284
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.2143515382266684,
+   "tau_total_yr": 5.492628725830683
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.21435155278171805,
+   "tau_total_yr": 6.522560254056737
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2143515468870741,
+   "tau_total_yr": 6.1054486828820655
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21435154009116353,
+   "tau_total_yr": 5.6245624805025844
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.156576789757335,
+   "tau_total_yr": 3.692700361810451
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.436060135302623,
+   "tau_total_yr": 335.42267321105743
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.1607002427248325,
+   "tau_total_yr": 8.586991784737187
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.1569946840455483,
+   "tau_total_yr": 4.188715824242702
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.1562223559582003,
+   "tau_total_yr": 3.6701919591395025
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.185314585312505,
+   "tau_total_yr": 40.405077540097125
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.159634875004291,
+   "tau_total_yr": 7.979194723221224
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.156603885995225,
+   "tau_total_yr": 4.151951609976798
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.153131773373455,
+   "tau_total_yr": 3.4545621101263095
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.1542241855132045,
+   "tau_total_yr": 6.227810409176507
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.1537817699433406,
+   "tau_total_yr": 5.104673653409161
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.153271710865703,
+   "tau_total_yr": 3.8098139406643523
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.21261556802692963,
+   "tau_total_yr": 1.7487054006113394
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.23533401324774963,
+   "tau_total_yr": 333.22134894788536
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2129507523656599,
+   "tau_total_yr": 6.639200227816872
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21264953752330995,
+   "tau_total_yr": 2.2443360943366226
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.21258675706206034,
+   "tau_total_yr": 1.7265233365347326
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.2149515856984422,
+   "tau_total_yr": 38.434622766575295
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2128641515052332,
+   "tau_total_yr": 6.0323840846140815
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21261777060681858,
+   "tau_total_yr": 2.2079317004002843
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.2123355319630658,
+   "tau_total_yr": 1.5137390862733013
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.21242433119118093,
+   "tau_total_yr": 4.285981566344052
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.21238836842613965,
+   "tau_total_yr": 3.163252156816079
+  },
+  {
+   "Kc": 1000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21234690710331164,
+   "tau_total_yr": 1.8688620718630722
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 8.810908742915826,
+   "tau_total_yr": 136.94878064464643
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 9.434845529045159,
+   "tau_total_yr": 407.5601110812369
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 8.820114207331912,
+   "tau_total_yr": 140.94133730790747
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 8.81184167728666,
+   "tau_total_yr": 137.3534091533489
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 3.859296665272294,
+   "tau_total_yr": 59.53081570145948
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 3.8593220970910793,
+   "tau_total_yr": 71.72121128500774
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 3.8592996484251105,
+   "tau_total_yr": 60.96074933087002
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 3.859296998797875,
+   "tau_total_yr": 59.690686642310965
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.6971765235424137,
+   "tau_total_yr": 9.172268646019727
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.6971765235424137,
+   "tau_total_yr": 9.31398319161453
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.6971765235424137,
+   "tau_total_yr": 9.256590272618096
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.6971765235424137,
+   "tau_total_yr": 9.190422214076964
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.15334198148538,
+   "tau_total_yr": 129.290934226414
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.2333963675890818,
+   "tau_total_yr": 399.358358757569
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.1545230912051636,
+   "tau_total_yr": 133.27546618818366
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.1534616818941255,
+   "tau_total_yr": 129.69474946600818
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.5180239910868051,
+   "tau_total_yr": 56.189449911278466
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.5180272541235191,
+   "tau_total_yr": 68.37982332508658
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.5180243738410724,
+   "tau_total_yr": 57.619380940178075
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.5180240338798989,
+   "tau_total_yr": 56.3493205613849
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.24061255378014507,
+   "tau_total_yr": 7.715693013257159
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.24061255378014507,
+   "tau_total_yr": 7.857407558851961
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.24061255378014507,
+   "tau_total_yr": 7.800014639855526
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.24061255378014507,
+   "tau_total_yr": 7.733846581314395
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.3756304047338523,
+   "tau_total_yr": 17.46759636693554
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 4.060033566682088,
+   "tau_total_yr": 343.9474581714381
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.4004818219195405,
+   "tau_total_yr": 22.284428483924327
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.3781489893709917,
+   "tau_total_yr": 17.95576166064378
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.185237364955728,
+   "tau_total_yr": 15.35722076063113
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.271101677678387,
+   "tau_total_yr": 46.609062604773406
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.195309250440231,
+   "tau_total_yr": 19.023062392076422
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.186363432470635,
+   "tau_total_yr": 15.767073035294546
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.6325479966898617,
+   "tau_total_yr": 6.910895801386433
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.6325491885274184,
+   "tau_total_yr": 7.940828507294122
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.6325487058455856,
+   "tau_total_yr": 7.523716459170619
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.6325481493637033,
+   "tau_total_yr": 7.042829706918807
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.3276617712103173,
+   "tau_total_yr": 15.41959051119338
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.5437795960903377,
+   "tau_total_yr": 340.4311035225413
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.3308503393326573,
+   "tau_total_yr": 20.21475884289778
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.3279849189256928,
+   "tau_total_yr": 15.905560273097866
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.30323333830382043,
+   "tau_total_yr": 13.47518668438855
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.31425018327279797,
+   "tau_total_yr": 44.652177826033004
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.30452561442424414,
+   "tau_total_yr": 17.132248327034212
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.30337781871533215,
+   "tau_total_yr": 13.884057329526517
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.23232037233326494,
+   "tau_total_yr": 5.510658948763382
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.2323205252523202,
+   "tau_total_yr": 6.54059061570767
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.23232046332169112,
+   "tau_total_yr": 6.123478988353555
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.23232039192212547,
+   "tau_total_yr": 5.642592721205023
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.4903983972245198,
+   "tau_total_yr": 3.0265112429461816
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 3.3506940918745993,
+   "tau_total_yr": 336.3373550272163
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.5178449049495586,
+   "tau_total_yr": 7.944126584997808
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.4931799831671984,
+   "tau_total_yr": 3.5248904846328246
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.4880392166827145,
+   "tau_total_yr": 3.001998019235365
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.681682773188717,
+   "tau_total_yr": 39.901441025722285
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.51075360947406,
+   "tau_total_yr": 7.330303372402147
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.4905787550722829,
+   "tau_total_yr": 3.4859157584023754
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.4674676958103587,
+   "tau_total_yr": 2.768886584079788
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.4747390042183575,
+   "tau_total_yr": 5.548314008392088
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.4717941998391966,
+   "tau_total_yr": 4.422674771075314
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.4683991470703244,
+   "tau_total_yr": 3.124929957719557
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.21408182770331866,
+   "tau_total_yr": 1.7501908003237745
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.45276759382146375,
+   "tau_total_yr": 333.43935457362136
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2176033596524911,
+   "tau_total_yr": 6.643880132614319
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21443871987570878,
+   "tau_total_yr": 2.2461452434501585
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.2137791323755537,
+   "tau_total_yr": 1.7277341507037989
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.23862462375168214,
+   "tau_total_yr": 38.45837179697701
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.21669350897756512,
+   "tau_total_yr": 6.036238631967777
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21410496856807068,
+   "tau_total_yr": 2.2094380920023826
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.21113969756217724,
+   "tau_total_yr": 1.512555576592809
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.21207264484740493,
+   "tau_total_yr": 4.28564436585221
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.21169481088728268,
+   "tau_total_yr": 3.16257220989333
+  },
+  {
+   "Kc": 10000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.21125920767996442,
+   "tau_total_yr": 1.867786974000076
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 17.121560499149126,
+   "tau_total_yr": 145.25945484140445
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 18.535634628866074,
+   "tau_total_yr": 416.66092462754835
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 17.142423524654507,
+   "tau_total_yr": 149.26366909535048
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 17.123674877380704,
+   "tau_total_yr": 145.66526479696705
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 5.899355469650449,
+   "tau_total_yr": 61.57088102685778
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 5.899413107664132,
+   "tau_total_yr": 73.7613088166827
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 5.899362230590528,
+   "tau_total_yr": 63.000818434065174
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 5.899356225544164,
+   "tau_total_yr": 61.73075239007847
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.9991825262868222,
+   "tau_total_yr": 8.474274218536703
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.9991825262868222,
+   "tau_total_yr": 8.615988764131506
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.9991825262868222,
+   "tau_total_yr": 8.55859584513507
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.9991825262868222,
+   "tau_total_yr": 8.49242778659394
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 6.858271160388245,
+   "tau_total_yr": 134.99613686086627
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 7.42354218846865,
+   "tau_total_yr": 405.5488011377337
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 6.866611079511636,
+   "tau_total_yr": 138.98782797290838
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 6.859116375452731,
+   "tau_total_yr": 135.40067764966176
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.3722352157072337,
+   "tau_total_yr": 58.04375123835973
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.3722582562951118,
+   "tau_total_yr": 70.23414443066072
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.3722379183686213,
+   "tau_total_yr": 59.47368458727693
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.372235517873017,
+   "tau_total_yr": 58.203622147851206
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.41340877283795385,
+   "tau_total_yr": 7.888499273696787
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.41340877283795385,
+   "tau_total_yr": 8.03021381929159
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.41340877283795385,
+   "tau_total_yr": 7.972820900295155
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 1000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.41340877283795385,
+   "tau_total_yr": 7.906652841754023
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.536812784554719,
+   "tau_total_yr": 17.628780497768027
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 6.354300370277445,
+   "tau_total_yr": 346.2417321414257
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.5931353911237167,
+   "tau_total_yr": 22.477083884037793
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.5425208393738212,
+   "tau_total_yr": 18.12013526975552
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 2.1053109433207315,
+   "tau_total_yr": 15.277295477891377
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.299911591954189,
+   "tau_total_yr": 46.63787393399946
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 2.128137603036483,
+   "tau_total_yr": 18.955891915949174
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 2.1078630334948447,
+   "tau_total_yr": 15.688573778834321
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.8527101112993087,
+   "tau_total_yr": 6.131057277986797
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.8527128124489963,
+   "tau_total_yr": 7.1609914932104495
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.8527117185114282,
+   "tau_total_yr": 6.743878833829659
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.8527104573153397,
+   "tau_total_yr": 6.2629913768618515
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 1.0280709172282243,
+   "tau_total_yr": 16.12003482104063
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 2.554097797231751,
+   "tau_total_yr": 342.4415192592239
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 1.0505856758609968,
+   "tau_total_yr": 20.93453026347781
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 1.0303526915342003,
+   "tau_total_yr": 16.607963302796303
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.8555796140588892,
+   "tau_total_yr": 14.02756107391505
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.9333705207775977,
+   "tau_total_yr": 45.27132945677619
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.8647044888684899,
+   "tau_total_yr": 17.69245568820142
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.856599802892102,
+   "tau_total_yr": 14.437307469171841
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.3548569537604178,
+   "tau_total_yr": 5.63320317844466
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.3548580335352531,
+   "tau_total_yr": 6.66313577228886
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.35485759623766044,
+   "tau_total_yr": 6.2460237695499075
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 10000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.354857092079077,
+   "tau_total_yr": 5.765137069621752
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.5305459504064124,
+   "tau_total_yr": 2.0666577011059695
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 4.746671804674043,
+   "tau_total_yr": 337.73333762587123
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.5927500027845769,
+   "tau_total_yr": 7.019030676051642
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.536850064554781,
+   "tau_total_yr": 2.568559479941142
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.5251991648895742,
+   "tau_total_yr": 2.0391568648353204
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.9640678928263218,
+   "tau_total_yr": 39.18382566531982
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.576678474865398,
+   "tau_total_yr": 6.396227208213682
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.5309547087490565,
+   "tau_total_yr": 2.5262906176368976
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.4785764041849321,
+   "tau_total_yr": 1.7799941237097194
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.49505590873976246,
+   "tau_total_yr": 4.568629767546214
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.48838188056539916,
+   "tau_total_yr": 3.439261296966648
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 1.0,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.4806874211326277,
+   "tau_total_yr": 2.137217066031848
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.22607299356234795,
+   "tau_total_yr": 1.7621843507838608
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 1.9114540822010837,
+   "tau_total_yr": 334.8981123314331
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2509388389233761,
+   "tau_total_yr": 6.677219012802135
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.09999999999999999,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.22859304043322726,
+   "tau_total_yr": 2.260302051607993
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.22393563535565103,
+   "tau_total_yr": 1.7378929509269312
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.3993718248875253,
+   "tau_total_yr": 38.61912846577708
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.24451430366120008,
+   "tau_total_yr": 6.064062564984987
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 0.3,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.22623639323406722,
+   "tau_total_yr": 2.2215719079479017
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "sink",
+   "tau_eff_cloud_yr": 0.20529835508751182,
+   "tau_total_yr": 1.5067157696189764
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": "settling",
+   "tau_eff_cloud_yr": 0.21188597753685906,
+   "tau_total_yr": 4.285459503291548
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.01,
+   "tau_eff_cloud_yr": 0.2092180588696004,
+   "tau_total_yr": 3.160097153582463
+  },
+  {
+   "Kc": 100000.0,
+   "Kb": 100000.0,
+   "r_drop_um": 3.5,
+   "r_res_um": 1.0,
+   "surface": 0.1,
+   "tau_eff_cloud_yr": 0.20614222649088573,
+   "tau_total_yr": 1.8626715628025097
+  }
+ ],
+ "needed_yr": 279.57951241333035,
+ "verdict_preregistered": "dead",
+ "decomposition": {
+  "1e-06": {
+   "T_K": 733.0,
+   "z_km": 0.30026109660573796
+  },
+  "1e-05": {
+   "T_K": 793.0,
+   "z_km": 0.0
+  }
+ }
+}
