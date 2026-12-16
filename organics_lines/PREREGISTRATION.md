@@ -288,3 +288,33 @@ Step 6: what a probe must measure.
 - Predicted Fe/S atom ratio in upper-cloud particles (57 to 70 km, H2SO4 mass loading 0.3 to 3 mg/m3, 80 wt%) for
   (a) the iron absorber (1.5e16 to 9e16 Fe/cm2) and (b) supply-limited iron (1e14 Fe/cm2). No rule: this gives the
   detection limit an X-ray fluorescence or mass spectrometer must reach to tell them apart.
+
+## Amendment 6 (2026-12-16): inlet isotope test of the LNMS iron, and more absorber candidates
+
+### 6A. Is the LNMS "FeO+" signal chlorine? (written before channel 69.971 was looked at)
+Mogul et al. (EPSL 699, 120500) assign LNMS signals at <= 23 km to Fe-bearing ions including 56FeO+ and 54FeO+.
+At LNMS resolution (R ~ 730) 56FeO+ (71.930) cannot be separated from 35Cl37Cl+ (71.935), nor 54FeO+ (69.935) from
+35Cl2+ (69.938). Cl2 could form from HCl and the hot inlet. The isotope pattern separates them:
+- FeO: counts(69.971) / counts(71.973) = 54Fe/56Fe = 0.0585/0.9175 = 0.064.
+- Cl2: 35Cl2 / 35Cl37Cl = 0.574/0.367 = 1.56.
+Both ions sit 0.033 to 0.038 amu below their channels, so the channel response cancels in the ratio.
+Data: gas_samples.csv (PDS4), 70 eV scans. Background per channel = mean of 70 eV scans 25.9 to 64.2 km, subtracted.
+Signal = sum over 70 eV scans at <= 23.0 km. R = S70 / S72, 95% interval from Poisson counts (parametric bootstrap).
+Mixture: R = 1.56 f + 0.064 (1 - f), f = Cl2 share of the 72 channel.
+Rule:
+- FeO supported if the 95% interval of R contains 0.064 and excludes values above 0.5 (f < 0.3).
+- Chlorine (inlet chemistry) indicated if the interval excludes 0.064 and f > 0.5.
+- Mixed otherwise; f is reported.
+Not blind (already seen in the counts table while checking channels): the 54.004 and 71.973 profiles. Any
+comment on their shape with altitude is post hoc.
+
+### 6B. More absorber candidates in the MESSENGER fit
+Candidates, each used only if a digital or digitizable absolute or relative spectrum is found (sources recorded in
+research_notes/iron_uv_cross_sections_2.md and research_notes/uv_absorber_alternatives_and_probes.md):
+- Heme family: hemin (Fe protoporphyrin IX), Fe(TPP)Cl, Fe phthalocyanine, protoporphyrin IX dication (acid form);
+  also the minimum column test of Amendment 5 step 1 for each, against the same 1e15 line.
+- Iron species with no 365 nm data in Amendment 5: Fe2(OH)2 4+, ferrihydrite, schwertmannite, jarosite,
+  ferrioxalate, FeSCN2+ (step 1 test; shape fit if a spectrum exists).
+- Non-iron: S3, S4, polysulfur Sx, NOHSO4, Cl2, and any other candidate with a spectrum.
+Fits and decision rule: identical to Amendment 3A/4B (layered model, best placement, 310 to 690 nm, against FeCl3
+0.050: favoured < -0.005, comparable within 0.005, disfavoured > +0.005; with SO2 against FeCl3 + SO2 0.0305).
