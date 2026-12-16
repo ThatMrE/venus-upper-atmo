@@ -106,3 +106,37 @@ Choices the amendment did not fix (made before looking at species fits):
 
 Formaldehyde result in one line: not detected at 70 to 100 km, 3-sigma limit about 0.4 ppb on the model scale and
 5 to 20 ppb after the HCl scale correction. CH3OH and HCOOH have no HITRAN lines here and stay untested in the IR.
+
+## TP21 reprocessed from the raw data, no baseline subtraction (Amendment 3B)
+
+Processing (07_tp21_raw.py, CASA 6.7.6). ASDM uid://A002/Xf8816f/X749f went through these steps:
+- importasdm with autocorrelations only, plus the online flags.
+- applycal with the observatory's stored Tsys, sky and Jy/K tables.
+- sdatmcor with the pipeline parameters.
+- No sdbaseline.
+- tsdimaging per spw, all 4 antennas, source frame.
+
+The spectrum (08_tp21_spectrum.py) is the mean of the 3 x 3 centre pixels, y = S / median - 1.
+
+Deviations from the amendment:
+- Applycal selects autocorrelations with antenna='*&&&', as the pipeline does.
+- The total-power filter rolls off over about 100 channels at each band edge, where y falls to -1.5. Channels outside
+  |y| < 0.05, plus 30 more on each side, are dropped.
+- The pipeline's own flag templates and its Tsys flagging stages were not rerun. The stored Tsys table already
+  carries their flags.
+
+Result (02_search.py unchanged; search_tp21raw.log, results_tp21raw.json, figure tp21raw_search.png):
+- Positive control HDO 225.897 GHz: z = +2.6 (FWHM 2) and +3.6 (FWHM 5), p = 0.008. A dip of about 1.5e-3 shows at
+  line centre. That is better than the archive cube (+2.1) but below the z >= 4 bar, so under the pre-registered rule
+  the set is reported as insensitive and gives no limits.
+- SO2 control: no lines with useful strength in these windows (z -0.4 / -1.1).
+- Formaldehyde 225.698 GHz: z = -0.59 / -0.48. Under the rule this does not count as a limit. The formal 3-sigma
+  Neff would be 2.3e13 to 4.2e13 cm-2.
+- No species reaches z >= 3. The largest values are CH3CN +1.2 and H2O2 +1.1.
+- Spectral baseline: standing-wave ripple of about +/- 0.005 over 100 MHz in spw 19. The cubic in the +/- 40 km/s
+  window removes most of it, but it limits sensitivity to lines of 1e-3.
+
+Reading: removing the baseline subtraction brought the HDO line back from z 2.1 to 3.6, so the archive baseline fit
+was part of the problem. Ripple and short integration (4 x 11 min) are the rest. A formaldehyde line of the depth
+HDO shows would have been seen, but the pre-registered bar was not met, so this stays a non-result rather than
+a limit.

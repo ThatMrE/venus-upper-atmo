@@ -16,6 +16,12 @@ for j, f in enumerate(sorted(glob.glob(d + '/tp21raw.spw*.fits'))):
     peak = np.unravel_index(np.nanargmax(np.nanmean(cube, 0)), cube.shape[1:])
     ok = np.isfinite(spec) & (spec != 0)
     y = spec / np.median(spec[ok]) - 1
+    # band edges: the total-power filter rolls off over ~100 channels at each end (y down to -1.5). Keep the range
+    # where |y| < 0.05 and trim 30 more channels on each side (deviation from Amendment 3B, recorded in NOTES.md).
+    good = np.where(ok & (np.abs(y) < 0.05))[0]
+    lo, hi = good.min() + 30, good.max() - 30
+    ok &= (np.arange(ok.size) >= lo) & (np.arange(ok.size) <= hi)
+    y = spec / np.median(spec[ok]) - 1
     o = np.argsort(nu); ok = ok[o]
     f_.append(nu[o][ok] / 1e6); y_.append(y[o][ok]); s_.append(np.full(ok.sum(), j))
     print(f"{f.split('/')[-1]}: {nu.min()/1e9:.4f}..{nu.max()/1e9:.4f} GHz, SPECSYS {h.get('SPECSYS')}, centre px ({x0},{y0}), "
