@@ -217,3 +217,35 @@ the 54Fe channel. This weakens the 56FeO+ assignment at mass 72 more than the ch
 benzene-like species came from the captured cloud droplet or from the instrument (heated inlet outgassing)
 cannot be decided from these data. A next test: a 70 eV benzene spectrum on a magnetic-sector instrument with
 the m/z 72 and 70 abundances measured below 0.5%.
+
+## Amendment 8 (2026-12-16): benzene across the datasets
+Scripts: lnms_deconvolution/34_benzene.py (benzene_lnms.json), venus_uv_osso/14_spicav_benzene.py
+(benzene_spicav.json), venus_express_soir/soir_benzene.py (benzene_soir.json).
+References: NIST MSDC 114388 (EI pattern); UV Dawes et al. 2017, 298 K (MPI-Mainz atlas); IR HITRAN2012 C6H6_IR08.xsc
+(Sharpe/Rinsland PNNL), 298 K, peak 2.15e-19 cm2 at 3047.2 cm-1.
+
+| Test | Result | Verdict by rule |
+|---|---|---|
+| 8A fragments (70 eV, 21 scans) | 77/78 = 0.19 (NIST 0.28, CV 0.06); 63/78 0.019 (NIST 0.050, CV 0.15); 52, 51, 50 at 0.06 to 0.15 of NIST, CV 0.56 to 0.63 | benzene pattern not consistent (2 of 5 pass) |
+| 8A low energy | 77/78 at 22 eV 0.125 vs 0.195 at 70 eV (lower); at 30 eV 0.189 vs 0.173 (higher) | not consistent |
+| 8B source | 78/CO2: above cloud 6.4e-6; clogged inlet 8.4e-3; after clearing 1.1e-2 | inlet source |
+| 8C release | onset at 25.9 km, ambient 526 K (253 C); peak at 14.5 km, 617 K (344 C) | descriptive |
+| 8D ambient limit above cloud | < 4.4 ppm (95%), rough sensitivity scaling | upper limit |
+| 8E SPICAV 235-265 nm, 26 orbits, 2511 spectra | vertical column (1.5 +- 0.6)e15 cm-2, z 2.6; nulls -1.1e15, -2.0e15, +0.2e15 | not detected; 3 sigma limit 3.3e15 cm-2 (about 2 to 7 ppm above 65 km) |
+| 8F SOIR order 136, 15 occultations | 60-70 km z 6.4 but shift nulls +1.8e17 and -1.6e17 exceed it; 70-80 z 3.3, nulls larger; 80-90 z 0.6; 90-110 z 2.9 | not detected in every bin |
+
+SOIR limits (rule: max(N,0) + 3 se; rough conversion to mixing ratio): 60-70 km 1.3 ppb, 70-80 km 1.5 ppb,
+80-90 km 1.3 ppb, 90-110 km 61 ppb. The shifted templates give responses as large as the true one, so the
+baseline structure in order 136, not noise, sets the floor. A safer limit takes the largest null: about 1.5 ppb
+at 60-70 km and 2.7 ppb at 70-80 km.
+Deviations: SPICAV used the Dawes 2017 cross-section (Etzkorn 1999 starts at 235.8 nm, too close to the window
+edge for the convolution) and the Blackie 198 K SO2 cross-section (Bogumil starts at 239 nm). Orbit means are
+removed, so the SPICAV estimator is the within-orbit slope of slant column against airmass, not the mean column.
+SOIR ignores AOTF leakage from neighbouring orders.
+8G not testable: ALMA, JCMT (no dipole), MESSENGER VIRS and Akatsuki UVI (no benzene absorption above 275 nm),
+radio occultation.
+
+Reading: the remote data allow no more than about 1.5 to 3 ppb of benzene gas at 60 to 80 km and a few ppm in
+the UV-sounded layer. The LNMS mass-78 signal comes out of material held in the inlet, appears as the inlet heats
+past about 250 C, and only partly matches benzene's fragment pattern. That is the behaviour of something made by
+heating trapped cloud material (pyrolysis, or desulfonation of an aromatic sulfonic acid), not of ambient benzene.
