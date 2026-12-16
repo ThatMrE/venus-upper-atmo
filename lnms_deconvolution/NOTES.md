@@ -180,3 +180,40 @@ Sensitivity factors: 70 eV total ionization x parent fraction: H2O 2.28 x 0.74, 
 - In-cloud (64.2 to 51.3 km): m/z 63 raw 1, background 2.0. DMSO < 0.61 to 0.91 ppm (95%).
 - Clog (50.3 to 32.3 km): DMSO/SO2 < 0.0034 to 0.0050 (95%). m/z 63/78 counts 0.025 against 1.57 for DMSO; DMSO could give at most 10 of the 639 m/z 78 counts.
 - Apparent water (cross-section scaled): 370 to 880 ppm at 59.9 to 51.3 km; 6,000 to 52,000 ppm below the clouds, peak near 10 km. Clog ratios are not mixing ratios (CO2 throttled). Literature gas: about 30 ppm below the clouds (Marcq et al. 2018). So LNMS water is inlet water from acid and hydrates.
+
+## Amendments 6A and 7 (2026-12-16): is the "FeO" at mass 72 real, an instrument artifact, or a measurement artifact?
+
+### 6A result (31_feo_vs_cl2.py, feo_vs_cl2.json)
+R = counts(69.971) / counts(71.973) below 23 km = 0.275 (95%: 0.221 to 0.335). FeO predicts 0.064, Cl2 1.56.
+Verdict by the rule: mixed. If only FeO and Cl2 contribute, Cl2 is 14% (11 to 18%) of mass 72.
+No 37Cl2 channel (73.93) exists, so a third isotope check is not possible.
+
+### Amendment 7 (32_artifact_tests.py, artifact_tests.json); rules written after a first look at the counts
+| Test | Kind | Result | Verdict by rule |
+|---|---|---|---|
+| 7A ratio constant? | measurement | chi2 32.9 / 19 dof, p = 0.025; slope p = 0.023 | constant within counting noise (p > 0.01; marginal) |
+| 7B background choice | measurement | R 0.256 to 0.292 for 4 other backgrounds | robust |
+| 7C pressure scaling | instrument | n72/CO2 CV 0.74; n72 peaks at 13.3 km (51.5), falls to 9.5 at 0.9 km; CO2 rises monotonically | transient tied to an inlet event |
+| 7D hardware Cr (51.980) | instrument | rho(52, 72) 0.92, rho(52, HCl) -0.09 | "hardware Cr indicated" (see below: likely not Cr) |
+| 7E crosstalk | instrument | 77.040 and 77.916 track n72 with CV 0.27 to 0.28 | "crosstalk candidate" (see below: co-released fragments, not crosstalk) |
+
+Measurement error is ruled out: the ratio does not depend on the background choice and the scatter is
+consistent with counting noise. The signal is not ambient gas and not a pressure-scaled ion-source background:
+it appears only after the clogged inlet clears (about 25 km), peaks at 13 to 15 km and decays toward the surface.
+
+### Post hoc (33_posthoc_tracers.py, posthoc_tracers.json; not pre-registered)
+The 7D and 7E hits share one cause. A large transient at 78.053 (30,000 counts at 13.3 km) has the same shape.
+Its companions at 77.040, 62.994 and 51.980 match the benzene electron-impact pattern (NIST MSDC 114388):
+observed/NIST fragment ratios 0.48 (m/z 52), 0.45 (63), 0.67 (77). Channel 78.053 sits 0.006 amu from C6H6+.
+- n72 tracks 78.053 with Spearman 0.95 and a near-constant ratio 0.0013 (CV 0.21).
+- n72 does NOT track 54.004 (Mogul's 54Fe+): Spearman 0.28, ratio CV 0.89. 54.004 stays flat at about 90 counts
+  below 10 km while n72 falls fivefold. If both were Fe, their shapes should match.
+- 51.980 is then more likely C4H4+ (a benzene fragment) than 52Cr+. Read as Cr it would give Cr/Fe near 2,
+  not the 0.25 of stainless steel.
+- NIST lists no m/z 72 for benzene, but its table stops at 0.47% of m/z 78. The 0.13% seen here is below that
+  floor, so C6+ from benzene at mass 72 is neither confirmed nor excluded by the reference.
+Interpretation: most of the mass-72 counts follow a benzene-like transient released when the inlet cleared, not
+the 54Fe channel. This weakens the 56FeO+ assignment at mass 72 more than the chlorine test did. Whether the
+benzene-like species came from the captured cloud droplet or from the instrument (heated inlet outgassing)
+cannot be decided from these data. A next test: a 70 eV benzene spectrum on a magnetic-sector instrument with
+the m/z 72 and 70 abundances measured below 0.5%.
