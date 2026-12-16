@@ -101,3 +101,40 @@ The absorber column is placed in the haze, the upper cloud or the lower cloud. T
   - No SO2 (minor above 300 nm).
   - Calculated OSSO bands only; no measured gas-phase spectrum exists.
   - VIRTIS spectra were not fitted (download not attempted, size). The latitude and year band-shape map uses Akatsuki 283/365 nm instead (akatsuki_uvi).
+
+# Red oil test (red_oil/, pre-registered in organics_lines/PREREGISTRATION.md, Amendment 3A)
+Lab spectra: Spacek, Lee, Rimmer and Petkowski, arXiv 2505.00880 (CC BY 4.0). No numeric data are public, so the
+curves were digitized from the PDF figure images (red_oil/01_digitize.py; overlay check in digitize_check.png;
+values in redoil_digitized.csv):
+- Fig. 4: formaldehyde after 60 min at 120 C in 85% w/w H2SO4, "red oil" (310 to 694 nm).
+- Fig. 5: glucose products in 85% H2SO4 at 60 C, fresh, 1 h and 5 h (an ageing series; used from 275 nm, the 253 nm
+  peak was not digitized).
+Fits (red_oil/02_fit_redoil.py -> results_redoil.json, fit.log), 310 to 690 nm, layered model of 13_layered_rt.py,
+best placement each:
+
+| Candidate | Best rms | Against FeCl3 (0.050) | Verdict |
+|---|---|---|---|
+| no absorber | 0.177 | | |
+| FeCl3, 12.2 M HCl | 0.050 (upper cloud) | reference | |
+| Perez-Hoyos absorber | 0.055 (haze) | +0.005 | comparable |
+| red oil from formaldehyde | 0.099 (haze) | +0.049 | disfavoured |
+| glucose products, fresh | 0.155 (lower) | +0.104 | disfavoured |
+| glucose products, 1 h | 0.170 (haze) | +0.120 | disfavoured |
+| glucose products, 5 h | 0.136 (haze) | +0.086 | disfavoured |
+
+- Two components (upper cloud): FeCl3 + red oil gives no gain (red-oil amount fitted to zero), and the same holds
+  for the 1 h and 5 h glucose shapes. FeCl3 + fresh glucose product lowers rms to 0.040 (gain 0.010), so it passes
+  the "contributes" rule.
+- Exploratory check of that gain (red_oil/03_exploratory_320nm.py, not pre-registered): any band of the same width
+  centred at 290 to 320 nm does as well or better (rms 0.032 to 0.044), and SO2 does better still (FeCl3 + SO2 0.0305).
+  With SO2 in the fit, the fresh glucose product adds nothing (0.0304). The gain is short-wavelength absorption that
+  SO2 already supplies, not evidence for a glucose-like product.
+- PC1 (Beer-Lambert contrast spectrum) ranks red oil (0.014) between FeCl3 (0.020) and the Perez-Hoyos absorber
+  (0.009). PC1 fits were shown earlier to depend on the cloud model, and the layered model is the decisive one.
+- Ageing: the 5 h glucose shape fits better than 1 h but both are far worse than FeCl3. Red oil and aged products
+  keep absorbing to 700 nm (half of their 375 nm value at 500 nm), while the Venus absorber falls to near zero by
+  500 nm. Ageing moves the spectrum further from Venus, not towards it. The authors of the lab paper reach the same
+  conclusion from their own model of the absorber.
+Conclusion: tar-like red oil, fresh or aged, does not explain the MESSENGER ultraviolet absorber. Limits: digitized
+curves, one formaldehyde preparation (120 C, much hotter than the clouds), relative shapes only, two-stream model.
+Figure: red_oil/redoil_uv_test.png.
