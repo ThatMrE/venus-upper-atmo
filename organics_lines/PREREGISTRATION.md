@@ -436,3 +436,30 @@ Prediction: Rayleigh absorption of liquid H2SO4 (75 to 98 wt%, permittivity at 8
 for the published LCPS mode 3 mass loading at 51 to 54 km. Verdict: mode 3 as liquid acid excluded at that loading
 (for polar clouds) if prediction > 3x the 84th percentile ceiling; not testable if below the median; marginal
 between. Pioneer Venus sampled 4 N; the occultations are polar: stated as a caveat.
+
+## Amendment 11 (2026-12-16): ferric chloride against the enal ladder, and the ladder's band positions
+Written and committed before either test below is run. The FeCl3 cross-section at 270 to 375 nm was looked at (to confirm
+coverage at 283 nm); no prediction was computed.
+
+### 11A. Akatsuki 283/365 contrast discriminator
+- Absorber models, each at its own MESSENGER best fit (layered model of 09_organic_shapes.py, same fit range 310 to 690 nm):
+  (1) FeCl3 alone; (2) FeCl3 + SO2; (3) enal ladder, free bands 300/45 + 372/60 + 455/70, + SO2; (4) single 372/60 + SO2;
+  (5) FeCl3 + 300/45 + 455/70 + SO2 (the equal-freedom FeCl3 case).
+- Prediction: change the absorber amount(s) alone by +10% and -10% (all absorber bands scaled together, SO2 fixed);
+  slope = [dln I/F averaged over 276 to 290 nm] / [dln I/F averaged over 358 to 372 nm] (Akatsuki UVI filter widths),
+  mean of the two signs.
+- Observed: orthogonal contrast slopes of the akatsuki_uvi pairs with contrast r >= 0.6; p16, median, p84.
+- Rule: SO2 that rises with the absorber (upwelling) can only add 283 nm contrast, so a model is DISFAVOURED if its own
+  slope exceeds the observed p84; CONSISTENT if it lies between p16 and p84; "NEEDS SO2 CO-VARIATION" if below p16.
+- Ferric chloride is ruled out by this test only if models (1), (2) and (5) are all disfavoured.
+- Caveats fixed now: Lambert-normalised UVI, MESSENGER is one global spectrum, 283 nm is outside the fit range.
+
+### 11B. Where do protonated enals absorb? (computational stand-in for the lab test)
+- Molecules: O-protonated all-trans enals with 1 to 4 C=C (crotonaldehyde, sorbaldehyde, 2,4,6-octatrienal,
+  2,4,6,8-decatetraenal, each H+ on the carbonyl O) and their neutrals.
+- Method (PySCF): geometry B3LYP/def2-SVP (geomeTRIC), vertical excitations TD-CAM-B3LYP/def2-SVP, PCM with eps = 100
+  for the acid (eps = 24.5 for the neutral calibration, ethanol). Lowest bright state (f > 0.1).
+- Calibration: shift = mean(experimental - computed) for the neutrals with literature lambda_max in ethanol; applied to the cations.
+- Rule: the ladder assignment of the fitted bands holds if the calibrated cation lambda_max are within 30 nm of 300 (n=1),
+  372 (n=2) and 455 (n=3). Any miss means the three fitted bands are not this ladder.
+- The oscillator strength gives eps_max for a Gaussian of the fitted width; from it, the column needed for tau365 = 0.238.
