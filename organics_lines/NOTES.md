@@ -61,3 +61,48 @@ Limits of this test
   absorption from the upper cloud is removed by the cubic baseline and is not tested.
 - Line strengths at a single temperature (200 K) and a single contrast factor. The ppb column is rough.
 - Archive products, not my own calibration. The total-power products look baseline-subtracted.
+
+## SOIR gas-phase infrared search (Amendment 2)
+
+Run: `python3 -I 05_soir_gas.py <soir npz dir> <calib dir> <hitran par dir> soir_gas_results.json` (log in
+soir_gas.log, figure from 06_soir_figure.py in soir_gas_search.png). HITRAN line lists 2450 to 3350 cm-1 from the
+HITRAN API on 2026-12-16.
+
+692 of the 1,019 order files have spectra at 70 to 100 km and line-list coverage. 639 of them gave a shift fit with
+z >= 5. The positive control passes: HCl z = +8.8 (p = 0.009, the smallest p the 104 null shifts allow).
+
+| Species | Files | Spectra | z | 3-sigma limit, model scale | Limit scaled by the HCl control |
+|---|---|---|---|---|---|
+| HCl (control) | 508 | 3,619 | +8.8 | detected, x = 8.4 ppb on the model scale | |
+| H2CO (formaldehyde) | 507 | 3,397 | -0.5 | 0.41 ppb | 5 to 20 ppb |
+| CH4 | 507 | 3,397 | -0.7 | 0.22 ppb | 3 to 11 ppb |
+| C2H6 | 379 | 2,919 | -1.2 | 0.63 ppb | 8 to 30 ppb |
+| OCS | 507 | 3,397 | +0.1 | 1.7 ppb | 20 to 80 ppb |
+| C2H4 | 380 | 3,244 | -0.8 | 3.8 ppb | 45 to 180 ppb |
+| CH3Cl | 387 | 2,953 | -1.3 | 6.0 ppb | 70 to 290 ppb |
+| HCN | 507 | 3,397 | -0.8 | 9.9 ppb | 0.1 to 0.5 ppm |
+| C2H2 | 465 | 3,111 | -0.6 | 23 ppb | 0.3 to 1.1 ppm |
+| NH3 | 507 | 3,397 | +0.6 | 0.15 ppm | 2 to 7 ppm |
+| PH3 | 507 | 3,397 | +1.0 | 0.47 ppm | 6 to 22 ppm |
+| H2S | 507 | 3,397 | +1.1 | 8 ppm | 0.1 to 0.4 per mil |
+
+No species reaches z >= 3. Injection at 5 null sd was recovered at z >= 3 in 95 to 100% of trials, at 3 null sd in
+20 to 75% (about half is expected).
+
+Scale. The fitted HCl abundance (8.4 ppb) is 12 to 48 times below the published SOIR HCl of 0.1 to 0.4 ppm above
+70 km (Mahieux et al. 2015). The simple air column and saturation of strong lines both push the model scale low. The
+last column multiplies the limits by that factor, so it is the more honest number. Weak, unsaturated bands such as
+H2CO should sit nearer the model scale, so the true limit is probably between the two columns.
+
+Choices the amendment did not fix (made before looking at species fits):
+- Control abundances for the shift fit and the line mask: CO2 0.965, H2O 1 ppm, HCl 0.2 ppm, HITRAN HDO times 150 for
+  the Venus D/H.
+- For the HCl control the mask uses CO2 and H2O lines only (masking HCl lines would remove the control).
+- The 0.2 cm-1 mask margin: the control template evaluated at shifts of -0.2 to +0.2 cm-1, maximum taken.
+- Line strengths scaled to 200 K with rotational partition ratios (296/T)^1 for linear and ^1.5 for other
+  molecules. No vibrational partition term.
+- The shift d is chosen with HCl inside the control template, so the HCl z is mildly favoured. The null curve
+  (figure) shows the HCl peak at D = 0 is twice the largest shifted value, so this does not change the result.
+
+Formaldehyde result in one line: not detected at 70 to 100 km, 3-sigma limit about 0.4 ppb on the model scale and
+5 to 20 ppb after the HCl scale correction. CH3OH and HCOOH have no HITRAN lines here and stay untested in the IR.
