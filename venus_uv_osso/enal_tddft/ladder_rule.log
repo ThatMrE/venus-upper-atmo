@@ -1,0 +1,4 @@
+n=1 cation: calc 238 -> 247 nm, f 0.64, eps_max 13913, eps365 0, column 2.09e+20 cm-2 (2.47e+05 mg/m2) | registered target 300 False | shifted target None False
+n=2 cation: calc 308 -> 317 nm, f 1.08, eps_max 39048, eps365 6665, column 9.34e+15 cm-2 (15.1 mg/m2) | registered target 372 False | shifted target 300 True
+n=3 cation: calc 374 -> 382 nm, f 1.52, eps_max 80182, eps365 63446, column 9.81e+14 cm-2 (2.01 mg/m2) | registered target 455 False | shifted target 372 True
+calibration shift +8.9 nm; registered verdict: ladder assignment n=1..3 fails
