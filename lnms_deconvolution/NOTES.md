@@ -249,3 +249,35 @@ Reading: the remote data allow no more than about 1.5 to 3 ppb of benzene gas at
 the UV-sounded layer. The LNMS mass-78 signal comes out of material held in the inlet, appears as the inlet heats
 past about 250 C, and only partly matches benzene's fragment pattern. That is the behaviour of something made by
 heating trapped cloud material (pyrolysis, or desulfonation of an aromatic sulfonic acid), not of ambient benzene.
+
+## Amendment 10: open items (partial results; 10A and 10D pending literature)
+
+### 10B, organic UV absorber (venus_uv_osso/iron_tests/09_organic_shapes.py, 10_organic_spectra.py)
+Comparison: FeCl3 alone rms 0.0501; FeCl3 + SO2 0.0305. Same layered model and plus or minus 0.005 rule.
+
+| Shape | Alone | With SO2 |
+|---|---|---|
+| Power law, best AAE 12 (grid edge) | 0.0575, disfavoured | 0.0504, disfavoured |
+| Exponential, best S 0.0475 per nm | 0.0521, comparable | 0.0480, disfavoured |
+| Suwannee River fulvic acid I (measured, water) | 0.0631, disfavoured | 0.0460, disfavoured |
+| Khare 1984 tholin (measured k) | 0.0641, disfavoured | 0.1042, disfavoured |
+
+Mass budget: MAC at 365 nm is 0.94 m2/g (fulvic) and 2.5 m2/g (tholin), so the tau365 floor of 0.238 needs 0.25 and 0.09 g/m2.
+That is below 1% of an upper-cloud column of order tens of g/m2, so mass is not the limit. The "SOIR 1%" ceiling named in the
+pre-registration has no source the literature agent could find; treat it as unverified.
+Verdict under the rule: not every shape is disfavoured (one steep exponential is comparable without SO2), so organics are
+NOT formally disfavoured. With SO2 included, which the data require, every organic shape tested is disfavoured.
+Only a sharp-edged chromophore (e-folding about 20 nm) comes close; broad humic, brown-carbon and tholin-like material does not.
+Deviation: the pre-registration asked for red oil and aldol spectra; those exist only as figures and were not digitised.
+Spacek 2026 reached the same conclusion for red-oil tars independently (research_notes/organic_uv_absorber.md).
+
+### 10C, P+ carrier (lnms_deconvolution/37_p_carrier.py, p_carrier.json)
+- Instrument source: rho(P+/CO2, 78/CO2) = 0.40, below 0.6. Not indicated.
+- PCl3 (NIST pattern, PCl2+ at 32 x P+): excluded in every 70 eV scan with P+ of 5 or more, in cloud (58.3 to 50.3 km)
+  and below. Predicted PCl2+ 160 to 1550 counts, observed 0 to 2 (95% UL 3 to 6).
+- P4: NIST has no spectrum. Using P+/P4+ of 0.08 to 0.22 from the J. Phys. 45 (1984) 77 abstract (literature agent),
+  P+ = 11 at 51.3 km predicts P4+ of at least 50; observed 1, 3 x UL95 = 14. Excluded. Deviation: ratio from an abstract, not a NIST file.
+- Caveat for both: the PCl2+ and P4+ channels sit 0.025 to 0.08 amu from the exact ion masses; sensitivity there is assumed equal.
+- Literature notes (research_notes/phosphorus_carrier.md): PH3, P4, P2 and PCl3 have P+ appearance energies of 14 to 21 eV,
+  yet P+ persists at 22 eV. A P-bearing species cracked to P atoms on the hot filament fits that, but is an inference.
+- Post hoc lead only: below 26 km the 61.977 and 62.994 channels rise to 50 to 720 counts; isobars (Na2O+, Cu+) not assessed.
