@@ -424,3 +424,34 @@ Post hoc: the ladder shifted by one double bond (n=2, 3, 4) lands within 17 nm o
 Mass budget: n=3 cation alone needs a column of 9.8e14 cm-2 (about 2 mg/m2) to match the 365 nm absorption; with the fitted ladder amounts the n=4 rung is a minor component.
 Deviations: idealised planar start geometry with density fitting (the full builder was too slow); calibration shift (+8.9 nm) set from neutral literature peaks quoted without a checked citation (crotonaldehyde 220 nm, 2,4-hexadienal 270 nm); acid strength and temperature (250 to 300 K) not modelled; geometries optimised in vacuum. TD-DFT peak error is roughly +/-15 nm.
 Next: a real lab measurement of these cations in 75, 85 and 96% H2SO4 is still required.
+
+### Amendment 12A results: TD-DFT-locked ladder (pre-registered, commit b69ff85)
+Script venus_uv_osso/iron_tests/16_locked_ladder.py -> locked_ladder.json/log.
+- Locked at 317, 382, 445 nm (FWHM 4000 cm-1): rms 0.0519 (+SO2 0.0511). Criterion (i) needs <= 0.0353: FAIL.
+  Criterion (ii) needs <= 0.0355: FAIL. Criterion (iii) (columns fall with n): pass, but only because the fit gives the
+  n=4 band essentially zero amount. Verdict: NOT CONFIRMED.
+- Robustness (reported, not part of the verdict): a common shift of -15 nm (302, 367, 430) gives rms 0.0273, the
+  best of any absorber tried (FeCl3 + SO2 0.0305), with falling amounts 6.2 : 1.9 : 0.14. At -10 nm rms 0.0308;
+  at -5 nm 0.0400; at 0 and positive shifts 0.052 to 0.066. FWHM 5000 cm-1 at 0 shift: 0.0415. Dropping n=2: 0.16.
+- Reading: the exact TD-DFT positions are about 15 nm too red for MESSENGER. That is inside the method error, so the
+  ladder is neither confirmed nor excluded. The -15 nm fit is a post hoc lead. It agrees with an unverified search-summary
+  report of 363 and 440 nm aldol-product bands in concentrated H2SO4 (Noziere and Esteve 2007).
+- Next: lab protocol in venus_uv_osso/enal_tddft/LAB_PROTOCOL.md (predictions P1 to P7 to be committed before measuring).
+
+### Post hoc: where can SO2 go without a CO leftover? (so2_budget/04_storage_hypotheses.py)
+Needed sink phi = 8.4e11 to 8.4e12 cm-2 s-1 (Kzz 1e3 to 1e4). Water limit: any route that uses w H2O per SO2 can remove
+at most 27 / (w x 50 to 130 ppm) of the SO2. That caps plain oxidation to H2SO4 (w = 1) at 21 to 54%.
+| Route | w | Co-reactant needed (Kzz 1e4) | Known supply | Leftover | Solid that rains out | g/m2/yr |
+|---|---|---|---|---|---|---|
+| B ammonium pyrosulfite | 0.5 | NH3 8.4e12 | unknown (NH3 unobserved at cloud level) | none | (NH4)2S2O5 slurry | 40 to 400 |
+| C, D Ca/Mg sulfite from dust | 0.5, -1 | base 8.4e12 | about 2e6 (exogenous): 1e-6 of need | CO2 or H2O | CaSO3, MgSO3 | 46 to 570 |
+| E polysulfone | 0 | alkene 8.4e12 | none known | none | poly(alkene sulfone) | 40 to 400 |
+| F aldehyde-bisulfite adducts | 1 | carbonyl 8.4e12 | unknown | none | dissolved sulfonic acids | 49 to 490 |
+| G S disproportionation (light or life) | 0.67 | none (needs energy) | sunlight ample | elemental S | S8, polymeric S | 5 to 47 |
+| H Claus/Wackenroder | -2 | H2S 1.7e13 | about 1e11: 0.6% of need | S, polythionates | S8 + polythionic acids | 42 to 420 |
+| I S(IV) photoautotrophy / CO2 photoreduction | 1.5 | CO2 (plenty) | plenty | organic C | organic matter | 7 to 66 |
+| J water splitting with S(IV) | 2 | none (needs energy) | sunlight | H2 gas | none | 0 |
+| K nitrosylsulfuric acid | 0.5 | NOx (catalytic) | ppb | still needs O2 | NOHSO4 crystals | not an O source |
+Dissolution (A) was already excluded (solubility 4 to 5 orders short, Amendment 10A).
+Every storage route except G and I would put 1.5 to 15 times the photochemical H2SO4 sedimentation flux (5.7e11) into
+falling solids, so it would make solids a major part of the lower cloud mass. That is the size of the mode 3 puzzle.
