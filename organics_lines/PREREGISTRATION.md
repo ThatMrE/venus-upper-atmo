@@ -549,3 +549,29 @@ PHOTO (cloud-top photochemistry only). Numbers are for cloud mixing 1e4 cm2/s un
 - 15G Reagent. STORE/DRY need 100 to 300 ppm of reagent at 40 km falling to near zero above 52 km; 30 ppm fails
   (misfit 1.5 to 1.9 dex).
 - 15H Mixing. Cloud-top H2O of 1 to 3 ppm needs cloud mixing of about 4e3 cm2/s in this model (1e3 gives 0, 1e4 gives 15).
+
+### Amendment 15 addendum (2026-12-17): operational rules, written before any data are gathered for the tests
+Known before writing: Encrenaz et al. 2020 report cloud-top SO2 rising and H2O falling at the cloud top after 2015;
+Marcq et al. 2013 report a tenfold decline of cloud-top SO2 from 2007 to 2014; below-cloud SO2 is stable at about
+100 to 200 ppm in published retrievals; mode 3 mass about 6.7 mg/m3 (middle cloud) and 20 mg/m3 (lower cloud);
+literature cloud Kzz values from 1e3 to 5e8 cm2/s. Data for each test come from published values gathered after this
+commit; every value used is listed in so2_budget/amendment15_data.json with its source.
+- 15A: any published H2O vapour retrieval of 1 ppm or more at 60 to 65 km gives "LIGHT and STORE disfavoured as the
+  main sink". If all such retrievals are under 1 ppm, "DRY and PHOTO disfavoured". If there are none, "not testable".
+- 15B: needs 6 or more years with both cloud-top SO2 and below-cloud H2O, else "not testable". Pearson r of
+  ln(SO2 top) against below-cloud H2O at lags 0 to 8 years; LIGHT favoured if some lag has r <= -0.5 with
+  Bonferroni-corrected p < 0.05 (9 lags). Otherwise "no evidence for LIGHT from water".
+- 15C: A = change in ln(top SO2) / change in ln(below-cloud SO2) between published epochs. A < 1.5 photo-like,
+  1.5 to 3 storage-like, > 3 light-like. If the below-cloud change is within its errors (|dln| < 0.15) while the top
+  changes by more than 3 times, "deep SO2 forcing excluded as the driver of the top variation"; then A is unbounded and
+  no class is assigned.
+- 15D: (i) latitude: ratio of SO2 at the highest level near 57 to 62 km (or the nearest available) at 60 to 75 deg
+  latitude over the equator; LIGHT consistent if > 1.2, inconsistent if < 0.8. (ii) solar cycle: Pearson r of
+  ln(top SO2) with yearly F10.7 at lags 3, 4, 5 years; LIGHT consistent if r <= -0.5 with Bonferroni p < 0.05 (3 lags).
+- 15E: Vega in situ SO2 profiles. Cloud-base sink supported if SO2 at 50 to 52 km is under 50% of the 42 to 45 km
+  value in either profile; contradicted if both show the drop only above 56 km.
+- 15F: mode 3 mass flux = mass loading x Stokes settling speed (radius 3.6 um, density 2 g/cm3, Venus gas at 50 km).
+  Consistent if within a factor of 3 of 0.7 to 2.1 kg m-2 yr-1 (that is, 0.23 to 6.3); inconsistent otherwise.
+- 15G: consistent if any NH3 measurement at 40 to 48 km allows 100 ppm or more; disfavoured if a limit regarded as
+  reliable in the literature is under 100 ppm.
+- 15H: consistent if 4e3 cm2/s lies in the range of published cloud Kzz estimates at 45 to 60 km.
