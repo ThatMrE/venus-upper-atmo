@@ -522,3 +522,35 @@ Time-dependent 1D model, 40 to 80 km, tracers SO2, H2O and a stored reagent; aci
   x1.23 with photochemistry only; -20% gives x0.65 and x0.07). Response time 3 to 6 years.
 - Caveats: one column, fixed K, no droplet water reservoir, no latitude; water at 70 km is set partly by acid
   equilibrium, which the model leaves out. Water test conclusions are model-dependent.
+
+## Amendment 15 results (2026-12-17): SO2 shift model tests 15A to 15H
+Rules: organics_lines/PREREGISTRATION.md, Amendment 15 and its addendum (commit 7542b19, before any data were
+gathered). Data: research_notes/amendment15_timeseries.md and amendment15_insitu.md (gathered after 7542b19, every row
+tagged V, F or S), F10.7 from NOAA (so2_budget/f107_yearly.json). Script so2_budget/08_run_amendment15_tests.py;
+outputs amendment15_results.json/.log and amendment15_data.json.
+
+| Test | Registered verdict | Key numbers |
+|---|---|---|
+| 15A cloud water | LIGHT and STORE disfavoured as the main sink | 14 of 30 retrievals at 60 to 65 km are 1 ppm or more: Fedorova 2016 SPICAV-IR 5.4 to 7.2 ppm [V]; Venera 15 10 to 20 ppm; TEXES 0.5 to 1.5 ppm (D/H dependent). Model LIGHT/STORE give under 0.01 ppm |
+| 15B water and SO2 in time | not testable | only 3 dated below-cloud H2O years (2006, 2009, 2010); 6 needed |
+| 15C amplification | deep SO2 forcing excluded as driver of top variation; no class | below-cloud SO2 130, 140, 126 ppm (2006.7, 2009.2, 2010.9): dln under 0.11. Top SO2 in the same window varies 4.7x (Marcq 2013) to 9.3x (Marcq 2020 recalibration). At strict epoch pairs the top changes only 1.4x to 2.3x; the verdict rests on the within-window reading of "while the top changes by more than 3 times" |
+| 15D latitude | LIGHT consistent | Venera 15 (1983) 62 km: high/equator 3.75 (2 to 6.7). But at 70 km SPICAV gives 0.18 to 0.3 and UVI 0.76; VeRa about 52 km 1.7 |
+| 15D solar cycle | no evidence for LIGHT | pooled anomalies (19 years) r = -0.09, +0.14, +0.47 at lags 3, 4, 5; no lag passes. TEXES lag 5 r = +0.71 (p_bonf 0.04) has the wrong sign; UVI lag 3 r = -0.65 (p_bonf 0.35) |
+| 15E sink height | cloud-base sink supported | ISAV2 52 km / 42 to 43 km = 0.31 to 0.46 (secondary values); ISAV1 shows no drop (1.2) and falls only above 52 km |
+| 15F solids | consistent | mode 3 Stokes 0.30 cm/s (mass-weighted 0.51): 0.64 to 3.2 kg m-2 yr-1 vs model 0.7 to 2.1 |
+| 15G reagent | consistent (no real constraint) | only Venera 8 indicator (100 to 1000 ppm, doubtful) and Venera 9/10 limit 500 ppm |
+| 15H mixing | consistent | published 45 to 60 km Kzz 1e2 to 1e8; LES at 50 to 56 km 2e5 to 1e8 is far above 4e3 |
+
+Reading (not part of the registered rules):
+- 15A is the strongest result. Measured water at 60 to 65 km is 1 to 20 ppm, and the water-using sinks in this model
+  dry that layer out completely. Of the fitted sinks, only DRY storage (or PHOTO with Kzz near 4e3 to 6e3) keeps it.
+  This argues against light-driven (including biological) sulfur disproportionation as the main SO2 sink in this
+  model, unless its water is returned faster than the model allows.
+- 15C says the large cloud-top SO2 swings are not driven from below. This is what PHOTO and dynamics-driven
+  variability at the cloud top predict, and it is also not specific to any sink.
+- The 15D latitude pass depends on a single 1983 data set at 62 km; at 70 km the gradient is reversed. Polar
+  downwelling (the Hadley cell) can also explain higher polar SO2 at 62 km, so this pass does not single out LIGHT.
+- 15E rests on ISAV2 secondary values and a probe whose inlet may have clogged; ISAV1 points the other way.
+- 15F, 15G and 15H pass, but they are weak tests (wide windows, no tight limits).
+Net: the model's water-using sinks (LIGHT, STORE) are disfavoured; DRY storage survives every test that could be run.
+The two time-series tests (15B, and 15C as a class test) need dated below-cloud H2O and SO2 from 2011 on.
