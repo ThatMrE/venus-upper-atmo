@@ -510,3 +510,15 @@ of 12A being a TD-DFT error correction.
 - NH3: cloud-top limits 0.2 to 0.3 ppbv (SOIR, TEXES; snippet only), but storage would use NH3 up below the cloud top.
   Venera 8 (0.01 to 0.1% at 32 to 45 km) is doubtful. Route B stays open; it needs an in situ NH3 measurement in the
   middle cloud.
+
+### Post hoc SO2 shift model (so2_budget/05, 06, 07; predictions registered as Amendment 15)
+Time-dependent 1D model, 40 to 80 km, tracers SO2, H2O and a stored reagent; acid rain returns its water at 46 km.
+- Photochemistry alone leaves 97 to 114 ppm SO2 at 70 km (misfit 1.75 to 1.98 dex): an in-cloud sink is needed.
+- Every tuned sink fits the SO2 points equally well (0.67 to 0.74 dex), so the SO2 profile cannot pick the sink.
+- Water picks it: LIGHT and ammonium storage dry the cloud above 52 km to under 0.01 ppm, against 1 to 3 ppm observed at
+  70 km. Only water-free storage (DRY) keeps cloud water; with cloud mixing about 4e3 it gives 3.5 ppm at 70 km.
+- DRY needs 100 to 300 ppm of a reagent below the clouds and rains out 0.7 to 2.1 kg m-2 yr-1 of salt at 48 to 51 km.
+- Shifts: in-cloud sinks amplify below-cloud SO2 changes (cloud-top x1.47 for +20% with storage, x2.2 with LIGHT,
+  x1.23 with photochemistry only; -20% gives x0.65 and x0.07). Response time 3 to 6 years.
+- Caveats: one column, fixed K, no droplet water reservoir, no latitude; water at 70 km is set partly by acid
+  equilibrium, which the model leaves out. Water test conclusions are model-dependent.

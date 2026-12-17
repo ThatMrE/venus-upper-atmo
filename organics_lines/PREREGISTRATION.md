@@ -526,3 +526,26 @@ quoted is not confirmed as stated.
   Favoured over FeCl3 + SO2 if with-SO2 rms < 0.0255.
 - Also reported: the fitted 458 (or 430) to 365 (or 341) peak-absorbance ratio, against the Spacek et al. droplet
   target a455/a375 < 54/1278 = 0.042.
+
+## Amendment 15 (2026-12-17): predictions of the SO2 shift model, registered for future data
+The model (so2_budget/05_so2_shift_model.py, 06, figure 07) is post hoc. These are its predictions, written before any
+time series, latitude map or new profile is compared with them. Sinks: LIGHT (light- or life-driven S
+disproportionation, water-using), STORE (ammonium-salt storage, some water), DRY (water-free storage: dust or polymer),
+PHOTO (cloud-top photochemistry only). Numbers are for cloud mixing 1e4 cm2/s unless stated.
+- 15A Cloud water. LIGHT and STORE leave under 0.01 ppm H2O vapour at 62 to 70 km; DRY and PHOTO leave 5 to 21 ppm at
+  62 km. A measured H2O of 1 ppm or more at 60 to 65 km disfavours LIGHT and STORE as the main sink.
+- 15B Water and SO2 together in time. LIGHT: a 20% drop in below-cloud H2O raises cloud-top SO2 about 2 times, with a
+  response time of about 5 years. STORE and DRY: no SO2 response to water. Test: cloud-top SO2 against below-cloud H2O
+  (2006 to now), lag 0 to 8 years. LIGHT is favoured if the lagged correlation is negative with |r| >= 0.5.
+- 15C Amplification. The cloud-top response to a below-cloud SO2 change, A = dln(SO2 at 70 km)/dln(SO2 at 40 km):
+  PHOTO about 1.1, STORE/DRY about 2 (x1.47 for +20%, x0.65 for -20%), LIGHT 4 (for +20%) to 12 (for -20%), with a
+  4 to 6 year lag. Test: below-cloud SO2 (2.3 um night-side window) against cloud-top SO2 over the same years.
+- 15D Sunlight. LIGHT only: 20% less sunlight raises cloud-top SO2 by about 24%. Predicts more SO2 at 57 to 62 km at
+  high latitudes than at the equator, and a negative correlation of cloud-top SO2 with solar UV-blue output at a 3 to 5
+  year lag. The sink-weighted SO2 lifetime is 2 to 11 years, so no day-night contrast is expected for any sink.
+- 15E Where the sink works. All fitted sinks work mostly at 48 to 51 km (cloud base), not near the cloud top.
+- 15F Solids. STORE/DRY rain out 0.7 to 2.1 kg m-2 yr-1 of salt (25 to 70 times the photochemical acid flux), formed
+  at 48 to 51 km, the height of mode 3 particles; LIGHT rains out about 0.2 to 0.27 kg m-2 yr-1 of sulfur.
+- 15G Reagent. STORE/DRY need 100 to 300 ppm of reagent at 40 km falling to near zero above 52 km; 30 ppm fails
+  (misfit 1.5 to 1.9 dex).
+- 15H Mixing. Cloud-top H2O of 1 to 3 ppm needs cloud mixing of about 4e3 cm2/s in this model (1e3 gives 0, 1e4 gives 15).
