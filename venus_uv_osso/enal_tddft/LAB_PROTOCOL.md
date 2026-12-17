@@ -78,3 +78,11 @@ condensation is exothermic.
 ## Before doing any of this
 Read Noziere and Esteve 2007 in full (doi 10.1016/j.atmosenv.2006.10.001). If it already reports band positions and
 cross sections for these products in 75 to 96 wt% acid, steps 2, 3 and 5 may already be partly done.
+
+## Update (2026-12-17): published lab bands
+Aldol products in 75 to 76 wt% H2SO4 already show bands at about 270, 365 and 458 nm (Casale et al. 2007; Van Wyngarden
+et al. 2015). With those positions the MESSENGER fit gives rms 0.0337, comparable to FeCl3 + SO2 (Amendment 14), with
+the 458 nm band at 2 to 3% of the 365 nm band. Revised priorities: (1) measure molar absorptivities of the 365 and
+458 nm products (no source gives them); (2) identify which chain length makes the 365 nm band (Woodward assignment vs
+protonated trienal); (3) measure how the 458/365 ratio grows with time, acid strength and temperature, since Venus
+needs it under about 0.04; (4) steps 6 and 7 (SO2 and light) unchanged.

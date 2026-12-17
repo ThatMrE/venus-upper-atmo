@@ -492,3 +492,21 @@ Literature check: the quoted "363 and 440 nm" pair was not found as stated; the 
 (Casale 2007, Van Wyngarden 2015) and 430 to 458 nm (Noziere 2005 snippet, Van Wyngarden 2015). Protonated
 crotonaldehyde is at 256 nm (TD-DFT 247), so TD-DFT is about 9 nm too blue at n=1; this argues against the -15 nm shift
 of 12A being a TD-DFT error correction.
+
+### Literature results for the S, H2, NH3 tests (research_notes/sulfur_h2_nh3_cloud_level.md)
+- LNMS resolving power is about 440 to 471 (Mogul), which confirms the 13 caveat: listed fractional masses are fitted
+  positions in blended peaks. Mogul's deconvolution gives S+ at 31.972 of 8 counts or fewer at 51.3 km (our channel
+  value 128 is mostly O2+), and 17.026 is mostly 13CH4+ from the methane calibrant. Also: m/z 2 has a 3810 count
+  pre-opening background (He2+).
+- Elemental sulfur: no measured S8 mass fraction in upper-cloud particles. Vega reaction GC (tentative, middle and
+  lower cloud) gives H2SO4:Sn about 7 to 10 by mass. Post hoc note: pure route G (3 SO2 + 2 H2O to 2 H2SO4 + S) makes
+  H2SO4:S = 6.1 by mass, near that value; photochemical acid alone would make far less S. A lead, not a test.
+  Lefevre et al. 2026: polysulfur cannot be the cloud-top UV absorber, and photochemical sulfur allotropes are "a
+  substantial sulfur sink but not large enough to explain the SO2 vertical gradient". S3/S4 photolyse in about 1 s,
+  and S8 absorbs little at 320 to 400 nm, so no sulfur spectral fit to MESSENGER was run (no usable S8 or solid-S table).
+- H2: Pioneer Venus gas chromatograph found no H2 at 52 to 22 km (under 10 ppm). Route J at 10% of the sink would make
+  about 8e11 H2 cm-2 s-1 and reach 10 ppm in about 900 years if H2 had no loss, so the limit only bites if H2 lives
+  longer than that.
+- NH3: cloud-top limits 0.2 to 0.3 ppbv (SOIR, TEXES; snippet only), but storage would use NH3 up below the cloud top.
+  Venera 8 (0.01 to 0.1% at 32 to 45 km) is doubtful. Route B stays open; it needs an in situ NH3 measurement in the
+  middle cloud.
