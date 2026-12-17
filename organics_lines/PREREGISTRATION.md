@@ -483,3 +483,33 @@ search-result statement that acid-catalysed aldol products in concentrated H2SO4
 - Robustness (reported, not part of the verdict): common shift of all three centres by -15 to +15 nm in 5 nm steps;
   FWHM 3000 and 5000 cm-1; drop-one-band fits.
 - A pass means the ladder is spectrally consistent, not identified. Identification needs the lab test.
+
+## Amendment 13 (2026-12-17): sulfur, ammonia and hydrogen in the LNMS channels
+Written and committed before any value in these channels is read. Only the column list of gas_samples.csv was looked at
+(it has 31.972, 63.962, 59.966, 17.002, 17.026, 16.018, 2.016, 18.010, 44.991). Motivation: the SO2-sink screen
+(so2_budget/04) leaves elemental-sulfur disproportionation (G), ammonium storage (B) and water splitting with an H2
+leftover (J) as routes that a measurement could favour or reject. In-cloud = 47 to 62 km; below cloud = under 47 km.
+Mixing ratios use 13CO2 (44.991) = 0.0107 of the gas and 70 eV partial ionisation cross sections CO2+ 2.13e-16,
+NH3+ 1.4e-16, H2+ 0.96e-16 cm2 (order of magnitude; no mass discrimination correction). All counts treated as Poisson.
+
+### 13A. Extra sulfur (S+ at 31.972, normalised to SO2+ at 63.962)
+- R_S = S+/SO2+ per 70 eV scan. Reference: median below-cloud R_S (SO2 cracking plus COS and SO3 fragments).
+- Excess sulfur carrier in the clouds if pooled in-cloud R_S is more than 2 times the reference with p < 0.003.
+- Energy test (as script 38): e(E) = [S+(E)/S+70]/[SO2+(E)/SO2+70] at 22 and 30 eV. S+ from SO2 needs about 16 eV, so
+  an SO2 fragment gives e(22) well below 1. Atom-like (S, or S2 broken in the hot inlet) if the 95% lower bound of e(22)
+  in cloud exceeds 0.5; fragment-like if the upper bound is under 0.5; otherwise undecided.
+- Caveat fixed now: S8 itself gives mostly S8+, S6+, S2+ (no S2+ or S8+ channels here), so a null here does not exclude
+  particulate S8. Aerosol captured at 51 to 48 km may release SO2 and SO3 in the inlet.
+
+### 13B. Ammonia (NH3+ at 17.026, NH2+ at 16.018)
+- NH3 detected only if, in the same scans, 17.026 and 16.018 are both above zero at p < 0.003 and their ratio
+  C(16.018)/C(17.026) lies between 0.4 and 1.6 (NH3 cracking about 0.8), and C(17.026)/C(17.002) in cloud exceeds the
+  below-cloud value (OH+ tail check).
+- Otherwise: 95% upper limit on NH3 from 17.026 counts (all counts attributed to NH3) at each in-cloud 70 eV scan.
+- Route B (ammonium storage) disfavoured if the in-cloud upper limit is under 10 ppm at 48 to 60 km; supported if NH3 is
+  detected above 10 ppm.
+
+### 13C. Hydrogen (H2+ at 2.016)
+- H2 mixing ratio per 70 eV scan (all counts attributed to H2; instrument background makes these upper limits).
+- Route J (water splitting with an H2 leftover) gets support only if the pooled in-cloud H2/13CO2 exceeds the
+  below-cloud value by more than 3 times with p < 0.003 (an in-cloud source). Otherwise "no evidence for J".
