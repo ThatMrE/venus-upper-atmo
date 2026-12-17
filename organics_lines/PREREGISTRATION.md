@@ -463,3 +463,23 @@ coverage at 283 nm); no prediction was computed.
 - Rule: the ladder assignment of the fitted bands holds if the calibrated cation lambda_max are within 30 nm of 300 (n=1),
   372 (n=2) and 455 (n=3). Any miss means the three fitted bands are not this ladder.
 - The oscillator strength gives eps_max for a Gaussian of the fitted width; from it, the column needed for tau365 = 0.238.
+
+## Amendment 12 (2026-12-17): locked-position check of the shifted enal ladder
+Written and committed before the test below is run. Motivation: the 11B shifted ladder (n = 2, 3, 4 at 317, 382, 445 nm)
+was chosen after seeing the TD-DFT results, and the 11 dye fits let all three band positions float. This test removes
+that freedom. Known before writing: the free-ladder rms (0.0303), FeCl3 + SO2 rms (0.0305), and an unverified
+search-result statement that acid-catalysed aldol products in concentrated H2SO4 show bands near 363 and 440 nm
+(Noziere and Esteve 2007, Atmos. Environ. 41, 1150; full text not read).
+
+### 12A. TD-DFT-locked ladder against MESSENGER
+- Shapes: three Gaussians in wavenumber, centres fixed at the calibrated TD-DFT cation peaks 317, 382, 445 nm,
+  FWHM 4000 cm-1 each (typical for polyene cation bands in solution), amounts free; layered model and fit range of 09.
+  Best layer chosen as in 11; also fitted with SO2 added (upper layer).
+- Confirmation criteria (all three needed for "spectral fit confirmed"):
+  (i) locked rms within 0.005 of the free ladder (rms <= 0.0353);
+  (ii) not disfavoured against FeCl3 + SO2 by the plus or minus 0.005 rule (locked + SO2 rms <= 0.0355);
+  (iii) fitted molecule columns (amount / eps_max, eps_max from the 11B f values) fall with chain length, n2 >= n3 >= n4,
+       as an aldol chain grown one unit at a time must give.
+- Robustness (reported, not part of the verdict): common shift of all three centres by -15 to +15 nm in 5 nm steps;
+  FWHM 3000 and 5000 cm-1; drop-one-band fits.
+- A pass means the ladder is spectrally consistent, not identified. Identification needs the lab test.
