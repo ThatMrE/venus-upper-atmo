@@ -513,3 +513,16 @@ NH3+ 1.4e-16, H2+ 0.96e-16 cm2 (order of magnitude; no mass discrimination corre
 - H2 mixing ratio per 70 eV scan (all counts attributed to H2; instrument background makes these upper limits).
 - Route J (water splitting with an H2 leftover) gets support only if the pooled in-cloud H2/13CO2 exceeds the
   below-cloud value by more than 3 times with p < 0.003 (an in-cloud source). Otherwise "no evidence for J".
+
+## Amendment 14 (2026-12-17): MESSENGER fit with band positions measured in the lab
+Written and committed before the fit is run. Known before writing (research_notes/aldehyde_acid_bands.md): measured
+aldol-product bands in strong H2SO4: Van Wyngarden et al. 2015 (propanal, 76 wt%) 270, 365, 388 (shoulder), 458 nm;
+Nozière and Esteve 2005 (acetaldehyde, 70 to 96 wt%; snippet only) 255, 341, 430 nm; Casale et al. 2007 (75 wt%)
+245/266 and 364 nm. Protonated crotonaldehyde 256 nm (Zalewski and Dunn via Brenninger 2018). The 363/440 pair first
+quoted is not confirmed as stated.
+- Sets (Gaussians in wavenumber, FWHM 4000 cm-1, free amounts, layered model and range of script 09; best layer; also
+  with SO2 in the upper layer): L1 = 270 + 365 + 458; L2 = 270 + 365 + 388 + 458; L3 = 255 + 341 + 430; L4 = 365 + 458.
+- Rule as 12A: a set "fits" if rms <= 0.0353 (free ladder + 0.005) and, with SO2, rms <= FeCl3 + SO2 + 0.005 (0.0355).
+  Favoured over FeCl3 + SO2 if with-SO2 rms < 0.0255.
+- Also reported: the fitted 458 (or 430) to 365 (or 341) peak-absorbance ratio, against the Spacek et al. droplet
+  target a455/a375 < 54/1278 = 0.042.
