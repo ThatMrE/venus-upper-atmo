@@ -476,3 +476,19 @@ Script 40_s_nh3_h2.py -> s_nh3_h2.json/log.
   0.97 deep; 43.991/44.991 1.00). The listed masses are samples of partly resolved peaks, not independent species.
   A ratio change between regions (as for P+ at 30.973) still means a second contributor, but its size needs a
   peak-shape deconvolution before any ppm value is quoted. The P+ quantities of script 39 are upper-end estimates.
+
+### Amendment 14 results: lab-measured aldol band positions vs MESSENGER (pre-registered, commit d95cf4b)
+Script venus_uv_osso/iron_tests/17_lab_bands.py -> lab_bands.json/log.
+| Set | rms | +SO2 | long/mid band ratio | Verdict |
+|---|---|---|---|---|
+| L1 270+365+458 (Van Wyngarden 2015) | 0.0337 | 0.0337 | 0.023 | fits |
+| L2 270+365+388+458 | 0.0335 | 0.0335 | 0.027 | fits |
+| L3 255+341+430 (Noziere 2005, snippet) | 0.0503 | 0.0499 | 0.004 | does not fit |
+| L4 365+458 | 0.1302 | 0.0357 | 0.000 | does not fit |
+FeCl3 0.0501, FeCl3 + SO2 0.0305. L1 and L2 fit (comparable to FeCl3 + SO2, not favoured). The 270 nm band enters only
+through its long wing (fit starts at 310 nm) and takes SO2's place. The fitted 458/365 ratio (0.023 to 0.027) meets the
+Spacek et al. droplet target (under 0.042), so the mix must be dominated by the 365 nm product, as in young lab mixtures.
+Literature check: the quoted "363 and 440 nm" pair was not found as stated; the measured bands are about 364 to 365 nm
+(Casale 2007, Van Wyngarden 2015) and 430 to 458 nm (Noziere 2005 snippet, Van Wyngarden 2015). Protonated
+crotonaldehyde is at 256 nm (TD-DFT 247), so TD-DFT is about 9 nm too blue at n=1; this argues against the -15 nm shift
+of 12A being a TD-DFT error correction.
