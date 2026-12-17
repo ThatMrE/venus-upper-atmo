@@ -455,3 +455,24 @@ at most 27 / (w x 50 to 130 ppm) of the SO2. That caps plain oxidation to H2SO4 
 Dissolution (A) was already excluded (solubility 4 to 5 orders short, Amendment 10A).
 Every storage route except G and I would put 1.5 to 15 times the photochemical H2SO4 sedimentation flux (5.7e11) into
 falling solids, so it would make solids a major part of the lower cloud mass. That is the size of the mode 3 puzzle.
+
+### Amendment 13 results: LNMS sulfur, ammonia, hydrogen (pre-registered, commit 52ae55f)
+Script 40_s_nh3_h2.py -> s_nh3_h2.json/log.
+- 13A registered outcome: pooled in-cloud S+/SO2+ = 7.8, 6.0 times the below-cloud median 1.29, p 2e-65: "excess" by
+  the rule. Energy test: no in-cloud 22/30 eV scan has SO2+ counts, so undecided in cloud; at 28 to 30 km
+  fragment-like (e 0.18 to 0.33); at 8 to 9 km atom-like (e 0.74 to 1.02).
+- 13A post hoc diagnostic (not pre-registered; this changes the reading): 31.972 tracks its neighbour 31.990 (O2+
+  position) with log-correlation 0.92 to 0.99 at all heights, and the 31.972/31.990 ratio is LOWER in cloud (0.51)
+  than deep (0.88). So the "excess" comes from SO2 being depleted in the cloud while the shared mass-32 peak is not.
+  It is not evidence for extra sulfur. 33.966/31.972 is 0.25 to 0.5 deep (34S/32S would be 0.044), so 33.966 is not
+  34S and the isotope check cannot be done. Verdict: inconclusive; these channels cannot test elemental sulfur.
+- 13B: 16.018/17.026 is 25 to 190 (NH3 needs 0.4 to 1.6), and 17.026/17.002 is the same in cloud and below (1.21 vs
+  1.22). No NH3 signal. Upper limits from 17.026 are 185 to 3700 ppm at 48 to 60 km, far above the 10 ppm that matters,
+  so route B is "not constrained".
+- 13C: the 2.016 channel is dominated by background (tens of thousands of ppm equivalent), and in-cloud H2/13CO2 is
+  0.49 times the below-cloud value. "No evidence for J"; not a useful limit.
+- Channel caveat for all earlier LNMS fractional-mass work (post hoc check): every neighbour pair at one nominal mass
+  co-varies strongly (30.973/31.006 log-corr 0.90 cloud and 0.92 deep, ratio 0.78 cloud vs 0.24 deep; 17.026/17.002
+  0.97 deep; 43.991/44.991 1.00). The listed masses are samples of partly resolved peaks, not independent species.
+  A ratio change between regions (as for P+ at 30.973) still means a second contributor, but its size needs a
+  peak-shape deconvolution before any ppm value is quoted. The P+ quantities of script 39 are upper-end estimates.
