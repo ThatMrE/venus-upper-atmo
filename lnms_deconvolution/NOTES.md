@@ -943,3 +943,27 @@ read; no Venus data were seen.
   (fields VENUS, VENUSFIXED, VENUSPOLY), not a science observation.
 - Verdict: the VLA test stays stopped, as decided. These two blocks are the only public VLA Venus data with the
   right design found so far; anyone with VLA calibration experience should start there.
+
+## Amendment 23: is the 1978 cloud phosphorus phosphoric acid? (41_phosphoric_acid.py -> phosphoric_acid.json, phosphoric_acid.log)
+Registered in organics_lines/PREREGISTRATION.md (commit 94e94ef) before any reference spectrum was opened. 23B and 23C
+apply registered rules to numbers already seen (scripts 21 and 23); only 23A was blind.
+
+- 23A fragment pattern: NOT TESTABLE. NIST WebBook has no mass spectrum for phosphoric acid (7664-38-2), P4O10
+  (16752-60-6) or P4O6 (12440-00-5); JCAMP requests return "Spectrum not found". Four literature searches found no
+  70 eV PO+/P+ intensity ratio (two candidate papers unreadable: one PDF off topic, one HTTP 403). NIST lists P4O10
+  appearance energies only (Muenow, Uy and Margrave 1970, J. Inorg. Nucl. Chem. 32, 3459): PO2+ 22.5, P2O5+ 22.9,
+  PO+ 23.6, P4O9+ 20.0, P3O7+ 17.8 eV; no P+ row. Phosphoric acid: no IE or AE data.
+- 23B energy: in-cloud P+ yield ratio vs fragment expectation (S+ from SO2 on this instrument, the most lenient):
+  30 eV expected <= 0.38, observed 1.12 (95% 0.41 to 2.68), p 0.021; 22 eV expected <= 0.23, observed 1.44
+  (0.44 to 3.61), p 0.0039. Verdict: route (i) EXCLUDED (p < 0.01 at 22 eV).
+  Supporting, not part of the rule: from P4O10 even PO+ needs 23.6 eV and PO2+ 22.5 eV, so P+ from intact P4O10 at
+  22 eV should be near zero; the registered expectation is generous.
+- 23C height: 70 eV scans at 59.9, 58.3, 55.4 km hold 16 P+ counts on a background of 3.4 (net 12.6); exact Poisson
+  p 5.6e-7. At 51.3 km: 11 counts, background 3.2, net 7.8. Net P+ per 13CO2+, above 52 km over 51.3 km: 1.72
+  (95% 0.63 to at least 5.0, the grid edge). Verdict: P PRESENT ABOVE 52 km at the PV entry, at a per-CO2 level
+  similar to 51.3 km. Caveats: PV (4 N, Dec 1978) and VeGa (1985) sampled different places and times; the inlet
+  clogged from 50.3 km, so the lower cloud has one usable 70 eV scan.
+- Overall (registered rule): phosphoric acid or its anhydrides reaching the source intact are EXCLUDED as the carrier
+  of the 1978 cloud P+ (23B). Route (ii), aerosol phosphorus broken to atoms on hot inlet surfaces, stays open and
+  says nothing about the compound. The 1978 phosphorus also does not follow the VeGa height profile (23C): whatever
+  carries it is present at 55 to 60 km, not only in the lower cloud.

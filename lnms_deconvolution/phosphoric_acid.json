@@ -1,0 +1,56 @@
+{
+ "23A": {
+  "verdict": "not testable",
+  "reason": "no 70 eV EI fragment pattern (PO+/P+) found for H3PO4, P4O10 or P4O6: NIST WebBook has no mass spectrum for any; NIST lists P4O10 appearance energies only (Muenow, Uy and Margrave 1970): PO2+ 22.5, PO+ 23.6, P2O5+ 22.9, P4O9+ 20.0 eV; no P+ row"
+ },
+ "23B": {
+  "30": {
+   "R_expected_max": 0.37606312141527565,
+   "R_observed": 1.1235831950428758,
+   "R95": [
+    0.40611100583727916,
+    2.678480987372318
+   ],
+   "p_one_sided": 0.020514740597518996
+  },
+  "22": {
+   "R_expected_max": 0.2255238464306474,
+   "R_observed": 1.4401259396698016,
+   "R95": [
+    0.4375053122669897,
+    3.607803317321762
+   ],
+   "p_one_sided": 0.0038635830396055305
+  },
+  "verdict": "route (i) excluded"
+ },
+ "23C": {
+  "above52": {
+   "scans_km": [
+    59.9,
+    58.3,
+    55.4
+   ],
+   "P_counts": 16.0,
+   "background": 3.3655919020913077,
+   "net": 12.634408097908693,
+   "CO2_13_counts": 20286.0
+  },
+  "at51.3": {
+   "P_counts": 11.0,
+   "background": 3.205964177309939,
+   "net": 7.794035822690061,
+   "CO2_13_counts": 21503.333333333332
+  },
+  "p_LR_one_sided": 3.4935210768256907e-07,
+  "p_exact_poisson": 5.560688754536065e-07,
+  "ratio_per_13CO2_above_over_51.3": {
+   "best": 1.72,
+   "95": [
+    0.63,
+    5.0
+   ]
+  },
+  "verdict": "P present above 52 km at the PV entry"
+ }
+}
