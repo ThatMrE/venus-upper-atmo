@@ -68,7 +68,7 @@ Table 1 lists each test and its result. An interactive version lets readers step
 | Glycine? | ALMA, 2019 | Signal 0.2 to 3.4 times the noise, in the wrong direction, against a claimed 16.7 | Not supported |
 | A sulfur-oxygen molecule (OSSO) as the ultraviolet absorber? | ALMA, MESSENGER | Fits only if its band sits near 316 nm, and then needs about 250 times the amount that chemistry predicts | Unlikely |
 | Iron chloride as the ultraviolet absorber? | MESSENGER with lab spectra | Fits well, but needs far more chloride and iron than the clouds can supply | Chemically doubtful |
-| Acid-made organic dyes as the ultraviolet absorber? | MESSENGER with lab band positions, registered | Fit as well as iron chloride plus SO2, but the modelled organic carbon is 1,000 to 4,600 times too low | Open, needs lab band strengths |
+| Acid-made organic dyes as the ultraviolet absorber? | MESSENGER with lab band positions, registered | Fit as well as iron chloride plus SO2. The published carbon supply is 1,000 to 4,600 times too low, but my formaldehyde model says the gap could close if the clouds hold almost no oxygen | Open, needs lab band strengths |
 | Organics in the upper haze? | Venus Express sunlight scans | No carbon-hydrogen band. Organics below about 1% of droplet volume | None found |
 | Acid vapour below the clouds? | Venus Express radio | 0 to 5 parts per million (ppm) in 2007, about three times more at the north pole by 2009 to 2012 | Ordinary chemistry, changing background |
 | SO2 and water below the clouds after 2010? | iSHELL 2019, VIRTIS-H 2006 to 2011, registered | Both infrared methods failed their own checks | No new value |
@@ -102,7 +102,7 @@ Something at the cloud tops absorbs ultraviolet light, and no one knows what it 
 - **Iron sulfate alone** does not fit. It absorbs too far into the ultraviolet.
 - **Iron chloride** fits well with SO2 (Figure 4). But it needs about 10 moles of chloride per litre of droplet, and chloride leaves acid droplets as hydrogen chloride gas within weeks to months ([Egan, James and Plane 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12376184/)). It also needs about 100 times more iron than any supply route I found.
 - **OSSO** fits only if its band sits near 316 nm, and even then it needs about 250 times the predicted amount. Cloud temperatures barely change its spectrum.
-- **Organic dyes made in acid** fit as well as iron chloride plus SO2. They have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little to make enough dye (Section 5.4).
+- **Organic dyes made in acid** fit as well as iron chloride plus SO2. They may have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little. My own formaldehyde model says that gap could close if the cloud layer holds almost no oxygen (Section 5.4, Appendix B.13).
 
 ![Figure 4. The ultraviolet absorber against MESSENGER: iron chloride, iron sulfate, OSSO and the absorber shape the data ask for, under two cloud models.](fecl3_uv_test.png)
 
@@ -160,7 +160,9 @@ My reading, which is post hoc: heated cloud material made it, either by baking t
 
 Small aldehydes in strong sulfuric acid join into coloured chains, the "red oil" known from industrial acid. I fitted MESSENGER spectra with bands at positions measured in the lab (270, 365 and 458 nm). These fit as well as iron chloride plus SO2, but not better (Figure 9a). Two other band sets did not fit. The 458 nm band comes out at about 2.5% of the 365 nm band, inside the limit from droplet measurements. That points to a young mixture (Figure 9b).
 
-Iron chloride, the one candidate that fits equally well, needs at least 100 times more iron than any source can keep in the clouds (Section 4.4). That makes the dyes the strongest candidate still standing, but not yet the likely answer. They have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little to make enough dye ([Spacek et al. 2025](https://arxiv.org/abs/2505.00880)). They also need aldehydes in the upper cloud, which no one has measured. Stronger bands would need less carbon, so lab band strengths test the gap too. The next step is lab band strengths, not more Venus data.
+Iron chloride, the one candidate that fits equally well, needs at least 100 times more iron than any source can keep in the clouds (Section 4.4). That makes the dyes the strongest candidate still standing, but not yet the likely answer. They have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little to make enough dye ([Spacek et al. 2025](https://arxiv.org/abs/2505.00880)). They also need aldehydes in the upper cloud, which no one has measured.
+
+I rebuilt the formaldehyde step as a small open model (Appendix B.13). It matches the published effect of nitric oxide only when the cloud layer holds almost no oxygen. In that case, with no nitric oxide, formaldehyde could bring enough carbon into the droplets for the dyes, if the carbon stays there as glycolic acid (Figure B19). Above a few ppb of oxygen, the supply falls far short whatever the nitric oxide. So the carbon gap turns on two unmeasured things: oxygen at 60 to 70 km, and whether formaldehyde builds up in the droplets. The next steps are lab work and an oxygen measurement, not more remote data.
 
 ![Figure 9. Acid-made dye bands against MESSENGER. (a) Fit error for iron chloride, iron chloride plus SO2, and four band sets from lab spectra in strong acid. The dashed line is the registered limit. (b) The 458 nm to 365 nm band ratio for the two sets that fit, against the droplet limit.](fig09_aldol_uv.png)
 
@@ -961,6 +963,25 @@ The scattering code passes its own internal checks to about 1e-15. The far-wing 
 **5. What cannot be tested yet.** Two registered tests need SO2 and water below the clouds for more years than are published. My attempts to add those years failed their own checks (Appendix B.11). The radio route from the Very Large Array remains open.
 
 **Bottom line.** SO2 is most likely stored as a solid, not burnt by oxygen or used up with water, and elemental sulfur is the only known candidate. A lab rate for carbon monoxide turning SO2 into sulfur in strong acid would test this directly.
+
+### B.13. Can formaldehyde supply the dyes? (registered, Amendment 21)
+
+**The question.** [Spacek et al. 2024](https://doi.org/10.1021/acsearthspacechem.3c00261) modelled formaldehyde made by sunlight near the cloud tops. They found that 5.5 ppb of nitric oxide cuts it about 50 times, and that the droplets then hold about 0.14 mM of organic carbon. That is 1,000 to 4,600 times too little for the dyes ([Spacek et al. 2025](https://arxiv.org/abs/2505.00880)). I asked what happens with no nitric oxide. Their code is not public, so I built a small model of the same chemistry and registered how I would check it before running it.
+
+**The model.** Sunlight splits hydrogen sulfide. The freed hydrogen atoms turn carbon monoxide into HCO, and two HCO make formaldehyde. Nitric oxide and oxygen both remove HCO and hydrogen. I solved this at 60, 65 and 70 km over a grid of the unknowns: hydrogen sulfide (1 to 100 ppb), how fast sunlight splits it, oxygen (0 to 300 ppb) and chlorine.
+
+**The check passed.** 12 of 120 grid points reproduce the published numbers: formaldehyde 1 to 50 parts per trillion, cut 28 to 93 times by nitric oxide (published: 50). Every passing point has 1 ppb of oxygen or less.
+
+**Results.**
+1. Oxygen, not nitric oxide, controls the supply. With 10 ppb of oxygen, removing nitric oxide raises formaldehyde only about 4 times. At 100 to 300 ppb, almost not at all.
+2. With no nitric oxide, at the passing points, formaldehyde brings 5.6e9 to 9e11 carbon atoms per square centimetre per second into the droplets (two carbons per formaldehyde, as glycolic acid). The dyes need 4e8 to 7e9 if all of it becomes dye. By the registered rule, the supply is enough.
+3. That needs oxygen below 0.05 to 230 ppb, depending on the hydrogen sulfide; 0.4 to 80 ppb for 10 ppb of hydrogen sulfide. Oxygen at this height has never been measured. The limit just above it is 300 ppb, and photochemical models predict more.
+
+**Why this differs from the published gap.** The 0.14 mM figure treats dissolved formaldehyde as staying in balance with the gas. The same paper shows that formaldehyde and carbon monoxide make glycolic acid, which lasts weeks even at 120 C. If formaldehyde is locked in that way for a droplet's life, the formaldehyde levels the paper reports already imply far more carbon in the droplets.
+
+**Limits.** This is my model, checked only against the effect of nitric oxide. The rate values are standard ones that I have not checked line by line, and the column is coarse with no vertical mixing. The model says nothing about the spectrum: heated formaldehyde and glycolic acid in acid give brown tar so far. A rough timing estimate from the published lab times also suggests colour may form too slowly at cloud-top temperatures (weeks to years, against droplet lifetimes of 1 month to 1 year). Files: `formaldehyde/hcho_no.py`, `lnms_deconvolution/NOTES.md`.
+
+![Figure B19. Carbon brought into the droplets by the formaldehyde route, with and without nitric oxide, against oxygen at 60 to 70 km, for two rates of hydrogen sulfide splitting. The grey band is what the dyes need if all the carbon becomes dye. The dashed line is the observed oxygen limit above 58 km.](fig_hcho_o2_no.png)
 
 ## Appendix C. Literature review, gaps and next experiments
 
