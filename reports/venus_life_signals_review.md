@@ -115,7 +115,13 @@ I reran several claims on public data. Where I could, I wrote the test and its d
   3. Amendment 20 (post hoc): the published CO2 far-wing line shape [42, 43] in place of my old wings. SO2 again goes to 0 ppm in every fit, and CO is 18% low. The CO value moves from 7 to 34 ppm when I change the wing strength within its error. Two halves of the spectrum disagree. The fit wants 3 to 12 times more smooth absorption than the published wings give.
 
   **No iSHELL SO2 or CO value is reported.** As registered, the iSHELL work in this project stops here. My best guess is that the smooth absorption near 4,000 per cm is still wrong, but I have not shown that. The absorber may not be CO2 at all. Well, three clear results, none of them the one I wanted.
-- **Amendments 18 and 18A (pending).** A differential band-ratio test on VIRTIS-H night-side spectra from January to June 2011 is registered. It must first pass a null test on 2006 against 2007 data. VLA archive data from 2011 on are also registered, and the download request is pending. Neither has produced a result.
+- **Amendment 18: VIRTIS-H, January to June 2011 (registered).** The test compared band ratios in 2011 night-side spectra with the same ratios in 2006 and 2007. Before that, the 2006 and 2007 ratios had to agree with each other (the null test). The 2011 data are good enough: their noise is 0.6 times that of the reference years.
+  1. The null test is undefined, so it does not pass. The signal in these windows is very weak, and about 5% of single spectra are negative. In one bin the mean SO2 window signal is below zero, so the registered log ratio has no value.
+  2. As registered, the test stops there. **No 2011 SO2 or water value is reported.**
+  3. Post hoc check: I dropped the bins with a negative mean. The null test still fails by tens of sigma in single bins. Even the CO control ratio, which should not change, moves by up to 0.3 between 2006 and 2007. For water, a shift of 0.2 would mean a factor of 13.
+
+  So calibration offsets and changing observing conditions swamp the band ratios. A usable result needs offset removal and a full retrieval per spectrum, as in published VIRTIS-H work [34].
+- **Amendment 18A (pending).** VLA archive data from 2011 on are registered. The NRAO archive needs a login, so the download request is still waiting on me. No result yet.
 
 **Net for this section.** None of the claimed biosignatures survives my reruns. Four real puzzles stay open: the SO2 sink, the UV absorber, mode 3, and the LNMS phosphorus ion. I do not claim more than that.
 
@@ -144,7 +150,7 @@ I think the remote data have reached their limit for this question. The decisive
 
 ### 5.4 This project's queue
 
-1. Amendment 18: VIRTIS-H 2011 band ratios, after the 2006 to 2007 null test.
+1. Amendment 18: VIRTIS-H 2011 band ratios. Closed, because the null test did not pass (Section 4.3). A new attempt needs a full retrieval per spectrum.
 2. Amendment 18A: VLA epochs from 2011 on, after the NRAO archive delivers the data.
 3. iSHELL: closed. The scattering code exists, but no model passed validation on 2019-01-03 (Section 4.3). A new attempt needs a CO2 wing model checked on a different night first.
 4. The lab protocol for the aldol bands (`venus_uv_osso/enal_tddft/LAB_PROTOCOL.md`).
