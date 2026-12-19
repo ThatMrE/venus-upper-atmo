@@ -925,3 +925,21 @@ Post hoc reading (not registered):
   with no calibration records (cals: []). The portal offers a Calibrated Measurement Set only for blocks with an
   existing calibration, so no pipeline-calibrated request can be submitted. Only a manual request to the NRAO
   helpdesk could change this.
+
+## TPLA0001 metadata check (2026-12-19): not worth reopening the VLA test
+
+NRAO delivered the TPLA0001 request (Amendment 18A list) as SDM tables only: metadata, no visibilities. I read the
+small tables of all 23 blocks (vla/scripts/sdm_meta.py; summary in vla/tpla0001_sdm_meta.json). Only metadata was
+read; no Venus data were seen.
+- 21 of 23 blocks are single-band, narrow X band (8.07 to 8.66 GHz or 8.33 to 8.46 GHz), or C band. One band gives no
+  spectral shape for an SO2 retrieval. None of them has a standard flux calibrator (only phase calibrators), so the
+  absolute flux scale the retrieval needs is not set. The 2015 blocks are solar test observations (SUN fields).
+- Only 2011-09-24 and 2011-09-25 (sb4950359) fit the registered design: X and Ku band, 24 windows from 8.07 to
+  17.38 GHz, 3C286 as flux and bandpass calibrator, J1246-0730 as phase calibrator, 16 and 32 minutes on Venus,
+  shortest baselines 40 m (median 376 m) during the move from A to D configuration.
+- Against them: the archive marks both "Do Not Calibrate" with no calibration, so they would need the same hand
+  calibration that failed on 2021-09-10 (18B, 18C). They miss the K band, where the 16F validation fits (15 to 26 GHz).
+  They are 15 and 23 GB raw, more than this session's free disk (about 9.6 GB). They are ephemeris test scans
+  (fields VENUS, VENUSFIXED, VENUSPOLY), not a science observation.
+- Verdict: the VLA test stays stopped, as decided. These two blocks are the only public VLA Venus data with the
+  right design found so far; anyone with VLA calibration experience should start there.
