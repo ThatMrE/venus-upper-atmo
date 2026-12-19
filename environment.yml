@@ -1,0 +1,11 @@
+# Conda alternative to requirements.txt. Create: conda env create -f environment.yml
+name: venus-upper-atmo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r requirements.txt
+      # Uncomment for the analyses that need them (see DATA_AND_SCRIPTS.md):
+      # - -r requirements-extras.txt

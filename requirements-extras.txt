@@ -1,0 +1,11 @@
+# Only needed by some analyses. See DATA_AND_SCRIPTS.md for which script needs which.
+# Install: python3 -m pip install -r requirements.txt -r requirements-extras.txt
+pyscf==2.15.1        # quantum chemistry: venus_uv_osso/cloud_conditions, venus_uv_osso/enal_tddft
+rdkit==2026.9.3      # molecule structures: reports/05_acid_dye_structures.py
+torch==2.15.0        # needed by sbi (CPU build is enough)
+sbi==0.28.0          # simulation-based inference: venus_express_occultation/21_sbi_retrieval.py
+miepython==3.4.0     # Mie scattering: ishell cloud optics
+hitran-api==1.3.0.0  # HITRAN line data (hapi): ishell/lbl.py
+# Radio interferometry (ALMA, VLA calibration and imaging). Large install, Linux only:
+# casatools==6.7.6.14
+# casatasks==6.7.6.14
