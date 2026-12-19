@@ -813,3 +813,44 @@ than a pass on an untouched night, and is labelled "validated post hoc" wherever
   "not validated".
 - If this fails, the iSHELL chain stops for good in this project. No further model change will be judged on
   2019-01-03.
+
+## Amendment 21 (2026-12-19): formaldehyde production with and without nitric oxide
+
+Question (from the user): rerun the Spacek et al. 2024 formaldehyde model with no NO. Their model code and SI are
+not public to me (ACS SI returns 403), so this is my own reduced model, registered here before any run.
+
+Model (formaldehyde/hcho_no.py). Local photochemical steady state at 60, 65 and 70 km (VIRA T and p: 263 K
+0.236 bar, 243 K 0.098 bar, 230 K 0.036 bar; air is CO2), justified because the lifetimes of H, HCO, SH, HNO and
+gas HCHO (seconds to days) are far shorter than vertical mixing (about a year at K = 1e4 cm2/s). Fixed gases: CO
+35 ppm, H2S, O2, NO, Cl2 as grid values. Species solved: H, HCO, HCHO, SH, HNO (stiff time integration to steady
+state). Reactions and rates (cm3/s; termolecular in falloff form with CO2 third-body efficiency 2.5 over N2):
+- H2S + hv -> H + SH, J_H2S grid 1e-6 to 1e-3 s-1 (attenuation unknown; a free parameter)
+- H + CO + M -> HCO + M, k0 = 5.3e-34 exp(-370/T), kinf = 1.96e-13 exp(-1366/T)
+- HCO + M -> H + CO + M, 6.0e-11 exp(-7721/T) x 2.5
+- H + H2S -> H2 + SH, 1.5e-11 exp(-850/T); H + SH -> H2 + S, 2.5e-11; SH + SH -> H2S + S, 1.5e-11
+- H + HCO -> H2 + CO, 1.5e-10; HCO + HCO -> HCHO + CO, 3.0e-11; HCO + HCO -> 2CO + H2, 2.0e-11
+- HCO + O2 -> HO2 + CO, 5.2e-12; H + O2 + M -> HO2 + M, k0 = 4.4e-32 (T/300)^-1.3, kinf = 7.5e-11
+- HCO + NO -> HNO + CO, 1.2e-11; H + NO + M -> HNO + M, k0 = 1.34e-31 (T/300)^-1.32, kinf = 2.4e-10
+- H + HNO -> H2 + NO, 3.0e-11 exp(-500/T); HNO + hv -> H + NO, J = 1e-3 s-1
+- HCO + Cl2 -> HCOCl + Cl, 7.0e-12 (Cl treated as lost)
+- HCHO + hv -> H + HCO (J 1.2e-5) and H2 + CO (J 1.8e-5); H + HCHO -> H2 + HCO, 2.1e-16 T^1.62 exp(-1090/T)
+Rate values are standard JPL/IUPAC/Baulch values as I recall them; each is listed in the script and any I later find
+to be wrong is corrected and reported as a deviation. Droplet uptake of HCHO is not in the gas model (as in the
+paper's gas step); it is reported separately as the column production rate of HCHO, P_HCHO, which is the carbon
+flux into the droplets if uptake wins.
+
+Grid: H2S 1, 10, 100 ppb; J_H2S 1e-6, 1e-5, 1e-4, 1e-3; O2 0, 1, 10, 100, 300 ppb; Cl2 0 and 10 ppt; NO 0 and 5.5 ppb.
+
+Validation (must pass before any NO = 0 result is used): Spacek et al. 2024 report that 5.5 ppb NO lowers HCHO
+50 times and HCO 10 times, with HCHO 1 to 50 ppt near 60 to 70 km. The model passes if at least one grid point at
+65 km gives HCHO(NO=0) in 1 to 50 ppt (or HCHO(NO=5.5) in that range), an HCHO drop of 25 to 100 times and an HCO
+drop of 5 to 20 times. Passing points define the "paper-like" region. If none pass, the model is reported as
+unvalidated and its NO = 0 numbers are not used.
+
+Outputs: (1) HCHO and HCO gain from removing NO, per grid point and in the paper-like region; (2) the dependence of
+that gain on O2; (3) P_HCHO (column, 60 to 70 km) with NO = 0, compared with the dye carbon flux needed:
+1.25e16 to 1.9e16 C/cm2 (absorption optical depth 0.24 at 365 nm, 30,000 per M per cm, 6 to 9 C per dye) over a
+droplet residence of 30 days to 1 year, that is 4e8 to 7e9 C/cm2/s at 100% yield, with 2 C delivered per HCHO
+(glycolic acid from HCHO plus CO). Decision: the NO lever "closes the gap" only if P_HCHO x 2 reaches the need at
+some paper-like point with O2 at or below the 300 ppb observed limit. Known gap in the comparison: whether the
+paper's 0.14 mM already assumed no NO is not stated in the main text; I will report both readings.
