@@ -934,3 +934,51 @@ and cannot stand alone as evidence; it needs another epoch analysed under 18B to
   fails, the epoch stays not calibrated, and no further window is dropped for this epoch.
 - If it passes: Venus Tb (11_vla_disk_tb.py) and SO2 retrieval (12_vla_so2_epoch.py, 1% floor, 3% flux prior) on the
   remaining windows only, reported as post hoc.
+
+## Amendment 23 (2026-12-19): is the 1978 cloud phosphorus phosphoric acid?
+
+Question (from the user): test whether the phosphorus in the clouds is phosphoric acid (H3PO4) or its anhydrides
+(P4O10, P4O6), as a carrier of the large particles in the lower cloud. Registered before any reference mass spectrum
+of these species is downloaded or opened. Data: the Pioneer Venus LNMS gas samples (the same file as scripts 18 to 39)
+and the instrument calibration table. What I have already seen, so the parts below are not blind to it: per-scan
+P+ (30.973) and 47.000 counts in and below the cloud (scripts 18 to 26 and 37), the in-cloud PO+/P+ bounds of
+script 23 (flat case, all six cloud scans: k 2.8 p 0.14, 4.0 p 0.026; SO2-like: k 2.0 p 0.025), the in-cloud P+
+energy behaviour of script 21 (R30 1.12, R22 1.44, 95% 0.44 to 3.61), and the post hoc remark in NOTES.md that
+LNMS P+ appears from 59.9 km while VeGa saw no P above 52 km. Nothing new is fitted in 23B and 23C; they put
+registered decision rules on numbers already in hand. 23A uses reference patterns not yet seen.
+
+Two ways a phosphoric acid droplet could reach the ion source: (i) intact vaporisation on the heated inlet (as
+H3PO4, HPO3 or P4O10 vapour) and ionisation by the 70, 30 and 22 eV beam; (ii) full breakdown to P atoms on hot
+surfaces (the route script 39 favours for aerosol phosphorus). Route (ii) leaves no compound signature, so this test
+can only exclude or allow route (i). If route (i) fails, the verdict is "phosphoric acid not shown; any aerosol
+phosphorus would have to be atomised", not "phosphoric acid excluded".
+
+23A. Fragment pattern (script lnms_deconvolution/41_phosphoric_acid.py). Reference patterns, in this order of
+preference: NIST EI (70 eV) JCAMP for phosphoric acid (CAS 7664-38-2), P4O10 (16752-60-6) and P4O6 (12440-00-5);
+if NIST lacks one, a published electron-impact or Knudsen-effusion mass spectrum of that species found by a
+literature search, cited and quoted in NOTES.md (recorded as a deviation). A species with no pattern found is "not
+testable". For each species k70 = I(PO+, m/z 47) / I(P+, m/z 31). Using the model of script 23 unchanged (same
+scans 7, 8, 10, 13 at 70 eV, 11 at 30 eV, 12 at 22 eV; same backgrounds; X >= 0 at 47), compute the joint
+six-scan likelihood ratio at k70 in the 'flat' case (k_E = k70, most lenient) and the 'SO2-like' case, with
+2000 toys. Verdict per species: excluded if flat-case toy p < 0.01; disfavoured if flat p < 0.05, or SO2-like
+p < 0.01; allowed otherwise. Secondary (reported, not part of the verdict): predicted PO2+ (62.964) counts in the
+62.994 channel (response from the calibration table) against its 95% Poisson upper limit, with the 3x rule of 10C.
+
+23B. Energy behaviour (same script). Under route (i), P+ is a fragment that needs every P-O bond broken, so its
+yield at low energy falls at least as fast as S+ from SO2 on this instrument (AE 16.3 eV; the reference in
+pplus_energy.json, 'clog' entry). Expected R_E = that S+ ratio at 30 and 22 eV. One-sided p from the in-cloud
+profile likelihoods in pplus_energy_o18.json (script 21, main case) at R_E. Verdict: route (i) excluded if p < 0.01
+at 22 eV; disfavoured if p < 0.05 at 22 eV or at 30 eV; allowed otherwise.
+
+23C. Height (same script). VeGa found P only at 47 to 52 km. Prediction if the P carrier is a lower-cloud
+phosphoric acid particle with the VeGa profile: no net P+ in the 70 eV scans above 52 km (59.9, 58.3, 55.4 km).
+Model: summed P+ counts above 52 km ~ Poisson(bP + A), bP from script 21's background (13C18O+ and CH3O+ tail
+included); likelihood-ratio test of A = 0, one-sided. Verdict: "P present above 52 km at the PV entry" if p < 0.01;
+"consistent with no P above 52 km" if p >= 0.05; marginal between. Also reported: net P+ per 13CO2+ above 52 km
+divided by the same at 51.3 km (ratio and 95% interval). Caveats stated with the result: PV (4 N, Dec 1978) and
+VeGa (1985) sampled different places and times; the inlet clogged from 50.3 km, so the lower cloud has one usable
+70 eV scan.
+
+Overall verdict. Phosphoric acid as an intact carrier of the 1978 P+ is excluded if 23A excludes every testable
+species or 23B excludes route (i); supported only if 23A and 23B both allow it. 23C speaks only to the VeGa-like
+height profile, not to the compound. Results go to lnms_deconvolution/NOTES.md as "Amendment 23".
