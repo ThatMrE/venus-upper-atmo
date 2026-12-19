@@ -99,7 +99,7 @@ def main():
         if isinstance(v, dict) and 'fieldName' in v:
             summ[v['fieldName']] = {'spidx': [float(x) for x in np.atleast_1d(v.get('spidx', []))],
                                     'fitFluxd': float(v.get('fitFluxd', np.nan)), 'fitRefFreq': float(v.get('fitRefFreq', np.nan))}
-    json.dump(dict(vis=vis, refant=refant, opacities=[float(x) for x in opac], fluxscale=summ, spw=spw_v),
+    json.dump(dict(vis=vis, refant=refant, opacities=[float(x) for x in opac], fluxscale=summ, spw=[int(s) for s in spw_v]),
               open(os.path.join(work, 'calib_summary.json'), 'w'), indent=1)
     print('done', vis, refant, summ)
 

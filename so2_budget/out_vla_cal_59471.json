@@ -1,0 +1,361 @@
+{
+ "epoch": "21A-260 eb40146874, MJD 59471 (2021-09-10), Ku band",
+ "phase_calibrator": "J1337-1257",
+ "flux_calibrator": "3C286 (Perley-Butler 2017)",
+ "spw_no_solution": [
+  0,
+  1
+ ],
+ "powerlaw": {
+  "S_15GHz_Jy": 2.8257,
+  "alpha": -0.335
+ },
+ "windows": [
+  {
+   "spw": 38,
+   "freq_GHz": 12.0755,
+   "flux_Jy": 3.00898,
+   "err_Jy": 0.0728259,
+   "dev_pct": -1.0
+  },
+  {
+   "spw": 39,
+   "freq_GHz": 12.2035,
+   "flux_Jy": 2.77939,
+   "err_Jy": 0.0637554,
+   "dev_pct": -8.2
+  },
+  {
+   "spw": 40,
+   "freq_GHz": 12.3315,
+   "flux_Jy": 2.50913,
+   "err_Jy": 0.0554643,
+   "dev_pct": -16.8
+  },
+  {
+   "spw": 41,
+   "freq_GHz": 12.4595,
+   "flux_Jy": 2.87057,
+   "err_Jy": 0.0534763,
+   "dev_pct": -4.5
+  },
+  {
+   "spw": 42,
+   "freq_GHz": 12.5875,
+   "flux_Jy": 3.11268,
+   "err_Jy": 0.0522146,
+   "dev_pct": 3.9
+  },
+  {
+   "spw": 43,
+   "freq_GHz": 12.7155,
+   "flux_Jy": 3.17671,
+   "err_Jy": 0.0479112,
+   "dev_pct": 6.4
+  },
+  {
+   "spw": 44,
+   "freq_GHz": 12.8435,
+   "flux_Jy": 3.28258,
+   "err_Jy": 0.0467985,
+   "dev_pct": 10.3
+  },
+  {
+   "spw": 45,
+   "freq_GHz": 12.9715,
+   "flux_Jy": 3.07255,
+   "err_Jy": 0.0433302,
+   "dev_pct": 3.6
+  },
+  {
+   "spw": 46,
+   "freq_GHz": 13.0995,
+   "flux_Jy": 2.95596,
+   "err_Jy": 0.0449427,
+   "dev_pct": -0.0
+  },
+  {
+   "spw": 47,
+   "freq_GHz": 13.2275,
+   "flux_Jy": 2.98459,
+   "err_Jy": 0.0419367,
+   "dev_pct": 1.3
+  },
+  {
+   "spw": 48,
+   "freq_GHz": 13.3555,
+   "flux_Jy": 2.82561,
+   "err_Jy": 0.0398008,
+   "dev_pct": -3.8
+  },
+  {
+   "spw": 49,
+   "freq_GHz": 13.4835,
+   "flux_Jy": 2.88401,
+   "err_Jy": 0.0376565,
+   "dev_pct": -1.5
+  },
+  {
+   "spw": 26,
+   "freq_GHz": 13.6115,
+   "flux_Jy": 2.68008,
+   "err_Jy": 0.0450238,
+   "dev_pct": -8.2
+  },
+  {
+   "spw": 27,
+   "freq_GHz": 13.7395,
+   "flux_Jy": 2.77609,
+   "err_Jy": 0.0487938,
+   "dev_pct": -4.6
+  },
+  {
+   "spw": 28,
+   "freq_GHz": 13.8675,
+   "flux_Jy": 2.78266,
+   "err_Jy": 0.0538368,
+   "dev_pct": -4.1
+  },
+  {
+   "spw": 29,
+   "freq_GHz": 13.9955,
+   "flux_Jy": 2.83346,
+   "err_Jy": 0.0558401,
+   "dev_pct": -2.0
+  },
+  {
+   "spw": 30,
+   "freq_GHz": 14.1235,
+   "flux_Jy": 2.77336,
+   "err_Jy": 0.0564757,
+   "dev_pct": -3.8
+  },
+  {
+   "spw": 31,
+   "freq_GHz": 14.2515,
+   "flux_Jy": 2.98322,
+   "err_Jy": 0.0595953,
+   "dev_pct": 3.8
+  },
+  {
+   "spw": 32,
+   "freq_GHz": 14.3795,
+   "flux_Jy": 2.9638,
+   "err_Jy": 0.057871,
+   "dev_pct": 3.4
+  },
+  {
+   "spw": 33,
+   "freq_GHz": 14.5075,
+   "flux_Jy": 2.74075,
+   "err_Jy": 0.0598405,
+   "dev_pct": -4.1
+  },
+  {
+   "spw": 34,
+   "freq_GHz": 14.6355,
+   "flux_Jy": 2.51916,
+   "err_Jy": 0.0551418,
+   "dev_pct": -11.6
+  },
+  {
+   "spw": 35,
+   "freq_GHz": 14.7635,
+   "flux_Jy": 2.59101,
+   "err_Jy": 0.0558506,
+   "dev_pct": -8.8
+  },
+  {
+   "spw": 36,
+   "freq_GHz": 14.8915,
+   "flux_Jy": 2.72206,
+   "err_Jy": 0.0506137,
+   "dev_pct": -3.9
+  },
+  {
+   "spw": 37,
+   "freq_GHz": 15.0195,
+   "flux_Jy": 3.00918,
+   "err_Jy": 0.0523512,
+   "dev_pct": 6.5
+  },
+  {
+   "spw": 14,
+   "freq_GHz": 15.1475,
+   "flux_Jy": 2.8385,
+   "err_Jy": 0.0353648,
+   "dev_pct": 0.8
+  },
+  {
+   "spw": 15,
+   "freq_GHz": 15.2755,
+   "flux_Jy": 2.87625,
+   "err_Jy": 0.0366044,
+   "dev_pct": 2.4
+  },
+  {
+   "spw": 16,
+   "freq_GHz": 15.4035,
+   "flux_Jy": 2.7749,
+   "err_Jy": 0.0368617,
+   "dev_pct": -0.9
+  },
+  {
+   "spw": 17,
+   "freq_GHz": 15.5315,
+   "flux_Jy": 2.86926,
+   "err_Jy": 0.0368639,
+   "dev_pct": 2.7
+  },
+  {
+   "spw": 18,
+   "freq_GHz": 15.6595,
+   "flux_Jy": 3.01089,
+   "err_Jy": 0.0375844,
+   "dev_pct": 8.1
+  },
+  {
+   "spw": 19,
+   "freq_GHz": 15.7875,
+   "flux_Jy": 2.95016,
+   "err_Jy": 0.0414745,
+   "dev_pct": 6.2
+  },
+  {
+   "spw": 20,
+   "freq_GHz": 15.9155,
+   "flux_Jy": 3.04661,
+   "err_Jy": 0.0382341,
+   "dev_pct": 10.0
+  },
+  {
+   "spw": 21,
+   "freq_GHz": 16.0435,
+   "flux_Jy": 2.87495,
+   "err_Jy": 0.0380206,
+   "dev_pct": 4.1
+  },
+  {
+   "spw": 22,
+   "freq_GHz": 16.1715,
+   "flux_Jy": 2.7368,
+   "err_Jy": 0.0379739,
+   "dev_pct": -0.7
+  },
+  {
+   "spw": 23,
+   "freq_GHz": 16.2995,
+   "flux_Jy": 2.77213,
+   "err_Jy": 0.0375189,
+   "dev_pct": 0.9
+  },
+  {
+   "spw": 24,
+   "freq_GHz": 16.4275,
+   "flux_Jy": 2.7135,
+   "err_Jy": 0.0383704,
+   "dev_pct": -1.0
+  },
+  {
+   "spw": 25,
+   "freq_GHz": 16.5555,
+   "flux_Jy": 2.64958,
+   "err_Jy": 0.0391018,
+   "dev_pct": -3.1
+  },
+  {
+   "spw": 2,
+   "freq_GHz": 16.6835,
+   "flux_Jy": 2.54761,
+   "err_Jy": 0.0609393,
+   "dev_pct": -6.6
+  },
+  {
+   "spw": 3,
+   "freq_GHz": 16.8115,
+   "flux_Jy": 2.5153,
+   "err_Jy": 0.0614525,
+   "dev_pct": -7.5
+  },
+  {
+   "spw": 4,
+   "freq_GHz": 16.9395,
+   "flux_Jy": 2.73441,
+   "err_Jy": 0.0608264,
+   "dev_pct": 0.8
+  },
+  {
+   "spw": 5,
+   "freq_GHz": 17.0675,
+   "flux_Jy": 2.64749,
+   "err_Jy": 0.0632385,
+   "dev_pct": -2.2
+  },
+  {
+   "spw": 6,
+   "freq_GHz": 17.1955,
+   "flux_Jy": 2.51984,
+   "err_Jy": 0.061047,
+   "dev_pct": -6.7
+  },
+  {
+   "spw": 7,
+   "freq_GHz": 17.3235,
+   "flux_Jy": 2.54269,
+   "err_Jy": 0.0579807,
+   "dev_pct": -5.6
+  },
+  {
+   "spw": 8,
+   "freq_GHz": 17.4515,
+   "flux_Jy": 2.70235,
+   "err_Jy": 0.0579049,
+   "dev_pct": 0.6
+  },
+  {
+   "spw": 9,
+   "freq_GHz": 17.5795,
+   "flux_Jy": 2.60627,
+   "err_Jy": 0.0571711,
+   "dev_pct": -2.7
+  },
+  {
+   "spw": 10,
+   "freq_GHz": 17.7075,
+   "flux_Jy": 2.37692,
+   "err_Jy": 0.0558256,
+   "dev_pct": -11.1
+  },
+  {
+   "spw": 11,
+   "freq_GHz": 17.8355,
+   "flux_Jy": 2.49536,
+   "err_Jy": 0.0550014,
+   "dev_pct": -6.4
+  },
+  {
+   "spw": 12,
+   "freq_GHz": 17.9635,
+   "flux_Jy": 2.52733,
+   "err_Jy": 0.054986,
+   "dev_pct": -5.0
+  },
+  {
+   "spw": 13,
+   "freq_GHz": 18.0915,
+   "flux_Jy": 2.71516,
+   "err_Jy": 0.049816,
+   "dev_pct": 2.3
+  }
+ ],
+ "max_abs_dev_pct": 16.8,
+ "rms_dev_pct": 5.6,
+ "windows_over_10pct": [
+  40,
+  44,
+  34,
+  10
+ ],
+ "sanity_check": "FAIL",
+ "verdict": "not calibrated (Amendment 18B rule); no Venus Tb computed or used"
+}

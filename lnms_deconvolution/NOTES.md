@@ -892,3 +892,17 @@ Post hoc reading (not registered):
   and 51 frames in 2018 (2101.C-5020(A), 52 s in all, 0.5 arcsec slit). That is about 73 s at R of about 80,000 to
   110,000, less light and lower resolution than the 17 ESPRESSO spectra. UVES cannot improve on Amendment 22, so no
   UVES analysis is registered.
+
+## Amendment 18B result: 2021-09-10 VLA Ku epoch (21A-260, eb40146874)
+
+- Calibrated by hand in CASA with so2_budget/13_vla_calibrate.py (3C286 flux scale, delay, bandpass, gains,
+  fluxscale to J1337-1257). Spectral windows 0 and 1 got no solution (insufficient data); 48 windows remain.
+- Registered sanity check: J1337-1257 transferred flux against a weighted power law (S at 15 GHz 2.83 Jy,
+  index -0.33). Four windows sit more than 10% off: spw 40 (12.33 GHz, -16.8%), 34 (14.64 GHz, -11.6%),
+  10 (17.71 GHz, -11.1%) and 44 (12.84 GHz, +10.3%). Window-to-window rms is 5.6%, larger than the 3% flux prior.
+- Verdict: FAIL. Under the 18B rule the epoch is reported as not calibrated. No Venus brightness temperature was
+  computed from the calibrated data and no SO2 value exists for this epoch. Output: so2_budget/out_vla_cal_59471.json.
+- Possible cause (not tested): 12.2 to 12.7 GHz is the satellite TV downlink band, a known VLA Ku RFI source,
+  which fits spw 40 and 44 but not spw 10 or 34. Flagging those windows and retrying would be post hoc and is not done.
+- An earlier Tb run on the uncalibrated DATA column (Tb of about 2.7 K, meaningless) was deleted, never used.
+- The 48 GB (2021-08-17, X+Ku) and 57 GB (2021-08-22, K) blocks remain pending on disk space.
