@@ -11,10 +11,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vh_read import read_cal, read_geo
 lf, which, work, out = sys.argv[1:5]; NW = int(sys.argv[5]) if len(sys.argv) > 5 else 4
 B = 'https://archives.esac.esa.int/psa/ftp/VENUS-EXPRESS/VIRTIS/'
-items = json.load(open(lf))[which]
+items = json.load(open(lf))[which]; os.makedirs(work, exist_ok=True)
 W = {'so2_f': (5, 2.455, 2.465), 'so2_r': (5, 2.440, 2.446), 'h2o_f': (5, 2.385, 2.395), 'h2o_r': (5, 2.360, 2.370),
      'co_f': (6, 2.305, 2.320), 'co_r': (6, 2.290, 2.300)}
+CACHE = os.path.join(work, 'cache_' + which); os.makedirs(CACHE, exist_ok=True)
 def one(it):
+    cp = os.path.join(CACHE, it[2].replace('/', '_') + '.pkl')
+    if os.path.exists(cp):
+        import pickle; return pickle.load(open(cp, 'rb'))
+    r = one_(it)
+    if 'error' not in r:
+        import pickle; pickle.dump(r, open(cp, 'wb'))
+    return r
+def one_(it):
     date, ds, path = it[0], it[1], it[2]
     d = tempfile.mkdtemp(dir=work)
     try:
@@ -47,7 +56,7 @@ def one(it):
         return dict(file=path, error=repr(e)[:200])
     finally:
         shutil.rmtree(d, ignore_errors=True)
-os.makedirs(work, exist_ok=True); R = []
+R = []
 with ThreadPoolExecutor(NW) as ex:
     for i, r in enumerate(ex.map(one, items)):
         R.append(r); print('%d/%d %s n=%s %s' % (i + 1, len(items), r['file'].split('/')[-1], r.get('n'), r.get('error', '')), flush=True)
@@ -55,7 +64,7 @@ keys = ['lat', 'inc', 'em', 'so2_f', 'so2_r', 'h2o_f', 'h2o_r', 'co_f', 'co_r', 
 rows = [r for r in R if r.get('n')]
 cat = {k: np.concatenate([r[k] for r in rows]) for k in keys}
 cat['date'] = np.concatenate([[r['date']] * r['n'] for r in rows]); cat['file'] = np.concatenate([[r['file']] * r['n'] for r in rows])
-np.savez(out, **cat)
+np.savez(out, **{('src' if k == 'file' else k): v for k, v in cat.items()})  # 'file' clashes with savez's own argument
 json.dump(dict(files=len(items), used=len(rows), errors=[r for r in R if 'error' in r], nbands={k: rows[0]['nb_' + k] for k in ['so2_f', 'so2_r', 'h2o_f', 'h2o_r', 'co_f', 'co_r']} if rows else {}),
           open(out.replace('.npz', '_log.json'), 'w'), indent=1)
 print('spectra kept', len(cat['lat']))
