@@ -140,13 +140,16 @@ Sensitivity factors: 70 eV total ionization x parent fraction: H2O 2.28 x 0.74, 
 - In cloud, 4 scans: k_hat 1.32 for every tracer; k=0 costs 0.4. Water: k 4 p 0.10, 5 0.04, 6 0.025; +SO+: 0.13 to 0.15 at 4 to 6.
 - Tension: 22 eV 47 excess R 1.44 at 8.2 km while P+ R22 < 0.22; a PO+ half-share would need the rest to rise about 3x. Not yet quantified.
 
-## Script 26: joint 70 + 22 eV PO+ fit near 8 km (26_po_joint22.py; results in po_joint22_partial.log, 17 of 18 cases)
+## Script 26: joint 70 + 22 eV PO+ fit near 8 km (26_po_joint22.py; po_joint22_partial.log, 17 of 18 cases; rerun completes all 18, po_joint22.json)
 - 22 eV scan 40 (8.2 km): P+ 0 (bg 5.2); 47.000 200 (CO2 pred 36.4, excess 163.6). H2O per CO2 at 22 eV about 0.81 of the 70 eV neighbours; 47 excess about 1.4.
 - Rest cases: 'water' (rest follows H2O counts measured in scan 40 plus CO2-like part <= 1.1), <= 1.1, <= 2.35. PO+ cases: coupled SO2-like (RPO <= 2.97 RP), SO+-like (<= 0.67), parent-like (<= 1.1).
 - Five scans 12.2 to 6.2 km: k_hat 0 in all 9. SO+-like with water or 1.1 rest: k <= about 1 (k 1 costs 2.0). Coupled with water/1.1: k 1 to 4 cost 4.4 to 7.7, but large k not excluded (profile falls to 2.6 at 15). Hydride rest: k up to 6 to 8. Parent-like: no limit.
 - All 20 scans: coupled water 10.8 (k0 cost 21.8), coupled 1.1 8.7 (8.1), coupled 2.35 6.0 (14.1), SO+-like 2.35 7.3 (15.3), parent water 11.9 (23.2), parent 1.1 7.7 (9.9); toys p 0.01 to 0.02 (toy floor 0.01, 100 toys). SO+-like water 0 (k <= about 0.5); SO+-like 1.1 4.4 but k0 costs 0.2.
 - First run had non-monotonic profiles from poor scaling; rescaled to order 1, Powell polish, forward and backward profile sweeps. Some profiles still bimodal.
 - Run stopped at the 60 min limit before 'all 20 | parent-like | 2.35'; json not written.
+- Rerun 2026-12-19 (unchanged code, single-thread BLAS, 4010 s): first 17 lines identical; 18th case 'all 20 | parent-like | 2.35':
+  k 8.36, k0 costs 15.5, toys p 0.010 (floor), 95% upper about 10. Same group as above. json now written (po_joint22.json).
+  Likely cause of the first overrun: BLAS thread oversubscription.
 
 ## Script 27: identity of the 47.000 excess below the clouds (27_mass47_identity.py -> mass47_identity.json)
 - NIST spectra in scratchpad dl_nist_m47 (methanethiol, DMS, ethanethiol, DMDS, chloromethane, formic acid, OCS); HNO3 and HONO not in NIST.
