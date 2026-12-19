@@ -918,3 +918,10 @@ Post hoc reading (not registered):
 - Reading: the satellite band explained the worst window but not the scatter. A 5% window-to-window scatter on a
   bright point source points to a calibration limit (bandpass or gain solutions on this short block), not a few bad
   windows. Only the larger 21A-260 blocks, or a pipeline-calibrated product from NRAO, can still give a VLA SO2 value.
+
+## Pipeline-calibrated product for 21A-260: not available (checked 2026-12-19)
+
+- The NRAO archive marks all four 21A-260 execution blocks (59447, 59452, 59461, 59471) cal_status "Do Not Calibrate",
+  with no calibration records (cals: []). The portal offers a Calibrated Measurement Set only for blocks with an
+  existing calibration, so no pipeline-calibrated request can be submitted. Only a manual request to the NRAO
+  helpdesk could change this.
