@@ -682,3 +682,52 @@ Post hoc diagnostics (not part of any rule; they only explain the failure):
   published CO2 line-shape and line-mixing treatment, and hot-band completeness at 735 K. A retrieval that can
   meet the stop rule needs a validated Venus RT code (the type used by Marcq et al. 2021). Writing one is outside
   Amendment 17.
+
+## Amendment 19 result (2026-12-19, POST HOC model): scattering cloud fixes the scattered-light term, stop rule still applies
+Code: `ishell/rt_scatter.py` (two-stream adding with hemispheric-mean thermal sources and delta-M HG, then the
+source-function line-of-sight integral at mu = 0.92), `ishell/cloud_optics.py`, `ishell/10_venus_fit_scatter.py`.
+Results in `ishell/out/rt_scatter/`.
+
+Deviations from the registered wording (all fixed before the first Venus fit):
+- Cloud number densities: Knollenberg and Hunten 1980 (JGR 85, 8039), Table 4 (Pioneer Venus LCPS). The Pollack
+  1993 / Haus 2014 tables could not be retrieved (403). The Pollack mode radii and widths are used as registered.
+  Above 66.1 km modes 1 and 2 decay with an assumed 3.5 km scale height. Nominal cloud: total extinction optical
+  depth 58 at 4300 cm-1, about twice the usual near-IR value, mostly mode 3 in the lower cloud.
+- Refractive index: Palmer and Williams 1975, 75% H2SO4 (HITRAN aerosol file), so the fallback index was not used.
+- 08 was extended to 70 km (optional 4th argument; T above 60 km as so2_budget/09). The 0.01 cm-1 grid does not
+  resolve Doppler cores above 60 km. This affects line cores only.
+- Each 2 km layer is split into 4 identical sublayers for the numerics only. 4 and 16 sublayers differ by 0.04%.
+
+Code checks (`out/rt_scatter/rt_checks.json`):
+- (a) no scattering: matches the independent line-of-sight loop to 2e-15. Pass.
+- (c) zero cloud: matches the 09 radiance to 5e-15. Pass.
+- (b) isothermal: FAILED as first written, by 49%. The check definition was wrong, not the code. A scattering slab
+  with nothing incident from above emits B (1 - R), not B. The check now uses the closed cavity (pi B incident at the
+  top) and passes to 2e-15 at 300 and 600 K, cloud factor 1 and 3. This is the only fix after the checks, and it
+  changes no part of the model used on Venus data. The open-slab values are kept as information (I/B 0.44 to 0.51).
+- Information: the nominal cloud gives 0.001 W/m2/sr/um near 2.35 um, about 30 times below typical night-side
+  values. The free cloud factor has to come out below 1.
+
+Venus fits, frames 96 to 103, 2019-01-03 (`out/rt_scatter/rt_fit_*.json`):
+- Scattered-light test (orders 13 to 26): s = 0.312 +/- 0.003 (HITRAN b 20, 14, 26), 0.314 (UCL-4000). Below the
+  0.5 limit in every case, so the frames are NOT excluded. Cloud factor 0.55, reduced chi2 94 (Amendment 17: s 0.66,
+  chi2 131).
+- SO2 fit (orders 4 to 26): SO2 runs to its lower bound, 0.0003 +/- 33 ppm, in every case. CO 33.4 +/- 1.4 ppm
+  (HITRAN), 32.1 (UCL). Cloud factor 0.72, continuum factor 0.45, reduced chi2 205.
+- Stop rule (unchanged from 17): SO2 must be within 25% of 160 ppm and within 2 combined sigma of 160 +/- 8. It is
+  0 ppm, so it fails. CO must be within 15% of 27.7 ppm. It is 21% high, so it fails.
+- Registered consequence: Amendment 19 fails validation. No iSHELL SO2 or CO value is reported. Amendment 18 keeps
+  the 08/09 conversion factor with a factor 2 error.
+
+Reading (post hoc, not a rule): multiple scattering was a real part of the Amendment 17 failure (s fell from
+0.66 to 0.31). It is not the whole failure. The SO2 bands still pull SO2 to zero, which points at the gas side:
+CO2 line shape and far wings near 4000 to 4100 cm-1 (the continuum factor moves from 1.4 to 0.45 between the two
+fits), and possibly the SO2 band data. I stop the iSHELL chain here, as registered.
+
+Amendment 18 conversion factor, 08/09 model, HITRAN b 20, nominal SO2 130 ppm and H2O 30 ppm, VIRTIS-H resolution
+(`ishell/11_virtis_sensitivity.py`, `out/rt_scatter/s_m09_H20.json`): s(SO2) = -0.198, s(H2O) = -0.078, each with
+the registered factor 2 range.
+
+Correction to the Amendment 18A wording: it says "Written before any NRAO archive search". A Venus list from the
+NRAO archive (scratch `vla_venus.csv`) had already been made during the 16F work. The 18A data selection did not
+use that list to choose epochs, but the statement as written is not strictly true.
