@@ -697,3 +697,31 @@ forward model was run or any Venus line depth was fitted. Nothing below was tune
   frame group is excluded before the SO2 fit.
 - Errors: fit error from the covariance scaled by reduced chi2; combined in quadrature with half the spread
   between the two line lists and half the spread between b = 14 and b = 26.
+
+### Amendment 17B (2026-12-19): reduction fixes and remaining forward-model choices for Amendment 17
+Written and committed after the telluric fit to the star HR4567 was finished (ishell/06b, 06c) and before any
+Venus forward model was run or any Venus line depth was fitted. Nothing below was tuned on Venus spectra.
+- Reduction fix (no Venus data used): the wavelength solution gains a common quadratic and cubic term in pixel and
+  per-order quadratic deviations (06c), found from a local shift map of the star against the telluric model.
+  Telluric model: 8 layers from 4.2 to 40 km, Voigt lines, H2O (2 km scale height), CH4, CO2 and N2O. Fitted to the
+  star: PWV 0.813 mm, CH4 scale 0.971, CO2 scale at its 0.3 lower bound (CO2 has almost no telluric depth here),
+  star FWHM 0.109 cm-1, rms 2.65%. This model, at the Venus airmass 1.234 (header TCS_AM), is fixed in the Venus fit.
+- Blaze: each Venus order is divided by a smooth blaze from the star (star / convolved telluric model, median
+  filter 101 px, then a 4th-degree polynomial). A free linear term per order remains (flux is not calibrated).
+- Cloud transmission factor: with a free scale per order it is fully degenerate with the normalization, so it is
+  not fitted (set to 1). This is a deviation from Amendment 17 and does not change line-depth information.
+- Water isotopes: Venus D/H is about 120 times terrestrial, so HITRAN HDO lines (H2O isotopologue 4) are multiplied
+  by 120. H2O is 30 ppm (17A).
+- Broadening: CO2 lines use HITRAN self-broadening and its temperature exponent; UCL-4000 lines take the HITRAN
+  mean self-broadening and exponent at their lower-state J (17A). CO, SO2, OCS and H2O use 1.3 times their HITRAN
+  air-broadening (CO2 as broadener), with the HITRAN temperature exponent.
+- Line lists: HITRAN 2020 12C16O2 vs UCL-4000 12C16O2 for nu >= 4000 cm-1; below 4000 cm-1 both use HITRAN
+  (the UCL file used starts at 4000 cm-1). Minor isotopologues from HITRAN in both. The reported SO2 and CO are the
+  mean of the two line-list fits at b = 20 cm-1. Error: fit error (largest of the two) in quadrature with half the
+  line-list difference and half the b = 14 vs b = 26 difference (on the HITRAN list).
+- Continuum: CO2-CO2 CIA 3.5e-8 cm-1 amagat-2, constant over the window. The free continuum factor multiplies the
+  CIA and the CO2 far-wing part (|dnu| > 3 cm-1). OCS is 0.5 ppm below 33 km.
+- Doppler: the free wavelength shift moves the Venus spectrum only; the telluric spectrum stays fixed.
+- Scattered light: model = order scale x [V + s x T], with V the convolved night-side model normalized to 1 at its
+  continuum peak near 4250 cm-1 and T the convolved telluric transmission. s > 0.5 excludes the frame group.
+- Errors on the data: per-pixel errors from the extraction; fit covariance scaled by reduced chi2 (17A).
