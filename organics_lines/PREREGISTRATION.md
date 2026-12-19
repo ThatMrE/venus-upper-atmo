@@ -789,3 +789,27 @@ the new model is run on any Venus spectrum and before any VIRTIS-H index is comp
   fixed after the first Venus fit, and each fix is logged in NOTES.
 - Link to Amendment 18: if this model passes validation, its d ln R / d ln q replaces the 08/09 value in the
   Amendment 18 conversion, with a factor 1.5 error. If it fails, Amendment 18 keeps the 08/09 value with a factor 2.
+
+### Amendment 20 (2026-12-19, POST HOC): published CO2 far-wing line shape for the iSHELL retrieval
+Written after Amendment 19 failed its stop rule (SO2 to 0 ppm, CO 21% high, continuum factor 1.4 in orders 13 to 26
+but 0.45 in orders 4 to 26). Labelled post hoc. Committed before any new cross section is computed and before any
+fit is run. This is the second model change judged on the same validation night, so a pass is weaker evidence
+than a pass on an untouched night, and is labelled "validated post hoc" wherever it is used.
+- Line shape for every CO2 line: Lorentz times the Perrin and Hartmann 1989 (JQSRT 42, 311) chi factor, as used for
+  the 2.3 um window by Meadows and Crisp 1996 and Cotton et al. 2012: chi = 1 for |dnu| < 3 cm-1;
+  exp(-B1 (|dnu| - 3)) to 30 cm-1; then exp(-27 B1 - B2 (|dnu| - 30)) to 120 cm-1; then
+  exp(-27 B1 - 90 B2 - B3 (|dnu| - 120)); chi constant beyond 300 cm-1; lines cut at 500 cm-1.
+  B1 = 0.0888 - 0.160 exp(-0.0041 T), B2 = 0.0526 exp(-0.00152 T), B3 = 0.0232 (cm).
+- Lines: HITRAN 2020 CO2, all isotopologues, 3450 to 4950 cm-1 (so the 2.7 and 1.6 um band wings are included).
+  For the UCL-4000 case, UCL lines replace HITRAN 12C16O2 lines inside 3965 to 4460 cm-1; HITRAN lines are used
+  outside that range.
+- Continuum: no separate CIA term (the far wings are the continuum, as in Meadows and Crisp 1996). The free
+  continuum factor of 17 now scales the CO2 wing absorption beyond 3 cm-1 (registered 17 retrieval, unchanged).
+- Everything else as Amendment 19 (scattering cloud, free cloud factor, telluric, orders, masks, scattered-light
+  test, error budget). The +/-30% far-wing change of 17A becomes B1, B2, B3 x 0.7 and x 1.3.
+- Validation: the Amendment 17 stop rule, unchanged. Added safeguard, because no second night has a published
+  per-night value: the SO2 fitted from orders 4 to 8 alone and from orders 9 to 12 alone (other parameters free as in
+  the full fit) must agree within 2 combined sigma. If the stop rule passes and the safeguard fails, the result is
+  "not validated".
+- If this fails, the iSHELL chain stops for good in this project. No further model change will be judged on
+  2019-01-03.
