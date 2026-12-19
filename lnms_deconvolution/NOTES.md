@@ -906,3 +906,15 @@ Post hoc reading (not registered):
   which fits spw 40 and 44 but not spw 10 or 34. Flagging those windows and retrying would be post hoc and is not done.
 - An earlier Tb run on the uncalibrated DATA column (Tb of about 2.7 K, meaningless) was deleted, never used.
 - The 48 GB (2021-08-17, X+Ku) and 57 GB (2021-08-22, K) blocks remain pending on disk space.
+
+## Amendment 18C result (POST HOC): 2021-09-10 without the satellite downlink windows
+
+- Dropped spw 39 to 43 (bands overlapping 12.2 to 12.7 GHz), as registered. 43 windows remain. Power law refit:
+  S at 15 GHz 2.83 Jy, index -0.38. Rms 5.1% (was 5.6%), worst window 11.9% (was 16.8%).
+- Three windows are still more than 10% off: spw 34 (14.64 GHz, -11.9%), spw 10 (17.71 GHz, -10.6%) and
+  spw 20 (15.92 GHz, +10.0%, just over the line after the refit).
+- Verdict: FAIL. The epoch stays not calibrated, and under 18C no further window is dropped. No Venus Tb or SO2
+  value is computed for 2021-09-10. Output: so2_budget/out_vla_cal_59471_18C.json.
+- Reading: the satellite band explained the worst window but not the scatter. A 5% window-to-window scatter on a
+  bright point source points to a calibration limit (bandpass or gain solutions on this short block), not a few bad
+  windows. Only the larger 21A-260 blocks, or a pipeline-calibrated product from NRAO, can still give a VLA SO2 value.
