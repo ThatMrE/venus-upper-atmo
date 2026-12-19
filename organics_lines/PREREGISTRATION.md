@@ -602,3 +602,18 @@ within its stated error first. Every value used goes into so2_budget/amendment16
   is "viable"; failing (i) or (ii) is "excluded"; otherwise "open". Candidates at least: CaSO3, MgSO3, ammonium
   pyrosulfite, polysulfones, elemental sulfur from SO2 + 2 CO, Claus products (S, polythionates), metal-SO2
   complexes, SO2 clathrate or adsorbate.
+
+### Amendment 16E (2026-12-19): the 22 GHz water test with VLA data
+Written before the forward model is run and before any VLA data are searched for or downloaded.
+- Forward model (so2_budget/09_venus_22ghz_model.py): disk-averaged brightness temperature of Venus at 18 to 26.5 GHz
+  (VLA K band), simple temperature profile, CO2 and N2 collision-induced absorption (Ho et al. 1966 form), H2O 22.235
+  GHz line from the JPL catalog with a Van Vleck-Weisskopf shape and CO2 broadening, H2O continuum (Liebe MPM89 form,
+  foreign term times 1 to 3 for CO2), SO2 lines from the JPL catalog. Cases: H2O 0, 30 and 60 ppm; SO2 0 and 150 ppm.
+- Two signatures: (a) absolute: band-mean Tb(30 ppm) minus Tb(0); (b) spectral: the residual of Tb(30) minus Tb(0)
+  after fitting a quadratic in frequency across the band (a VLA flux scale and bandpass absorb such terms).
+- Precision assumed for VLA K band on Venus: absolute flux scale 3%, relative spectral shape 0.5% (conservative
+  published VLA calibration levels; to be checked). Decision: if |(a)| < 3 x 3% of Tb and max|(b)| < 3 x 0.5% of Tb,
+  the test is "not testable by design" and no VLA data are needed to reach that verdict. Archive data, if found,
+  are then analysed only as a check of the band-shape precision, not as a water measurement.
+- If either signature passes, download the VLA K-band Venus data, calibrate in CASA, fit the disk flux spectrum with
+  the model (free H2O, free flux scale), and report H2O with its error. Water at 30 ppm is "consistent" if inside 2 sigma.
