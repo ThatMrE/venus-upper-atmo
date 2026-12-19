@@ -787,3 +787,44 @@ further model change will be judged on 2019-01-03. The 08/09 conversion factor s
 the only iSHELL-based number, and it carries no validation.
 Deviations: HITRAN 2020 lacks some hot bands that HITEMP has; the UCL case only replaces 3965 to 4460 cm-1.
 Neither is likely to explain a total SO2 loss, but both are recorded.
+
+## Amendment 21 result (2026-12-19, registered in c74330a): formaldehyde with and without NO
+
+Model: formaldehyde/hcho_no.py (reduced local steady-state photochemistry at 60, 65, 70 km; H, HCO, HCHO, SH, HNO;
+rates as listed in the amendment, standard values from memory, not re-checked against JPL 19-5 line by line).
+Grid outputs: formaldehyde/out/hcho_no_grid.json, o2_threshold.json; figure formaldehyde/out/hcho_o2_no.png
+(copied to reports/fig_hcho_o2_no.png). All 120 x 3 x 2 solutions converged (largest fractional imbalance 2e-15).
+
+Validation: PASSED. 12 of 120 grid points reproduce the paper (65 km HCHO 1 to 50 ppt, NO 5.5 ppb lowers HCHO 28 to
+93 times and HCO 5.3 to 9.6 times; paper: 50 and 10). Every passing point has O2 at or below 1 ppb. With O2 of 10 ppb
+the NO effect on HCHO falls to about 4 times, and at 100 to 300 ppb to 1.1 to 1.3 times.
+
+Results:
+1. Removing NO raises HCHO 28 to 93 times in the paper-like region (HCO 5 to 10 times), as the paper says. The gain
+   exists only when O2 is near zero; O2 at 60 to 70 km, not NO, is the master variable. HCO + O2 (5.2e-12) removes
+   HCO faster than HCO + NO once O2 exceeds a few ppb.
+2. Carbon delivered to droplets (2 C per HCHO, as glycolic acid with CO), 60 to 70 km column:
+   - Paper-like points, no NO: 5.6e9 to 9e11 C/cm2/s. With NO 5.5 ppb: 1.4e8 to 7e9.
+   - Need (registered): 4e8 to 7e9 C/cm2/s at 100% conversion to dye.
+   - Decision rule: met. At paper-like points the NO-free flux reaches the need, and exceeds it 1 to 100 times,
+     which leaves room for conversion yields down to about 1 to 10%.
+3. O2 ceiling: the NO-free flux reaches 4e8 only if O2 is below 0.05 to 230 ppb, depending on the unknown H2S and
+   its photolysis rate (o2_threshold.json). For H2S 10 ppb the ceiling is 0.4 to 80 ppb. The observed limit above
+   58 km is 300 ppb; photochemical models predict more (ppm level, research_notes/oxygen_sinks.md).
+
+Caveats:
+- This is my model, not the paper's. The validation tests only the NO factors and the HCHO range.
+- The carbon budget assumes formaldehyde reaching the droplets is locked into glycolic acid and stays there for the
+  droplet residence (30 days to 1 year). Spacek et al. 2024 show glycolic acid survives weeks at 120 C, which
+  supports this, but its formation rate at cloud temperatures is not measured.
+- Flux versus inventory: the paper's 0.14 mM is a dissolution-equilibrium steady state. A gas-phase HCHO of 1 to
+  50 ppt with photolysis as its only gas sink already implies a production of about 1e8 to 4e9 molecules/cm2/s
+  [calc: 3e-5 s-1 x HCHO x 10 km]. Locked into droplets for a month, that would reach far more than 0.14 mM. So the
+  1,000 to 4,600 times gap holds only if dissolved formaldehyde does not accumulate as a stable product. Which
+  reading is right is a lab question (rate of glycolic acid formation at 250 to 300 K at sub-micromolar HCHO).
+- Vertical column crude (three levels); no transport, no Cl chemistry beyond a Cl2 sink (10 ppt changes < 3%), no
+  sulfur-radical reactions with HCO (unknown rates). Spectrum not addressed: the HCHO route still gives tar in hot lab
+  runs.
+Net: removing NO helps only if the cloud layer is almost free of O2 (below about 1 to 20 ppb for mid-range H2S). In
+that case the formaldehyde route could supply enough carbon for the dyes, by a flux budget, if the carbon is kept as
+glycolic acid. The first number to measure is O2 at 60 to 70 km; the second is the cold-acid rate HCHO + CO.

@@ -39,6 +39,8 @@ Levers that could shrink the gap [I]:
 
 Together, the NO lever and more H2S could plausibly bring a 1,000-times gap into the range of 10 to 100. That is not shown. [I]
 
+**Update, Amendment 21 (registered model run, `lnms_deconvolution/NOTES.md`):** my reduced model reproduces the paper's NO effect only when oxygen at 60 to 70 km is at or below about 1 ppb. Oxygen, not NO, controls the formaldehyde supply: above a few ppb of O2, HCO reacts with O2 before NO matters. With no NO and little O2, the carbon flux into droplets is 5.6e9 to 9e11 atoms per cm2 per s, against 4e8 to 7e9 needed, if the formaldehyde is locked into glycolic acid. The 1,000-times gap holds only if dissolved formaldehyde does not build up as a stable product. Oxygen at cloud level is unmeasured (observed limit 300 ppb above 58 km; models predict more).
+
 ### B. Two- and three-carbon aldehydes joining in acid (matches the spectrum, no known source)
 
 This is the route the band positions point to, but it needs acetaldehyde, propanal or acetone in the droplets. No Venus model makes them. Possible sources:
