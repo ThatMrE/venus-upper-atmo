@@ -197,7 +197,7 @@ From cheapest to most expensive (Appendix C.6 gives the full list):
 5. **Run a droplet test on a copy of the 1978 inlet**, to see what heated cloud droplets release at masses 31 to 34 and 72 to 78.
 6. **Download the Very Large Array data from 2011 on** and run the registered radio test for SO2 below the clouds.
 7. **Observe two phosphine lines at once.** One line next to an SO2 line cannot settle the question.
-8. **Fly the right instruments:** a mass spectrometer with about four times the 1978 resolution, an acidity sensor on the particle inlet, and a balloon that stays near 52 to 55 km for days.
+8. **Fly the right instruments:** a mass spectrometer with at least four times the 1978 resolution, an acidity sensor on the particle inlet, and a balloon that stays near 52 to 55 km for days.
 
 ### 6.4 Limits of this work
 
