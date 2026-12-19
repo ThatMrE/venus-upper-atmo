@@ -672,3 +672,28 @@ Written and committed before any iSHELL frame or archive file list is downloaded
   16B and 16C are then rerun with their registered rules, unchanged. The 2019 and 2020 Marcq nights are the same
   data as the published value and do not count as a new epoch for 16B; only nights not in Marcq et al. 2021 do.
 - If raw frames are proprietary, missing, or lack calibration files, the night is reported as unavailable.
+
+### Amendment 17A (2026-12-19): fixing open choices in the Amendment 17 retrieval
+Written and committed after the 2019-01-03 frames were reduced and wavelength calibrated, and before any Venus
+forward model was run or any Venus line depth was fitted. Nothing below was tuned on Venus spectra.
+- Line list (deviation): HITEMP files sit behind a hitran.org account login that this pipeline cannot use. The
+  high-temperature CO2 list is replaced by ExoMol UCL-4000 for 12C16O2 (minor isotopologues from HITRAN 2020).
+  "HITRAN vs HITEMP" in Amendment 17 becomes "HITRAN 2020 vs UCL-4000"; both use the same broadening rule
+  (HITRAN CO2 self-broadening, J-dependent; UCL lines take the HITRAN mean value at their lower-state J).
+- Line shape: Lorentz with a sub-Lorentzian CO2 far-wing factor chi = 1 for |dnu| <= 3 cm-1 and
+  exp(-(|dnu| - 3)/b) beyond, b = 20 cm-1, cut at 25 cm-1. The +/-30% far-wing change is b = 14 and b = 26.
+  Other gases: Lorentz, cut 25 cm-1. CIA: constant cross-section times density squared, scaled by the free
+  continuum factor.
+- Atmosphere: the project profile in so2_budget/09_venus_22ghz_model.py (735 K, 92.1 bar at 0 km). Layers
+  0 to 60 km every 2 km. Clouds: a grey layer at 48 km with free transmission; no cloud emission. H2O 30 ppm,
+  OCS 0.5 ppm at 33 km decreasing to 0 at 40 km (fixed). SO2 and CO constant below 40 km (free), above 40 km
+  SO2 0 and CO 30 ppm. Emission angle from the frame latitude table (mu = 0.92 for frames 96 to 103).
+- Telluric model: H2O, CH4, CO2 at Mauna Kea, with PWV and CH4 scale fitted once to the HR4567 spectrum and
+  scaled to the Venus airmass. Fixed in the Venus fit.
+- Spectral windows: trace orders k = 4 to 26 (about 4000 to 4430 cm-1), pixels 150 to 1890, pixels with telluric
+  transmission below 0.3 masked. SO2 information comes from orders 4 to 12 (HITRAN SO2 lines end at 4160 cm-1).
+- Scattered day-side light (exclusion test): a first fit of orders 13 to 26 only (no SO2 lines) includes an
+  additive term s x telluric transmission. If s exceeds 50% of the model night-side continuum at 4250 cm-1, the
+  frame group is excluded before the SO2 fit.
+- Errors: fit error from the covariance scaled by reduced chi2; combined in quadrature with half the spread
+  between the two line lists and half the spread between b = 14 and b = 26.
