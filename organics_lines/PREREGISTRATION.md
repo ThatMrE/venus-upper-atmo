@@ -634,3 +634,17 @@ archive search or download. This is a follow-up registered after a post hoc obse
   calibration within 5%.
 - Use: each validated, dated SO2 value (with its full error) joins the deep SO2 epochs for 16B and 16C. A value whose
   1 sigma error exceeds 50% of its value is reported but not used for 16B.
+
+### Amendment 16F-1 (2026-12-19): validation target substitution (deviation, written before the retrieval is run)
+- No per-frequency table from Butler et al. 2001 or Jenkins et al. 2002 could be retrieved. The only published VLA disk
+  Tb spectrum available with errors is the Perley and Butler VLA set as compiled in Table 2 of the CLASS paper
+  (Dahal et al. 2023, arXiv 2304.07367). In band (up to 26.5 GHz): 11.6 mm 477 +/- 5.5 K, 13.4 mm 496 +/- 5.8 K,
+  17.1 mm 528 +/- 5.8 K, 20 mm 554 +/- 4.7 K.
+- That source states no SO2 of its own. The reference SO2 is therefore the published retrievals from the same kind of
+  data: Butler et al. 2001 (at most about 50 ppm below the clouds) and the CLASS fit (0.7 x a profile of 50 ppm at low
+  latitudes and 150 ppm at the poles, so 35 to 105 ppm). Validation passes if the retrieved 1 sigma SO2 range overlaps
+  35 to 105 ppm and the best fit has chi2 per degree of freedom below 3. Otherwise the 16F chain stops.
+- H2SO4 vapour: the Kolodner and Steffes coefficients could not be retrieved. It is modelled as a slab at 40 to 48 km
+  with optical depth tau22 x (nu/22 GHz)^2, tau22 from 0 to 0.03 (the nuisance range), and this form is a deviation.
+- A flux scale factor common to all points is fitted with a 3% Gaussian prior.
+- Post hoc sensitivity only (not part of the pass rule): a uniform temperature offset of 0 to +8 K, as in the CLASS fit.
