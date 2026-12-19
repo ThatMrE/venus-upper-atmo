@@ -554,3 +554,23 @@ Reading (not part of the registered rules):
 - 15F, 15G and 15H pass, but they are weak tests (wide windows, no tight limits).
 Net: the model's water-using sinks (LIGHT, STORE) are disfavoured; DRY storage survives every test that could be run.
 The two time-series tests (15B, and 15C as a class test) need dated below-cloud H2O and SO2 from 2011 on.
+
+## Amendment 16E result (2026-12-19): the 22 GHz water test cannot work by design
+Script so2_budget/09_venus_22ghz_model.py -> venus_22ghz_model.json. JPL catalog line 22235.08 MHz, log I -5.8825
+(S = 4.4e-25 cm/molecule at 300 K, E'' 446.5 cm-1). Model disk Tb 551 K at 18 GHz to 486 K at 26 GHz.
+| Case (against H2O 0, SO2 150 ppm) | Band-mean shift | Shape residual after quadratic |
+|---|---|---|
+| H2O 30 ppm, line only | -0.47 K (0.09%) | 0.61 K (0.12%) |
+| H2O 30 ppm, line + continuum (CO2 factor 1 to 3) | -0.63 to -0.93 K (0.12 to 0.18%) | 0.61 K (0.12%) |
+| H2O 60 ppm | -1.8 K (0.36%) | 1.2 K (0.24%) |
+| SO2 150 vs 0 ppm | -61.5 K (12%) | 5.4 K (1.05%) |
+| CO2 CIA coefficient +10% | -3.2 K (0.63%) | 0.07 K |
+Registered thresholds: 9% absolute or 1.5% shape. Water misses them by about 50 and 12 times: "not testable by design".
+Why: at the level the 22 GHz emission comes from (unit optical depth near 19 km, 25 bar, 586 K) the opacity is CO2
+CIA 0.052 and SO2 0.034 per km, against H2O line 0.0003 and continuum 0.001 per km. At 25 bar the line is about 4
+cm-1 (120 GHz) wide, so it has no shape inside K band, and the water continuum goes as frequency squared like CO2 CIA.
+The water signal is also 5 to 10 times smaller than the uncertainty of the CO2 CIA coefficient and of SO2 line
+broadening. Per the rule, VLA data cannot measure deep water and are not downloaded for that purpose.
+Post hoc reading: the same model shows that radio is a strong probe of deep SO2 (12% of Tb for 150 ppm). A 3% flux
+scale gives about +/-25% on SO2, comparable to the 2.3 um retrievals, so VLA multi-band data from 2011 on could supply
+the deep SO2 epochs that test 16B needs. That would need its own registered rule (H2SO4 vapour and CIA degeneracies).
