@@ -617,3 +617,20 @@ Written before the forward model is run and before any VLA data are searched for
   are then analysed only as a check of the band-shape precision, not as a water measurement.
 - If either signature passes, download the VLA K-band Venus data, calibrate in CASA, fit the disk flux spectrum with
   the model (free H2O, free flux scale), and report H2O with its error. Water at 30 ppm is "consistent" if inside 2 sigma.
+
+### Amendment 16F (2026-12-19): deep SO2 from VLA disk brightness, 2011 on
+Written after the 16E model (which showed SO2 changes disk Tb by about 12% at 18 to 26 GHz) and before any VLA
+archive search or download. This is a follow-up registered after a post hoc observation, and is labelled as such.
+- Data: Jansky VLA (2011 on) Venus observations in any band from 4 to 26.5 GHz (C, X, Ku, K) with a flux calibrator.
+  Above 26.5 GHz is excluded (H2SO4 vapour and cloud absorption grow). Pipeline-calibrated or self-calibrated data.
+- Measurement: disk brightness per spectral window from a uniform limb-darkened disk model fitted to the visibilities
+  (diameter from ephemeris, limb-darkening exponent free 0 to 0.5), using only baselines inside the first null.
+- Retrieval: the 09 model extended to 4 to 26.5 GHz, one free constant SO2 below 48 km. Nuisances, varied on a grid and
+  folded into the error: flux scale +/-3% (5% at K band), CO2 CIA coefficient +/-10%, SO2 CO2-broadening +/-30%,
+  H2SO4 vapour 0 to 9 ppm below the clouds (Kolodner and Steffes form), surface emissivity 0.8 to 0.9.
+- Validation first: the retrieval is applied to a published VLA disk Tb spectrum (Butler et al. 2001 or Jenkins et al.
+  2002, whichever has a table) and must recover that paper's SO2 within its stated error. If it fails, stop: no 2011+
+  value is reported as a measurement. A published Tb for the same epoch, if any exists, must also be reproduced by the
+  calibration within 5%.
+- Use: each validated, dated SO2 value (with its full error) joins the deep SO2 epochs for 16B and 16C. A value whose
+  1 sigma error exceeds 50% of its value is reported but not used for 16B.
