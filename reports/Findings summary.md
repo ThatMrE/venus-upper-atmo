@@ -2,6 +2,17 @@
 
 {Author name}. December 2026. Not peer reviewed. Full detail: `reports/Venus clouds preprint.md`, `lnms_deconvolution/NOTES.md`, and the registered test rules in `organics_lines/PREREGISTRATION.md`. Numbers in brackets such as (Amendment 15) point to those files.
 
+## Summary in plain language
+
+I reran the main claimed signs of life in the Venus clouds on public data. None of them holds up.
+
+- **Phosphine and glycine.** The telescope signals do not pass checks that I wrote down before I looked. Ammonia rests on a tentative, unpublished radio report and a tight upper limit at the cloud tops, so it stays unconfirmed. The phosphorus seen by the Pioneer Venus probe in 1978 is real, but it behaves more like phosphorus in cloud particles than like phosphine gas.
+- **Four puzzles stay open:** where the SO2 goes inside the clouds, what absorbs the ultraviolet light, what the large cloud particles are, and that phosphorus. None of them needs life.
+- **The ultraviolet absorber.** Iron chloride, the usual answer, fails on supply: the clouds need at least 100 times more iron than any known source can keep there. Dyes made from small organic molecules in the acid are now the strongest candidate, but not yet a likely one. Whether there is enough carbon for them depends on how much oxygen is at the cloud tops. I tried to measure that oxygen in archive telescope spectra, and the data were not good enough.
+- **SO2 below the clouds after 2019 is not measured.** I tried three routes: infrared spectra from iSHELL, Venus Express spectra from VIRTIS-H, and radio data from the Very Large Array (VLA). Each had to pass a check first, and each failed. For the VLA, NRAO does not calibrate the 2021 Venus data. I calibrated one night by hand, and the calibration failed its check, even after I removed the band that satellite TV signals disturb. So I stopped. My radio model does match the published VLA values, but that is a check of the model, not a new measurement.
+
+The questions that remain need measurements inside the clouds and lab work in concentrated sulfuric acid, not more telescope time (section 8).
+
 ## Bottom line
 
 None of the claimed signs of life in or above Venus's clouds holds up when you rerun it on its own public data. Three real puzzles remain: sulfur dioxide (SO2) disappears inside the clouds, something unknown absorbs ultraviolet light, and the clouds hold large particles of unknown makeup. A fourth puzzle comes from the 1978 Pioneer Venus probe: a real phosphorus ion. Chemistry without life could explain all four, but none is solved. The most useful new result is about water: the clouds at 60 to 65 km are too wet for any SO2 removal that uses water up, including a sunlight-driven sulfur cycle that life might run. My attempts to measure SO2 and water below the clouds after 2010 with infrared spectra failed their own checks, so radio data are now the only open route.
