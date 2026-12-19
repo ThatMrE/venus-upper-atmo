@@ -842,3 +842,48 @@ predictions: venus_uv_osso/enal_tddft/LAB_PROTOCOL.md, "Update (2026-12-19)".
   concentration: 45 days to 20 years at 250 K; 26 days to 3.7 years at 263 K; 13 days to 6 months at 280 K. Droplet
   residence 30 days to 1 year. Route A may be too slow at cloud-top temperatures in the dark; a second-order step at
   sub-mM would be slower still. Two loosely stated time points; treat as order of magnitude.
+
+## Amendment 22 result (2026-12-19): O2 A band in archive ESPRESSO spectra. VALIDATION FAILED; result undefined
+Script oxygen_aband/o2_aband.py (stage validate); output oxygen_aband/out/o2_aband_validate.json, log
+oxygen_aband/out/validate_run.txt, figure oxygen_aband/out/o2_null_scan.png (copied to reports/fig_o2_null_scan.png).
+Data: 17 ESO Phase 3 ESPRESSO spectra of Venus (1102.C-0744(C), 2018-09-02/03, UHR, R = 190,000, 2 to 10 s each),
+Venus topocentric velocity -12.9 km/s (Horizons), phase angle 103 deg, telescope airmass about 2.
+
+Registered result:
+- Empirical noise from the null velocity scan: sigma_emp = 34.8 ppm (combined, all 17 spectra); formal noise 2.8 ppm.
+  Residuals from Earth's O2 lines and the solar spectrum dominate the noise by about 12 times.
+- No injection reached 5 sigma_emp (the largest, 10 ppm, is 0.3 sigma_emp), so no injection could be tested and
+  validation failed by the registered rule. As registered, the value at Venus's velocity is not reported and no
+  upper limit is claimed. For scale only: 2 sigma_emp is about 70 ppm, about 230 times the 1983 limit (0.3 ppm).
+- The prediction (a 2-sigma limit of 0.3 to 3 ppm) failed: these data are far less sensitive than I expected.
+
+Deviations from the registration (all made before the validation run; none used the value at Venus's velocity):
+1. Solar template: the registered Kurucz 2005 flux atlas contains Earth's saturated O2 A band (it is a ground
+   spectrum). I used the Kurucz 2005 high-resolution irradiance (irradthuwl.dat, vacuum nm, telluric lines removed),
+   normalised to its local continuum.
+2. Line list: HITRAN 16O2 alone left deep unmodelled lines; I added 16O18O and 16O17O (HITRAN isotopologues 2 and
+   3). Fit quality went from chi2/pixel about 126 to 1.7 to 5.6. The Venus template uses the same list.
+3. Fitting is two-step: nuisance parameters fitted with f = 0, then f and the continuum solved jointly (linear) with
+   the nuisance fixed. Injections refit the nuisance, so any absorption of signal by the nuisance is included.
+4. Wavelengths: the Phase 3 products are barycentric; I removed the barycentric correction computed with astropy for
+   Paranal and the header coordinates. The vacuum scale fitted far better than air (chi2/pixel 126 vs 4066 with the
+   first model), so vacuum was used.
+5. Venus line widths use the reflecting-level pressure (36 mbar), as registered; the lines are Doppler-dominated.
+
+Breach of blinding (reported in full): while debugging a scaling bug I printed f at Venus's velocity for one
+spectrum (-835 +/- 14 ppm, formal), and the injection printout of the validation run shows the combined value under
+each injection (about -216 ppm before injection). Both are negative, which is not physical, and both lie well
+outside the formal noise, which matches the systematic residuals seen in the null scan. They are not used. A
+corrected script should report recovered minus uninjected values.
+
+Post hoc reading (not registered):
+- Injection response is linear: going from 0.1 to 10 ppm injected moved the fitted value by 9.2 ppm (93%).
+- Even with perfect telluric and solar modelling, these 2.5 minutes of data give 2 sigma = 5.7 ppm (formal),
+  about 19 times the 1983 limit. Reaching 0.3 ppm needs about 350 times more photons at this noise and the
+  systematics cut by more than 10 times. Reaching the 1 to 80 ppb that the dye route needs (Amendment 21) is out of
+  reach for ground-based A-band spectroscopy at any realistic exposure (the photon need scales as 1/f^2: millions of
+  times more data for 1 ppb). Only an in-situ measurement in the cloud (probe) can test that level.
+- Archives not used here: UVES raw frames (needs a pipeline reduction) and CFHT ESPaDOnS (CADC timed out). UVES
+  holds about 9,500 s of red-arm Venus exposures (2007; whether they cover 762 nm is not checked), about 60 times
+  the ESPRESSO time. Noise-limited, that would give roughly 2 sigma = 0.7 ppm at lower resolution: near the 1983
+  limit, still about 10 to 700 times above the dye range, and only if the telluric residuals are cut over 10 times.
