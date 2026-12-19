@@ -648,3 +648,27 @@ archive search or download. This is a follow-up registered after a post hoc obse
   with optical depth tau22 x (nu/22 GHz)^2, tau22 from 0 to 0.03 (the nuisance range), and this form is a deviation.
 - A flux scale factor common to all points is fitted with a 3% Gaussian prior.
 - Post hoc sensitivity only (not part of the pass rule): a uniform temperature offset of 0 to +8 K, as in the CLASS fit.
+
+### Amendment 17 (2026-12-19): reprocessing archived IRTF iSHELL night-side spectra for SO2 at 30 to 40 km
+Written and committed before any iSHELL frame or archive file list is downloaded or opened.
+- Data: public IRTF iSHELL frames in the IRSA IRTF archive with Venus as target, any program, that cover the SO2 band
+  near 2.45 um on the night side. First the Marcq et al. 2021 nights (2019-01-03, 2020-08-09, 2020-08-10), then every
+  other public Venus iSHELL night from 2017 to 2025 that covers the same wavelengths. Nights where the night-side slit
+  position cannot be established, or where scattered day-side light exceeds 50% of the night-side continuum, are
+  excluded before any SO2 fit.
+- Reduction: dark and flat correction, A minus B (or sky) subtraction, order tracing and extraction, wavelength
+  solution from telluric or arc lines. Spectra binned along the slit in latitude bins of about 10 deg.
+- Retrieval: a line-by-line forward model of night-side thermal emission (HITRAN or HITEMP lines for CO2, CO, SO2,
+  OCS and H2O; CO2 far wings and CIA scaled as one free continuum factor) through the project temperature profile,
+  convolved to the instrument resolution and multiplied by a telluric transmission model. Free: constant SO2 and
+  CO below 40 km, the continuum factor, a cloud transmission factor, a wavelength shift and the resolution.
+  SO2 error: fit error combined with the spread over line list choice (HITRAN vs HITEMP for CO2) and a +/-30%
+  change in CO2 far-wing shape.
+- Validation first (stop rule): for 2019-01-03 near -12 deg latitude the pipeline must give SO2 within 25% of 160 ppm
+  and within 2 combined sigma of 160 +/- 8 ppm, and CO within 15% of 27.7 ppm. If it fails, no iSHELL value is
+  reported as a measurement and the chain stops. If a validated night is reproduced, the latitude trend (about +30%
+  from 15S to 35N) is checked and reported, but it is not part of the stop rule.
+- Use: each validated night adds one dated deep SO2 value (equatorial bins, within 30 deg) to the Amendment 16 data.
+  16B and 16C are then rerun with their registered rules, unchanged. The 2019 and 2020 Marcq nights are the same
+  data as the published value and do not count as a new epoch for 16B; only nights not in Marcq et al. 2021 do.
+- If raw frames are proprietary, missing, or lack calibration files, the night is reported as unavailable.
