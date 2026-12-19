@@ -15,6 +15,7 @@ Usage: python3 -I 02_indices.py <test.npz> <ref.npz> <s_so2> <s_h2o> <F> <out.js
 import sys, json, numpy as np
 tf, rf, s_so2, s_h2o, F, outj = sys.argv[1:7]; s_so2, s_h2o, F = float(s_so2), float(s_h2o), float(F)
 MINN, NB = 20, 1000; rng = np.random.default_rng(18)
+import os; POSTHOC = os.environ.get('A18_POSTHOC_DROP_NONPOS') == '1'   # post hoc diagnostic only: drop bins with a non-positive window mean
 T = dict(np.load(tf)); Rf = dict(np.load(rf))
 IDX = {'so2': ('so2_f', 'so2_r'), 'h2o': ('h2o_f', 'h2o_r'), 'co': ('co_f', 'co_r')}
 def subset(D, m): return {k: v[m] for k, v in D.items()}
@@ -27,6 +28,7 @@ def compare(A, Bd, idx):
         ia = np.where(ka == b)[0]; ib = np.where(kb == b)[0]
         if len(ia) < MINN or len(ib) < MINN: continue
         def lnR(D, i): return np.log(D[fa][i].mean() / D[ra][i].mean())
+        if POSTHOC and min(A[fa][ia].mean(), A[ra][ia].mean(), Bd[fa][ib].mean(), Bd[ra][ib].mean()) <= 0: continue
         d = lnR(A, ia) - lnR(Bd, ib)
         bs = [lnR(A, rng.choice(ia, len(ia))) - lnR(Bd, rng.choice(ib, len(ib))) for _ in range(NB)]
         rows.append(dict(bin_lat=int(b // 10) * 10, em_bin='30-60' if b % 10 else '0-30', na=len(ia), nb=len(ib), d=float(d), err=float(np.std(bs))))
@@ -63,6 +65,7 @@ def conv(r, s, q0, eq0):
 out['conversion'] = dict(so2_ppm=conv(out['test_2011_vs_ref']['so2'], s_so2, 130.0, 50.0),
                          h2o_ppm=conv(out['test_2011_vs_ref']['h2o'], s_h2o, 31.0, 2.0),
                          reported_as_measurement=out['validated'])
+out['posthoc_drop_nonpositive_bins'] = POSTHOC
 print(json.dumps({k: v for k, v in out.items() if k not in ('null_2006_vs_2007', 'control_co_2011_vs_ref', 'test_2011_vs_ref')}, indent=1))
 for k in ('null_2006_vs_2007',):
     for i, r in out[k].items(): print(k, i, {x: r.get(x) for x in ('n_bins', 'd', 'err', 'z', 'chi2_between_bins', 'dof')})

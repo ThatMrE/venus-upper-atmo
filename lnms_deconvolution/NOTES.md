@@ -731,3 +731,25 @@ the registered factor 2 range.
 Correction to the Amendment 18A wording: it says "Written before any NRAO archive search". A Venus list from the
 NRAO archive (scratch `vla_venus.csv`) had already been made during the 16F work. The 18A data selection did not
 use that list to choose epochs, but the statement as written is not strictly true.
+
+## Amendment 18 result (2026-12-19): VIRTIS-H 2011 vs 2006-2007, null tests not passed, no 2011 value
+Code: `virtis/vh_read.py`, `virtis/01_extract.py`, `virtis/02_indices.py`. Results: `virtis/out/a18_result.json`.
+- Data: test set 23 calibrated H-channel cubes (2011-01 to 2011-06), 12 with night-side spectra in the selection,
+  13,550 spectra. Reference set 1093 cubes (2006-05 to 2007-12), 437 used, 205,507 spectra (2006: 87,726; 2007:
+  117,781). No download errors. Index windows fell inside one order each (bands: SO2 7/5, H2O 7/7, CO 13/9).
+- Extractor bug fixed before any index was computed: the save step crashed on a key named "file" (renamed "src"),
+  and a per-file cache was added. No selection or window changed.
+- Quality: median relative noise 0.29 (2011) and 0.48 (reference). The 2011 set is usable (ratio 0.60 < 3).
+- Null tests: undefined. Window radiances are about 0.01 W/m2/sr/um, about 5% of single spectra are negative, and
+  in the 2006-2007 equatorial bin the SO2 feature-window mean is negative. The registered ln(bin-mean ratio) is
+  then undefined, and the inverse-variance combination is NaN for every index. An undefined null test is not a pass.
+- Registered consequence: Amendment 18 stops. No 2011 SO2 or H2O value is reported. 16A, 16B and 16C get no
+  VIRTIS-H epoch.
+- Post hoc diagnostic only (`virtis/out/a18_posthoc_dropneg.json`, bins with a non-positive mean dropped): the null
+  test still fails grossly in single bins. 2006 vs 2007, 50S, emission 0-30: SO2 index d = -0.050 +/- 0.003, H2O
+  +0.231 +/- 0.004, CO control -0.125 +/- 0.003. 40S, emission 30-60: H2O +0.519 +/- 0.006, CO -0.313 +/- 0.005.
+  The control index moves by up to 0.3 between years. With s(H2O) = -0.078, a 0.2 shift would be a factor 13 in
+  water. So year-to-year systematics (additive calibration offsets at these low radiances, local time and cloud
+  opacity changes) dominate the band ratios. A usable VIRTIS-H result needs offset removal and a full retrieval
+  per spectrum (as in Marcq et al. 2008), not a band-ratio difference.
+- The 2011 test indices were computed by the same run (all NaN) and were not examined further.
