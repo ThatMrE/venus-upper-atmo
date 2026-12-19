@@ -648,3 +648,37 @@ prominence 0.05, tolerance 0.03 cm-1.
   Next: multi-layer telluric model, then iterate wavelength and telluric together until segment scatter is
   below about 0.02 cm-1 (SO2 lines need that), then the Venus forward model and the registered stop rule.
 - Nothing has been fitted to the Venus spectrum. The stop rule has not been applied.
+
+#### Amendment 17 result for 2019-01-03 (2026-12-19): stop rule applies, no iSHELL value is reported
+Telluric and wavelength (no Venus data used; registered in 17B, commit b601a89):
+- 06b (8-layer Voigt telluric model) still gave rms 8.3% and FWHM 0.29 cm-1. A local shift map
+  (`out/tell_shiftmap_before.txt`) showed the same bowl in every order (+0.15 cm-1 at the ends, -0.09 at the centre).
+- 06c adds a common quadratic and cubic wavelength term plus per-order quadratic deviations. Star fit: PWV
+  0.813 +/- 0.002 mm, CH4 x 0.971, star FWHM 0.109 cm-1, rms 2.65%, residual shifts robust sd 0.004 cm-1
+  (`out/telluric_fit_06c.png`, `out/tell_shiftmap_after.txt`).
+- The Venus frames sit 0.026 +/- 0.002 cm-1 below the star grid (median of 141 telluric windows). This constant was
+  applied as a reduction step before any Venus fit. It is a wavelength calibration, not a line-depth fit.
+
+Forward model (08_venus_xsec.py, 09_venus_fit.py), exactly as registered in 17A/17B:
+- Scattered-light exclusion test (orders 13 to 26, `out/venus_fit/fit_scatter_*.json`): s = 0.662 +/- 0.004 of
+  the night-side continuum (HITRAN, b = 20). Same with UCL-4000 (0.664) and b = 14 or 26 (0.662). The registered
+  limit is 0.5, so frames 96 to 103 are excluded before the SO2 fit.
+- The fit itself is poor: reduced chi2 131, CO at its 200 ppm upper bound, continuum factor 9. So s is not a clean
+  measurement of scattered light. It is a registered exclusion all the same.
+- Registered consequence: the validation night cannot be validated. No iSHELL SO2 or CO value is reported as a
+  measurement, the chain stops, and 16B and 16C are not rerun with iSHELL data.
+
+Post hoc diagnostics (not part of any rule; they only explain the failure):
+- Cloud transmission 0.05 instead of 1 (17B called it fully degenerate with the order scale; that was wrong,
+  because it sets the weight of the cool gas above 48 km): s = 0.42, reduced chi2 114, CO still at 200 ppm.
+- Full SO2 fit run anyway (orders 4 to 26): every case runs to its bounds (SO2 1000 ppm, FWHM 0.6 or CO 200,
+  continuum factor 20), reduced chi2 265 to 914 (`out/venus_fit/fit_so2_*.json`).
+- Main cause: the model window is far too opaque at 3990 to 4060 cm-1. Order-median radiance relative to
+  4420 cm-1, model (continuum factor 1) vs data / nu^2: 4003 cm-1 0.02 vs 0.60, 4042 cm-1 0.19 vs 0.72,
+  4307 cm-1 0.36 vs 0.74. Orders 4 to 6 drive the SO2 fit, and there the model has deep CO2 and H2O structure
+  that the data do not show (`out/venus_fit/eval_nominal_orders4_14.png`). The data instead show many narrow
+  features about 0.5 to 1.8 cm-1 apart in every order. The FFT has no single period, so this is not a detector fringe.
+- Likely missing physics: multiple scattering in the cloud (this model has a grey, non-emitting cloud), the
+  published CO2 line-shape and line-mixing treatment, and hot-band completeness at 735 K. A retrieval that can
+  meet the stop rule needs a validated Venus RT code (the type used by Marcq et al. 2021). Writing one is outside
+  Amendment 17.
