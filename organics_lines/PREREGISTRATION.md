@@ -854,3 +854,49 @@ droplet residence of 30 days to 1 year, that is 4e8 to 7e9 C/cm2/s at 100% yield
 (glycolic acid from HCHO plus CO). Decision: the NO lever "closes the gap" only if P_HCHO x 2 reaches the need at
 some paper-like point with O2 at or below the 300 ppb observed limit. Known gap in the comparison: whether the
 paper's 0.14 mM already assumed no NO is not stated in the main text; I will report both readings.
+
+## Amendment 22 (2026-12-19): molecular oxygen at the Venus cloud tops from the 762 nm A band in archive spectra
+
+Question (from the user): measure O2 at 60 to 70 km. Radio data cannot do it (no O2 line in our bands; Earth's O2
+is opaque at the radio lines). The O2 A band (759 to 771 nm) in sunlight reflected from the cloud tops can, if
+Venus's O2 lines are shifted off Earth's by Venus's radial velocity. This is the method of Trauger and Lunine 1983
+(2-sigma limit 0.3 ppm). Registered before any spectrum is downloaded or opened. Before writing this I queried
+archive metadata only (target names, dates, exposure times, signal-to-noise): ESO Phase 3 holds 17 reduced ESPRESSO
+spectra of Venus (programme 1102.C-0744(C), 2018-09-02 and 2018-09-03, R = 190,000, 2 to 10 s, listed S/N 59 to
+177). Horizons gives Venus's radial velocity from Paranal on 2018-09-02 as -12.95 km/s and phase angle 102.6 deg.
+
+Data. All 17 ESPRESSO products. Other archives are out of scope for this run: UVES (370 raw frames, needs a pipeline
+reduction I cannot validate here), CFHT ESPaDOnS (the CADC query timed out), CRIRES+ (does not cover 762 nm). Any
+later use of them is a new amendment.
+
+Model (script oxygen_aband/o2_aband.py). Window 759.0 to 771.0 nm. For each spectrum, observed flux =
+continuum polynomial x LSF convolution of [solar spectrum shifted by v_sol] x [Venus O2 transmission shifted by
+v_ven] x [Earth O2 and H2O transmission at rest]. v_ven = Horizons topocentric range rate at mid-exposure;
+v_sol = v_ven + Venus heliocentric range rate. Earth transmission: HITRAN 2020 16O2 A-band lines, one layer, Voigt,
+fitted column scale and temperature (200 to 290 K); water as a fitted HITRAN layer if any water line falls in the
+window. Solar spectrum: Kurucz 2005 flux atlas, with a fitted depth scale. LSF: Gaussian, fitted width.
+Wavelength: fitted zero-point shift. Continuum: Legendre polynomial of degree 3 on each of four sub-windows.
+Pixels where the Earth transmission is below 0.3 are masked. Venus O2: a single reflecting level at 70 km (VIRA,
+230 K, 36 mbar), O2 uniformly mixed above at volume ratio f, two-way airmass 3.5; line widths use CO2 broadening
+taken as 1.3 x the HITRAN air width. f enters linearly through the optical depth; it is fitted jointly with the
+nuisance parameters, then all spectra are combined by inverse variance.
+
+Null test (empirical noise). Refit f with the Venus template moved to trial velocities from -60 to +60 km/s in
+0.5 km/s steps, excluding within 8 km/s of 0 (Earth lines) and of v_ven. sigma_emp = 1.4826 x median absolute
+deviation of the combined f over the trial velocities. This noise includes telluric and solar residuals.
+
+Validation (must pass before the f at v_ven is read). Inject Venus O2 at f = 0.1, 0.3, 1, 3 and 10 ppm at v_ven
+into each real spectrum and run the full pipeline. Pass if, for every injection at or above 5 sigma_emp, the
+recovered f is within 30% of the injected value and the peak of f against trial velocity is within 3 km/s of
+v_ven. Also inject 1 ppm at v_ven + 25 km/s and require recovery there within 30% (if 1 ppm is above 5 sigma_emp).
+If validation fails, the result is reported as undefined and f at v_ven is not read.
+
+Decision rules (on the combined fit at v_ven, after validation passes):
+- Detection: f / sigma_emp >= 5, f > 0, the velocity peak within 3 km/s of v_ven, and each night alone at >= 2 sigma
+  with the same sign.
+- Otherwise an upper limit: f_2sigma = max(f, 0) + 2 sigma_emp, reported for airmass 2.5 and 5 and for a
+  reflecting level of 65 and 70 km as the systematic range. A limit below 0.3 ppm improves on the 1983 limit.
+- Meaning for the dyes (Amendment 21): a detection above 10 ppb counts strongly against formaldehyde supplying the
+  dye carbon. An upper limit above 80 ppb does not constrain the dye route.
+
+Prediction: a non-detection with a 2-sigma limit between 0.3 and 3 ppm (the spectra total about 2.5 minutes).
