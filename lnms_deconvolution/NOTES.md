@@ -595,11 +595,25 @@ the deep SO2 epochs that test 16B needs. That would need its own registered rule
 | Ammonium (bi)sulfite, pyrosulfite | no (0.5 to 1, plus 2.5 for NH3) | partly | NH3 not seen | yes | excluded |
 | NOHSO4 | no (cycle uses 1) | melts at 343 K | needs ppm NOx | yes | excluded |
 | Elemental sulfur from SO2 + 2CO | yes | likely (no data at 330 to 370 K) | CO ample; no uncatalysed rate | yes (returns to SO2 near 10 km) | open |
-| Claus sulfur (SO2 + 2H2S) | yes | yes | no: H2S absent in acid cloud | yes | excluded |
+| Claus sulfur (SO2 + 2H2S) | yes | yes | no: H2S absent in acid cloud | yes | open (rule: only (i) or (ii) exclude) |
 | Polythionic acids, SO2 clathrate, Fe sulfite | n/a | no | n/a | n/a | excluded |
-- Answer: no known solid is viable. The only open candidate is elemental sulfur made by CO reduction of SO2, which
-  needs a catalyst or rate that is not measured. Lefevre et al. 2026 find polysulfur stores only 0.5 to 4 ppm of S.
+- Answer: no known solid is viable. Two are open: elemental sulfur made by CO reduction of SO2 (no measured rate) and
+  Claus sulfur (no H2S supply in the acid cloud). Both open candidates are elemental sulfur. Lefevre et al. 2026 find polysulfur stores only 0.5 to 4 ppm of S.
 - No candidate solid matches the mode 3 refractive index (1.32 for spheres); all are above 1.45.
 - Mass check: the 16D supply floor (8.4e11 cm-2 s-1) gives only 0.04 to 0.5 kg m-2 yr-1 of product. The 05 model's
   0.7 to 2.1 kg is right for its own sink column (1.5e13 to 4.5e13 cm-2 s-1). The model needs 5 to 50 times the
   floor flux because it removes SO2 that mixing resupplies. Both numbers stand; they answer different questions.
+
+### Amendment 16A to 16C: below-cloud data from 2011 on (research_notes/amendment16_below_cloud_data.md, so2_budget/amendment16_data.json)
+- Survey result: the only published 30 to 45 km value from 2011 on is Marcq et al. 2021 (IRTF iSHELL, 2019-01-03:
+  160 +/- 8 ppm at -12 deg; latitude mean about 180 ppm, 2020-08 nights also used). No 2011+ H2O value at 30 to 45 km.
+  VeRa and Akatsuki radio occultation give 80 to 180 ppm at 51 to 54 km only (cloud base, outside the data rule).
+- 16A: not testable (no 2011+ deep H2O epoch).
+- 16B: not testable. The one pair with a large enough change (2010.91 126 +/- 32 to 2019.01 160 +/- 8, dln 0.24)
+  fails the error rule: the 2010.91 error (0.25 in ln) exceeds half the change.
+- 16C: r = 0.78 (UVI in 2019) or 0.90 (TEXES in 2019) between ln deep and ln top SO2, n = 4, p = 0.22 or 0.10.
+  Not significant: no result. Post hoc remark: the sign is positive, as a below-cloud driver would give.
+- Net for Amendment 16: DRY is neither supported nor disfavoured by new data; no water-free solid is known to work.
+- Routes that could close it: reprocess archived iSHELL 2019/2020 frames (validation on identical data) and later
+  public iSHELL runs (2017 to 2025); VIRTIS-H cubes Jan to Jun 2011; VLA 21A-260 (2021) and TCAL blocks
+  (2011 to 2025, needs an NRAO download request); ALMA 2015.1.01531.S and 2022.1.01080.S.

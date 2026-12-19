@@ -1,0 +1,367 @@
+{
+ "note": "Amendment 16 data. 30 to 45 km values only count for 16B/16C; cloud-base values listed for context.",
+ "deep_so2_30_45_pre2011": [
+  {
+   "year": 2006.7,
+   "ppm": 130,
+   "err": 50,
+   "src": "Marcq 2008"
+  },
+  {
+   "year": 2009.17,
+   "ppm": 140,
+   "err": 37,
+   "src": "Arney 2014"
+  },
+  {
+   "year": 2010.91,
+   "ppm": 126,
+   "err": 32,
+   "src": "Arney 2014"
+  }
+ ],
+ "survey": {
+  "deep_so2": [
+   {
+    "year": 2019.01,
+    "ppm": 160,
+    "err": 8,
+    "alt_km": "30 to 40 (2.46 um feature)",
+    "lat": -12.3,
+    "instrument": "IRTF iSHELL",
+    "tag": "V",
+    "src": "Marcq et al. 2021 A&A 648:L8 Fig 2, https://hal-insu.archives-ouvertes.fr/insu-03207315/document"
+   },
+   {
+    "year": 2019.8,
+    "ppm": 180,
+    "err": "absolute value systematics not quantified",
+    "alt_km": "30 to 40",
+    "lat": "-47 to 52 (2019), -24 to 34 (2020), latitudinal average",
+    "instrument": "IRTF iSHELL (2019-01-03, 2020-08-09, 2020-08-10)",
+    "tag": "V",
+    "src": "Marcq et al. 2021 Sect 4.2"
+   },
+   {
+    "year": 2019.8,
+    "ppm": "120 to 200 range on plot",
+    "err": "Fig 3 bars are 3 sigma",
+    "alt_km": "30 to 40",
+    "lat": "+30 percent from min near 15S to above 35N",
+    "instrument": "IRTF iSHELL",
+    "tag": "F",
+    "src": "Marcq et al. 2021 Fig 3"
+   },
+   {
+    "year": 2009.5,
+    "ppm": 180,
+    "err": 50,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": ">=75N",
+    "instrument": "VeRa radio occultation, 2008 to 2011 mean",
+    "tag": "V",
+    "src": "Oschlisniok 2020 dissertation, https://kups.ub.uni-koeln.de/20750/1/Dissertation_Oschlisniok.pdf"
+   },
+   {
+    "year": 2010.5,
+    "ppm": 140,
+    "err": 30,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": ">=75S",
+    "instrument": "VeRa, 2009 onward to about 2011/2012",
+    "tag": "V",
+    "src": "Oschlisniok 2020"
+   },
+   {
+    "year": 2013.5,
+    "ppm": 130,
+    "err": 50,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": ">=75S",
+    "instrument": "VeRa, 2013",
+    "tag": "V",
+    "src": "Oschlisniok 2020"
+   },
+   {
+    "year": 2013.5,
+    "ppm": 100,
+    "err": 30,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": ">=75N",
+    "instrument": "VeRa, 2013",
+    "tag": "V",
+    "src": "Oschlisniok 2020"
+   },
+   {
+    "year": 2010.0,
+    "ppm": 90,
+    "err": 60,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": "25S to 25N",
+    "instrument": "VeRa, 2006 to 2014, no long-term trend",
+    "tag": "V",
+    "src": "Oschlisniok 2020"
+   },
+   {
+    "year": 2020.55,
+    "ppm": 80,
+    "err": null,
+    "alt_km": "51 to 54 (cloud base)",
+    "lat": -43.07,
+    "instrument": "Akatsuki radio occultation 2020-07-22 ingress, X band",
+    "tag": "V",
+    "src": "Banerjee et al. 2026 arXiv:2601.08507"
+   }
+  ],
+  "deep_h2o": [
+   {
+    "year": "2006 to 2011 (full VIRTIS-H archive, span not confirmed)",
+    "ppm": 27,
+    "err": 3.5,
+    "alt_km": "30 to 40",
+    "lat": "not separated",
+    "instrument": "VIRTIS-H",
+    "tag": "S",
+    "src": "Evdokimova et al. 2025 preprint Table 1 citing Marcq et al. 2023 Icarus 405:115714"
+   },
+   {
+    "year": "2006.3 to 2014.9 aggregate",
+    "ppm": 27.1,
+    "err": 1.1,
+    "alt_km": "10 to 16",
+    "lat": "60S to 70N, no latitude dependence",
+    "instrument": "SPICAV IR 1.10/1.18 um (Voigt model; 26.9 MT_CKD, 23.6 super-Lorentzian)",
+    "tag": "V",
+    "src": "Evdokimova et al. 2025, doi:10.20944/preprints202505.0965.v1"
+   }
+  ],
+  "radio": [
+   {
+    "date": "2012-01",
+    "freq_ghz": 15.0,
+    "quantity": "disk Tb K (VLA)",
+    "value": "554 +/- 4.7",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 17.5,
+    "quantity": "disk Tb K (VLA)",
+    "value": "528 +/- 5.8",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 22.4,
+    "quantity": "disk Tb K (VLA)",
+    "value": "496 +/- 5.8",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 25.8,
+    "quantity": "disk Tb K (VLA)",
+    "value": "477 +/- 5.5",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 28.3,
+    "quantity": "disk Tb K (VLA)",
+    "value": "463 +/- 13",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 36.6,
+    "quantity": "disk Tb K (VLA)",
+    "value": "436 +/- 13",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 43.4,
+    "quantity": "disk Tb K (VLA)",
+    "value": "405 +/- 12",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012-01",
+    "freq_ghz": 48.0,
+    "quantity": "disk Tb K (VLA)",
+    "value": "404 +/- 19",
+    "src": "Perley and Butler 2013 via Dahal et al. 2023 Table 2"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 11.1,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "578.3 +/- 14.4",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 12.9,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "568.2 +/- 4.7",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 16.7,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "546.6 +/- 5.7",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 17.0,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "533.1 +/- 9.5",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 18.7,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "526.7 +/- 10.9",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2012 to 2018",
+    "freq_ghz": 19.0,
+    "quantity": "disk Tb K (QUIJOTE)",
+    "value": "518.0 +/- 11.5",
+    "src": "Rubino-Martin et al. 2023 Table 25"
+   },
+   {
+    "date": "2013-10-19/2013-10-31/2013-11-12",
+    "freq_ghz": "98 to 115",
+    "quantity": "CARMA images, brightness variation",
+    "value": "20 to 30 K",
+    "src": "Akins et al. EPSC-DPS2019-95"
+   },
+   {
+    "date": "2018-08-25 to 2018-10-11",
+    "freq_ghz": 38.8,
+    "quantity": "disk Tb K (CLASS)",
+    "value": "432.3 +/- 2.8",
+    "src": "Dahal et al. 2021 arXiv:2010.12739"
+   },
+   {
+    "date": "2018-08-25 to 2018-10-11",
+    "freq_ghz": 93.7,
+    "quantity": "disk Tb K (CLASS)",
+    "value": "355.6 +/- 1.3",
+    "src": "Dahal et al. 2021"
+   },
+   {
+    "date": "2021-11-13 to 2022-02-24",
+    "freq_ghz": 147.9,
+    "quantity": "disk Tb K (CLASS)",
+    "value": "317.9 +/- 1.7",
+    "src": "Dahal et al. 2023 arXiv:2304.07367"
+   },
+   {
+    "date": "2021-11-13 to 2022-02-24",
+    "freq_ghz": 217.5,
+    "quantity": "disk Tb K (CLASS)",
+    "value": "294.7 +/- 1.9",
+    "src": "Dahal et al. 2023"
+   },
+   {
+    "date": "model fit to CLASS plus VLA",
+    "freq_ghz": "15 to 218",
+    "quantity": "absorber scaling vs VeRa-based reference (SO2 50 ppm low lat to 150 ppm poles)",
+    "value": "x0.7 SO2, H2SO4 vapor and aerosol, T +7 K, cutoff 55 km; non-unique",
+    "src": "Dahal et al. 2023"
+   },
+   {
+    "date": "2020-07-22",
+    "freq_ghz": 8.4,
+    "quantity": "H2SO4 vapor peak (Akatsuki RO)",
+    "value": "more than 15 ppm at about 42.5 km, lat about -43",
+    "src": "Banerjee et al. 2026"
+   },
+   {
+    "date": "1973 (pre-2011, only one found)",
+    "freq_ghz": 22.235,
+    "quantity": "H2O mixing ratio upper limit",
+    "value": "2e-3",
+    "src": "search snippet, 'Venus: New Microwave Measurements Show No Atmospheric Water Vapor'"
+   }
+  ],
+  "archives": [
+   {
+    "name": "ESA PSA Venus Express VIRTIS",
+    "url": "https://archives.esac.esa.int/psa/ftp/VENUS-EXPRESS/VIRTIS/",
+    "dates": "2005-11-09 to 2014-10-07; H channel cold through 2011-06-05, last H cubes 2011-06-21; M-IR warm after 2008; no MTP077 to MTP087",
+    "access": "public, no login, PDS3 QUB/CAL/GEO",
+    "notes": "23 H nominal (VT) cubes in 2011; night-side status not checked"
+   },
+   {
+    "name": "ESA PSA Venus Express VeRa",
+    "url": "https://archives.esac.esa.int/psa/ftp/VENUS-EXPRESS/VRA/",
+    "dates": "NMP, EXT1, EXT2, EXT3 datasets seen; no EXT4 folders seen",
+    "access": "public, PDS3",
+    "notes": "per-occultation datasets"
+   },
+   {
+    "name": "ESA PSA Venus Express SPICAV IR",
+    "url": "https://archives.esac.esa.int/psa/ftp/VENUS-EXPRESS/SPICAV/",
+    "dates": "IR EDR seen for 2007-09-21 to 2008-04-05 and 2009-05-02 to 2009-12-12",
+    "access": "public",
+    "notes": "Evdokimova 2025 used 2006 to 2014 team data"
+   },
+   {
+    "name": "JAXA DARTS Akatsuki IR2",
+    "url": "https://darts.isas.jaxa.jp/missions/akatsuki/ir2_en.html",
+    "dates": "Venus frames Dec 2015 to Dec 2016; 2.26 um about 559 and 2.32 um about 552 frames Jan to Nov 2016",
+    "access": "public, no login stated; FITS (L1b, L2b, geometry), NetCDF (L3)",
+    "notes": "DOIs vco-00008, 00009, 00010, 00018, 00020"
+   },
+   {
+    "name": "PDS Atmospheres node Akatsuki IR2 mirror",
+    "url": "https://atmos.nmsu.edu/PDS/data/vcoir2_1001/",
+    "dates": "2010-05-21 to 2016-12-09",
+    "access": "public",
+    "notes": "index at index/index.tab"
+   },
+   {
+    "name": "NASA IRTF archive at IRSA",
+    "url": "https://irsa.ipac.caltech.edu/Missions/irtf.html",
+    "dates": "SpeX from Aug 2016, iSHELL from Feb 2017; Venus programs 2017 to 2025",
+    "access": "public after 18 months (12 months from 2025A); TAP caom.observation_irtf",
+    "notes": "includes Marcq 2019-01 and 2020-07/08 iSHELL raw data, Young 2025-02 iSHELL; mode and night side not checked"
+   },
+   {
+    "name": "NRAO archive (VLA)",
+    "url": "https://data.nrao.edu/archive-service/restapi_get_paged_exec_blocks?target_name=Venus&telescope=VLA&rows=700",
+    "dates": "VLA Venus blocks 2011-03 to 2025-03",
+    "access": "public visibilities (measurement sets / SDM)",
+    "notes": "21A-260 Akins X/Ku/K/Ka Aug to Sep 2021; TCAL0004/0005 multi-band Dec 2011 to Mar 2025; no results publication found for 21A-260"
+   },
+   {
+    "name": "ALMA science archive",
+    "url": "https://almascience.eso.org/tap",
+    "dates": "Venus Band 3/4 science: 2016-03-03 and 2016-03-13 (2015.1.01531.S); 2022-12-31 to 2023-03-03 (2022.1.01080.S)",
+    "access": "public",
+    "notes": "Venus also a Band 3 flux calibrator in 2013 to 2014; no Band 1 data"
+   },
+   {
+    "name": "CARMA data archive",
+    "url": "not checked",
+    "dates": "2013-10-19, 2013-10-31, 2013-11-12",
+    "access": "AK19 says datasets were retrieved from the archive",
+    "notes": "98 to 115 GHz"
+   }
+  ]
+ },
+ "vla_validation": "so2_budget/vla_so2_validation.json (Perley and Butler VLA Tb, epoch not confirmed, not dated, not used for 16B)",
+ "scores": {
+  "16A": "not testable: no 2011+ below-cloud H2O epoch at 30 to 45 km",
+  "16B": "not testable: only pair 2010.91 (126+/-32) to 2019.01 (160+/-8) has dln 0.24, but the 2010.91 error (0.25 in ln) exceeds half the change (0.12)",
+  "16C": "r = 0.78 (UVI 2019) or 0.90 (TEXES 2019), n = 4, p = 0.22 or 0.10: not significant, no result",
+  "16D": "no viable solid; elemental sulfur from SO2 + 2CO and Claus sulfur open; others excluded"
+ }
+}
