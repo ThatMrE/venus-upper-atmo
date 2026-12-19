@@ -883,7 +883,12 @@ Post hoc reading (not registered):
   systematics cut by more than 10 times. Reaching the 1 to 80 ppb that the dye route needs (Amendment 21) is out of
   reach for ground-based A-band spectroscopy at any realistic exposure (the photon need scales as 1/f^2: millions of
   times more data for 1 ppb). Only an in-situ measurement in the cloud (probe) can test that level.
-- Archives not used here: UVES raw frames (needs a pipeline reduction) and CFHT ESPaDOnS (CADC timed out). UVES
-  holds about 9,500 s of red-arm Venus exposures (2007; whether they cover 762 nm is not checked), about 60 times
-  the ESPRESSO time. Noise-limited, that would give roughly 2 sigma = 0.7 ppm at lower resolution: near the 1983
-  limit, still about 10 to 700 times above the dye range, and only if the telluric residuals are cut over 10 times.
+- Archives not used here: UVES raw frames (needs a pipeline reduction) and CFHT ESPaDOnS (CADC timed out).
+- UVES coverage check (2026-12-19, headers only, no spectra opened). Correction: an earlier version of this note
+  said UVES holds about 9,500 s covering the band, 60 times the ESPRESSO time. That was wrong. Almost all of that
+  time is nightside frames (1,200 s each, 079.C-0344(B)) with cross-disperser CD#3 centred at 580 nm behind a 700 nm
+  short-pass filter, which covers about 476 to 684 nm, not 762 nm. Only the CD#4 frames centred at 860 nm (OG590
+  filter, about 660 to 1060 nm) cover the A band: 42 frames in 2007 (079.C-0344(A), 21 s in all, 0.3 arcsec slit)
+  and 51 frames in 2018 (2101.C-5020(A), 52 s in all, 0.5 arcsec slit). That is about 73 s at R of about 80,000 to
+  110,000, less light and lower resolution than the 17 ESPRESSO spectra. UVES cannot improve on Amendment 22, so no
+  UVES analysis is registered.
