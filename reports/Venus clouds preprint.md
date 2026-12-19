@@ -6,18 +6,17 @@ Version 1, December 2026. Not peer reviewed.
 
 ## Key Points
 
-- Rerun on their own public data, the claimed signs of phosphine and glycine in and above Venus's clouds do not hold up as detections
-- A test fixed in public before any data were downloaded finds no phosphine line in 692 telescope spectra from 2017 to 2025
-- The claims failed because significance was measured against ideal noise, while the real baseline noise is correlated and far larger
-- Five chemistry leads remain, each labelled as a registered test or a post hoc lead: a phosphorus ion, a mass-47 ion, inlet-made mass-78 material, aldol-product UV bands and elemental sulfur as an SO2 store
+- I reran the claimed signs of phosphine and glycine at Venus on their own public data. None holds up as a detection
+- A test that I published before I downloaded any data finds no phosphine in 692 telescope spectra from 2017 to 2025
+- Five chemical patterns are worth a closer look. None is a sign of life, and each has a cheap laboratory test
 
 ## Abstract
 
-Several molecules reported in or above Venus's clouds were read as possible signs of life: phosphine at 267 GHz, phosphine at mass 34 in the 1978 Pioneer Venus mass spectra, and glycine at 261.879 GHz. I reran each claim that I could test on its own public data. I also ran a pre-registered test on all 692 public JCMT phosphine spectra from 2017 to 2025. None of the claims survives as a detection. The in-cloud mass-34 counts fit hydrogen sulfide as well as phosphine. The ALMA phosphine feature is no larger than features the baseline method makes at line-free positions. No JCMT campaign shows a line, and the cleanest one, 2023, excludes a disc-wide line deeper than about 8e-5 of the continuum. The glycine line is not in the data. The claims share one failure: significance was measured against Gaussian noise, but the real noise is correlated and much larger. Three anomalies remain: SO2 vanishing through the clouds, an unidentified ultraviolet absorber, and large particles of unknown composition. Ordinary chemistry can plausibly explain them, and nothing in the data requires biology. The reruns also turned up five chemistry leads that may be new: a phosphorus ion in the 1978 mass spectra that behaves like free atoms, a mass-47 ion below the clouds that may be sulfur organics, mass-78 material made from cloud material in the hot inlet, aldol-product bands that fit the ultraviolet absorber, and elemental sulfur as the only water-free SO2 store left open. My infrared attempts to measure deep SO2 after 2010 failed their own validation.
+Three reports raised the idea of life in Venus's clouds: phosphine gas seen by radio telescopes, phosphine in the 1978 Pioneer Venus mass spectra, and the amino acid glycine. I reran each claim on its own public data. I also ran a test on all 692 public phosphine spectra from the JCMT telescope (2017 to 2025), with every choice fixed in public before I downloaded the data. None of the claims survives. The mass-spectrometer counts fit hydrogen sulfide as well as phosphine. The phosphine feature in the ALMA telescope data is no larger than the false features that the same method makes where no gas can be. No JCMT campaign shows a line. The glycine line is not in the data. The claims share one error: they measured significance against ideal noise, but the real noise is larger and has structure. Three puzzles remain: sulfur dioxide (SO2) disappears inside the clouds, something unknown absorbs ultraviolet light, and the clouds hold large particles of unknown makeup. Ordinary chemistry can plausibly explain all three. The reruns also turned up five chemical patterns that may be new: a phosphorus ion that behaves like free phosphorus atoms, a possible sulfur-organic signal below the clouds, material that the probe's hot inlet made from cloud droplets, acid-made organic dyes that match the ultraviolet absorber, and elemental sulfur as the only open way to store SO2 without water. My attempts to measure SO2 below the clouds after 2010 failed their own checks.
 
 ## Plain Language Summary
 
-In 2020 astronomers reported phosphine above the clouds of Venus. On Earth this gas is linked to life. Other teams then reported phosphine inside the clouds and the amino acid glycine above them. These reports raised the idea that microbes might live in the clouds. Most of the data behind the reports are public. I downloaded them and repeated each analysis. I also ran each method at places in the same data where no molecule can be, to see how often it finds a "signal" in pure noise. The methods often did. None of the claimed molecules stood out from those false signals. A test of all public telescope data from 2017 to 2025, which I wrote and published before I looked at the data, also found no phosphine. Venus's clouds still hold real puzzles, such as an unknown substance that absorbs ultraviolet light. Ordinary chemistry can plausibly explain them, and laboratory tests on Earth are the cheapest way to find out. The reruns also found five chemical patterns worth a closer look. None is a sign of life, but some may be chemistry no one has reported at Venus.
+In 2020 astronomers reported phosphine above the clouds of Venus. On Earth this gas is linked to life. Other teams then reported phosphine inside the clouds and the amino acid glycine above them. Most of the data behind these reports are public. I downloaded them and repeated each analysis. I also ran each method at places in the same data where no molecule can be, to see how often it finds a "signal" in pure noise. It often did. None of the claimed molecules stood out from those false signals. Venus's clouds still hold real puzzles, such as an unknown substance that absorbs ultraviolet light. Ordinary chemistry can plausibly explain them. The reruns also found five chemical patterns worth a closer look, and laboratory tests on Earth are the cheapest way to check them.
 
 ## Keywords
 
@@ -27,193 +26,186 @@ Venus, clouds, phosphine, biosignatures, reanalysis, pre-registration
 
 In 2020 a team reported phosphine in Venus's atmosphere and suggested that life in the clouds might make it ([Greaves et al. 2020](https://arxiv.org/pdf/2009.06593)). A reanalysis of the 1978 Pioneer Venus mass spectra then reported phosphine inside the clouds ([Mogul et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8244101)). A preprint reported glycine above the clouds ([Manna, Pal and Hazra 2020](https://arxiv.org/abs/2010.06211)). Independent teams found no phosphine ([Snellen et al. 2020](https://arxiv.org/abs/2010.09761), [Villanueva et al. 2021](https://arxiv.org/pdf/2010.14305), [Cordiner et al. 2022](https://web3.arxiv.org/pdf/2210.13519)). The discovery team answered each objection, and the dispute is now six years old ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)).
 
-Most of the raw data behind these claims are public, but the debate has mostly traded new observations, not reruns of the old ones. I asked a narrower question: when I rerun each claim on its own data, with significance measured against the real noise, does it survive?
+Most of the raw data behind these claims are public, but the debate has mostly added new observations instead of rerunning the old ones. I asked a narrow question: if I rerun each claim on its own data, and measure significance against the real noise, does it survive?
 
-The layer that matters is 48 to 60 km. There, pressure and temperature are close to Earth's surface. Almost no open dataset measures composition inside it. Remote data see the cloud tops and above, or the gas below the clouds. The one in-situ dataset with composition is the 1978 Pioneer Venus Large Probe mass spectrometer (Appendix A).
+The layer that matters is 48 to 60 km. There, pressure and temperature are close to those at Earth's surface. Almost no public dataset measures what the air contains inside that layer. Telescopes and orbiters see the cloud tops and above, or the gas below the clouds. The only direct sample is the mass spectrometer on the 1978 Pioneer Venus probe (Appendix A).
 
 ## 2. Data
 
-I analysed 12 public datasets (Appendix A lists all of them with access details):
+I analysed 12 public datasets. Appendix A gives access details for each.
 
-- the Pioneer Venus Large Probe mass-spectrometer count table, 1978
-- 692 reduced JCMT spectra at 266.94 GHz, 2017 to 2025
-- the ALMA 2019 phosphine cube and its raw visibilities
-- the ALMA compact-array cubes used for the glycine claim
-- 960 MESSENGER ultraviolet and visible spectra from the 2007 flyby
-- 46 Venus Express SPICAV ultraviolet files
-- 72 SOIR solar occultations
-- Venus Express radio occultations (5 open-loop and 241 closed-loop passes)
-- 14 Akatsuki 283/365 nm image pairs
-- 99 Akatsuki radio occultation profiles
-- IRTF iSHELL frames of Venus and a standard star from 2019-01-03
-- Venus Express VIRTIS-H night-side cubes: 23 from January to June 2011 and 1,093 from 2006 to 2007 (219,057 spectra used)
+- the Pioneer Venus probe mass-spectrometer counts, 1978
+- 692 JCMT radio spectra near the phosphine line, 2017 to 2025
+- the 2019 ALMA phosphine data, both the processed image cube and the raw data
+- the ALMA data used for the glycine claim
+- 960 ultraviolet and visible spectra from the MESSENGER flyby, 2007
+- 46 ultraviolet files and 72 sunlight-through-the-atmosphere scans from Venus Express
+- Venus Express radio signals that passed through the atmosphere (246 passes)
+- 14 pairs of ultraviolet images and 99 radio profiles from the Akatsuki orbiter
+- infrared spectra of Venus's night side from the iSHELL instrument on the NASA Infrared Telescope Facility, 2019
+- infrared spectra of Venus's night side from the VIRTIS-H instrument on Venus Express, 2006, 2007 and 2011
 
 ## 3. Methods
 
 Two rules apply to every test.
 
-1. **Measure significance against the data, not against a formula.** For each spectral claim I applied the same method at positions where no line is expected. The share of line-free positions that look as strong as the claimed line is the false-alarm rate.
-2. **Check that the method can find a real line.** I injected synthetic lines of known depth and measured how much of each the method recovered.
+1. **Measure significance against the data, not against a formula.** For each claimed line, I applied the same method at places in the same spectrum where no line can be. The share of those places that look as strong as the claim is the false-alarm rate.
+2. **Check that the method can find a real line.** I added fake lines of known depth to the data and measured how much of each one the method recovered.
 
-For the JCMT data I went one step further. "Pre-registered" means I fixed every analysis choice in public before I looked at the data. I wrote and committed the full test before I downloaded any spectra. I also hid the velocities near the phosphine line until I froze the code. Appendix B.10 lists the 5 places where I had to change the plan, and why.
-
-Appendix B gives the method for each dataset in full, with its limits and the scripts behind it.
+Where I could, I also "registered" the test: I committed the method and the rule for pass or fail to a public repository before I ran it. For the JCMT test I did this before I downloaded any spectra. Results found after looking at the data are labelled "post hoc". They are leads for a new test, not results. Appendix B gives each method in full, with its limits and scripts.
 
 ## 4. Results
 
-Table 1 lists each test and its result. The sections below give the main numbers. An interactive version of the main comparisons lets readers step through each claim against its line-free control (Open Research).
+Table 1 lists each test and its result. An interactive version lets readers step through each claim beside its no-line control (Open Research).
 
 **Table 1. Tests on public data.**
 
 | Question | Data | Result | Verdict |
 |---|---|---|---|
-| Phosphine inside the clouds? | Pioneer Venus mass spectrometer, 1978 | Hydrogen sulfide fits as well. The phosphine share is anywhere from 1% to 85% | Phosphine not required |
-| Phosphine above the clouds? | ALMA 2019 | The baseline method makes naive "3σ" features in 30% to 80% of line-free spectra | Not detected |
-| Phosphine in JCMT data? | 692 spectra, 2017 to 2025, pre-registered | No campaign passes p ≤ 0.01 | Not detected. Broad wings untested |
-| Glycine? | ALMA compact array, 2019 | Signal-to-noise −0.2 to −3.4 against a claimed 16.7 | Not supported |
-| OSSO as the UV absorber? | ALMA, MESSENGER | Fits only if its band sits near 316 nm, and then needs about 250 times the photochemical column | Unlikely |
-| Ferric chloride as the UV absorber? | MESSENGER with laboratory spectra | Best fit of any candidate, but needs about 10 M chloride | Best match, chemically doubtful |
-| Aldol products as the UV absorber? | MESSENGER with lab band positions, registered | Fits as well as ferric chloride plus SO2 (rms 0.0335 to 0.0337 against 0.0305) | Open candidate, needs lab band strengths |
-| Organics in the upper haze? | SOIR | No C-H band. Organics below about 1% of droplet volume | None found |
-| Acid vapor below the clouds? | Venus Express radio occultations | 0 to 5 ppm in 2007, rising about threefold at the north pole by 2009 to 2012 | Ordinary chemistry, variable background |
-| Deep SO2 and water below the clouds since 2011? | IRTF iSHELL 2019, VIRTIS-H 2006 to 2011, registered | Three iSHELL models failed to recover a published value. The VIRTIS-H null test was undefined | No new deep value. Radio route still open |
+| Phosphine inside the clouds? | Pioneer Venus mass spectrometer, 1978 | Hydrogen sulfide fits as well. The phosphine share could be anything from 1% to 85% | Phosphine not needed |
+| Phosphine above the clouds? | ALMA, 2019 | The method makes false "three-sigma" features in 30% to 80% of spectra with no line | Not detected |
+| Phosphine in JCMT data? | 692 spectra, 2017 to 2025, registered | No campaign passes the rule | Not detected. Broad line wings not tested |
+| Glycine? | ALMA, 2019 | Signal 0.2 to 3.4 times the noise, in the wrong direction, against a claimed 16.7 | Not supported |
+| A sulfur-oxygen molecule (OSSO) as the ultraviolet absorber? | ALMA, MESSENGER | Fits only if its band sits near 316 nm, and then needs about 250 times the amount that chemistry predicts | Unlikely |
+| Iron chloride as the ultraviolet absorber? | MESSENGER with lab spectra | Fits well, but needs far more chloride and iron than the clouds can supply | Chemically doubtful |
+| Acid-made organic dyes as the ultraviolet absorber? | MESSENGER with lab band positions, registered | Fit as well as iron chloride plus SO2 | Open, needs lab band strengths |
+| Organics in the upper haze? | Venus Express sunlight scans | No carbon-hydrogen band. Organics below about 1% of droplet volume | None found |
+| Acid vapour below the clouds? | Venus Express radio | 0 to 5 parts per million (ppm) in 2007, about three times more at the north pole by 2009 to 2012 | Ordinary chemistry, changing background |
+| SO2 and water below the clouds after 2010? | iSHELL 2019, VIRTIS-H 2006 to 2011, registered | Both infrared methods failed their own checks | No new value |
 
 ### 4.1 Phosphine in the Pioneer Venus mass spectra
 
-The claim rests on 19 counts at mass 34 at 51.3 km. Phosphine and hydrogen sulfide differ there by 0.00966 amu. Separating them needs a resolving power of about 3,400 to 3,500, but the instrument reached only about 500 to 900. I fitted the 14 mass channels between 30.973 and 37.968 amu jointly, with peak widths measured from the instrument's own calibration lines. Hydrogen sulfide alone fits as well as any mixture (Figure 1). The scan matches the 1978 printout, and a background model over the whole descent shows that the small mass-34 excess is not an instrument effect.
+The in-cloud claim rests on 19 counts at mass 34, at 51.3 km. Phosphine and hydrogen sulfide both weigh about 34 mass units. They differ by 0.01, and the instrument could not tell them apart: that needs 4 to 7 times the resolution it had. I fitted the 14 neighbouring mass channels together, with peak shapes measured from the instrument's own calibration gases. Hydrogen sulfide alone fits as well as any mixture (Figure 1). The small excess at mass 34 is real, not an instrument effect.
 
-The channel at the P+ position (30.973 amu) is more interesting. It holds a real phosphorus ion that follows the outside gas. Below the clouds it behaves like a fragment of a larger molecule. In the clouds it is too strong to be a phosphine fragment: 0.74 P+ per mass-34 count, against at most 0.49. At low ionizing energy, the mass-34 counts also fall instead of rising, as a phosphine parent ion must. I could not identify this ion (Section 5.1).
+The channel at mass 31, where a phosphorus ion lands, is more interesting. It holds a real phosphorus ion that rises and falls with the air entering the instrument. In the clouds it is too strong to be a piece of phosphine: 0.74 phosphorus ions per mass-34 count, against at most 0.49. Section 5.1 gives my reading of it.
 
-![Figure 1. Pioneer Venus mass spectrometer at 51.3 km: the counts against single-gas fits, the posterior phosphine share, and fitted counts against altitude.](lnms_deconvolution.png)
+![Figure 1. Pioneer Venus mass spectrometer at 51.3 km: the counts against single-gas fits, the likely phosphine share, and fitted counts against altitude.](lnms_deconvolution.png)
 
 ### 4.2 Phosphine above the clouds: ALMA and JCMT
 
-The ALMA claim used a high-order polynomial to remove the baseline ripple. I applied the same method at line-free positions in the same cube. Its naive signal-to-noise scattered by 3 to 12 with no line present, not by 1. Features of "3σ" appeared in 30% to 80% of line-free spectra (Figure 2). The archive cube also shows only about 15% of a disc-wide line, so depths read from it understate a real line about 6.6 times. The phosphine position stands out only if the sign of the line is chosen in advance.
+The ALMA claim removed a wavy baseline from the spectrum with a high-order curve. I used the same method at places with no line. The apparent signal-to-noise varied 3 to 12 times more than it should, and false "three-sigma" features appeared in 30% to 80% of spectra (Figure 2). The processed image cube also shows only about 15% of a real planet-wide line, so any amount read from it is about 6.6 times too low. The phosphine position stands out only if you choose in advance whether the line points up or down.
 
-![Figure 2. ALMA injection and recovery: the whole-disc spectrum with two baselines, the spread of the naive signal-to-noise at line-free positions, and the recovered fraction of injected lines.](alma_injection_recovery.png)
+![Figure 2. ALMA test: the whole-planet spectrum with two baselines, the spread of apparent signal-to-noise where there is no line, and how much of an added fake line the method recovers.](alma_injection_recovery.png)
 
-The JCMT test covered all 5 public campaigns (Figure 3). No campaign reached the pre-registered threshold of p ≤ 0.01. The one-sided p-values were 1.00 (2017), 0.09 (2020), 0.45 (2022), 0.55 (2023) and 0.24 (2025). The 2022 and 2025 spectra show dips at the phosphine position, but line-free positions in the same spectra show dips just as large. The 2023 campaign was the most sensitive. It would have detected a disc-wide line deeper than about 8e-5 of the continuum.
+The JCMT test covered all 5 public campaigns (Figure 3). The registered rule needed a chance probability of 1% or less. No campaign came close: 100% (2017), 9% (2020), 45% (2022), 55% (2023) and 24% (2025). The 2022 and 2025 spectra show dips at the phosphine position, but places with no line show dips just as large. The 2023 campaign would have detected a planet-wide line deeper than 0.008% of the signal. A side finding: the velocity recorded in the JCMT files is wrong by up to 47 km/s, enough to move a line out of any search window.
 
-A practical finding came out of this test. The JCMT reduced files carry a primary velocity keyword that is wrong by up to 47 km/s. That is enough to move a line out of any search window.
-
-![Figure 3. Pre-registered JCMT phosphine test: the residual at the phosphine position, and the same statistic at line-free positions, for each campaign.](jcmt_preregistered_test.png)
+![Figure 3. Registered JCMT phosphine test: the signal at the phosphine position, and the same measure at places with no line, for each campaign.](jcmt_preregistered_test.png)
 
 ### 4.3 Glycine
 
-The glycine claim reported a line at 261.879 GHz with a signal-to-noise of 16.7. In the same ALMA compact-array data, I measured −0.2 to −3.4. The claimed line sits 1 km/s from the sulfur oxide line that the observation targeted. At line-free positions, the same method gives "3σ" features 11% to 31% of the time.
+The glycine claim reported a line with a signal 16.7 times the noise. In the same data I measured 0.2 to 3.4 times the noise, in the wrong direction. The claimed line sits next to a sulfur oxide line that the observation targeted. At places with no line, the same method gives false "three-sigma" features 11% to 31% of the time.
 
 ### 4.4 The ultraviolet absorber
 
-Something at the cloud tops absorbs ultraviolet light, and no one knows what it is. I fitted MESSENGER spectra with a layered cloud model. The model places the absorber in the upper cloud, at or just below the cloud tops.
+Something at the cloud tops absorbs ultraviolet light, and no one knows what it is. I fitted MESSENGER spectra with a layered cloud model. It places the absorber at or just below the cloud tops.
 
-- **Ferric sulfate alone** does not fit. It absorbs too far into the ultraviolet.
-- **Ferric chloride** fits well with SO2 (Figure 4). But the form that fits needs about 10 M chloride, and published chemistry says chloride leaves cloud acid as HCl within weeks to months ([Egan, James and Plane 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12376184/)). It also needs at least about 1e16 Fe per cm2, while no supply route I found gives more than about 1e14.
-- **OSSO** fits moderately well only if its cis band sits near 316 nm, and even then it needs about 250 times the photochemical column. I recalculated its spectrum at cloud temperature, and temperature barely changes the bands.
-- **Aldol products in acid** fit as well as ferric chloride plus SO2, with no supply problem that I know of (Section 5.4).
+- **Iron sulfate alone** does not fit. It absorbs too far into the ultraviolet.
+- **Iron chloride** fits well with SO2 (Figure 4). But it needs about 10 moles of chloride per litre of droplet, and chloride leaves acid droplets as hydrogen chloride gas within weeks to months ([Egan, James and Plane 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12376184/)). It also needs about 100 times more iron than any supply route I found.
+- **OSSO** fits only if its band sits near 316 nm, and even then it needs about 250 times the predicted amount. Cloud temperatures barely change its spectrum.
+- **Organic dyes made in acid** fit as well as iron chloride plus SO2, with no known supply problem (Section 5.4).
 
-![Figure 4. The ultraviolet absorber against MESSENGER: ferric chloride, ferric sulfate, OSSO and the retrieved absorber fitted to the contrast spectrum under two cloud approximations.](fecl3_uv_test.png)
+![Figure 4. The ultraviolet absorber against MESSENGER: iron chloride, iron sulfate, OSSO and the absorber shape the data ask for, under two cloud models.](fecl3_uv_test.png)
 
-So the limit on identifying the absorber is laboratory data under cloud conditions, not more spectra of Venus.
+So what limits us is laboratory data under cloud conditions, not more spectra of Venus.
 
 ### 4.5 Background chemistry
 
-Two results set the abiotic background. SOIR shows no organic C-H band in the upper haze, which limits organics to below about 1% of droplet volume. Radio occultations show that acid vapor below the clouds changes by a factor of 2 to 3 between places and years. The polar cloud base is also 20 to 30 K colder than the standard model. A single descent through the clouds therefore cannot tell an anomaly from ordinary variation.
+Two results set the non-living background. Sunlight scans of the upper haze show no carbon-hydrogen band, which limits organics to below about 1% of droplet volume. Radio signals show that acid vapour below the clouds changes 2 to 3 times between places and years, and that the polar cloud base is 20 to 30 degrees colder than the standard model. A single probe descent therefore cannot tell an anomaly from normal variation.
 
-### 4.6 Deep SO2 and water below the clouds
+### 4.6 SO2 and water below the clouds
 
-To test explanations of the SO2 drop, I tried to measure SO2 and water at 30 to 45 km for years after 2010 (Appendix B.11). Each route had a decision rule fixed before I ran it. Neither infrared route passed its own check. My iSHELL models could not recover the published 160 ppm SO2 from the same night's data, and two of the three sent SO2 to zero. The VIRTIS-H band ratios failed their year-to-year null test. A radio model does fit published VLA disc temperatures (deep SO2 85 to 140 ppm), but the archive data from 2011 on are not yet downloaded. So this work adds no new deep SO2 or water value (Figure 5).
+To test explanations for the SO2 loss (Appendix B.12), I tried to measure SO2 and water at 30 to 45 km for years after 2010 (Appendix B.11). Each attempt had a registered pass rule. My iSHELL models could not recover the published 160 ppm of SO2 from the same night's data. Two of the three put SO2 at zero (Figure 5). The VIRTIS-H method failed its first check: 2006 and 2007 had to agree, and they did not. A radio model does fit published disc temperatures from the Very Large Array (85 to 140 ppm of SO2), but I have not yet downloaded the archive data after 2010. So this work adds no new value below the clouds.
 
-![Figure 5. iSHELL validation night, 2019-01-03, for the three forward models. Left: the scattered-light term against its registered limit. Middle and right: fitted SO2 and CO against the published values and their registered pass bands. Triangles show CO when the CO2 far-wing strength changes within its error range. Amendment 17 failed the scattered-light test, so its SO2 fit was not used.](fig05_ishell_validation.png)
+![Figure 5. iSHELL test night, 2019-01-03, for the three models. Left: stray light against its registered limit. Middle and right: fitted SO2 and carbon monoxide against the published values and their pass bands. Triangles show carbon monoxide when the assumed CO2 absorption changes within its error. The first model failed the stray-light test, so its SO2 fit was not used.](fig05_ishell_validation.png)
 
 ## 5. Chemistry that might be new
 
-None of the five signatures below is a detection, and none needs biology. Each is a measured pattern that no published explanation fits well, or that points to a substance not yet reported at Venus. I label each one. **Registered** means the test and its decision rule were committed before I ran it. **Post hoc** means I found the pattern after looking, so it is a lead for a new test, not a result. Table 2 lists all five with the cheapest test that would settle each.
+None of the five patterns below is a detection, and none needs biology. Each is something that no published explanation fits well, or that points to a substance not yet reported at Venus. Table 2 gives the status of each and the cheapest test that would settle it.
 
 **Table 2. Chemistry leads.**
 
 | Lead | Data | Status | What would settle it |
 |---|---|---|---|
-| Phosphorus ion that acts as a parent ion in the clouds | Pioneer Venus mass spectrometer, 1978 | Post hoc | Electron-impact scans of P atoms, P4 and phosphorus-bearing aerosol on a hot-filament source |
-| Mass-47 ion below the clouds, possibly sulfur organics | Pioneer Venus mass spectrometer, 1978 | Post hoc | SO+/SO2+ for pure SO2 at 70, 30 and 22 eV on a replica ion source |
-| Mass-78 material made in the hot inlet | Pioneer Venus mass spectrometer, 1978 | Registered (not benzene); pyrolysis reading post hoc | Heat acid droplets with candidate organics on a copy of the inlet and record masses 77 to 78 |
-| Aldol-product bands as the UV absorber | MESSENGER 2007, lab band positions | Registered (fits, not favoured) | Band strengths of the 365 and 458 nm products in 75 to 96% acid at 250 to 300 K |
-| Elemental sulfur as a water-free SO2 store | Literature criteria | Registered (open) | A measured rate for CO reducing SO2 in acid at 330 to 370 K |
+| A phosphorus ion that behaves like free atoms | Pioneer Venus mass spectrometer | Post hoc | Lab scans of phosphorus compounds on a hot-filament ion source |
+| A mass-47 ion below the clouds, possibly sulfur organics | Pioneer Venus mass spectrometer | Post hoc | One lab ratio for pure SO2 on a copy of the ion source |
+| Material made in the hot inlet | Pioneer Venus mass spectrometer | Registered (not benzene). The reading is post hoc | Heat acid droplets with candidate organics in a copy of the inlet |
+| Acid-made organic dyes as the ultraviolet absorber | MESSENGER, lab band positions | Registered (fits, not preferred) | Lab band strengths in 75 to 96% acid at cloud temperatures |
+| Elemental sulfur as a water-free SO2 store | Published chemistry | Registered (open) | A lab rate for carbon monoxide turning SO2 into sulfur in acid |
 
-### 5.1 A phosphorus ion that acts as a parent ion (post hoc)
+### 5.1 A phosphorus ion that behaves like free atoms (post hoc)
 
-The P+ channel (30.973 amu) holds a real ion. In the cloud scans it rises with the incoming CO2, not with a constant background (Figure 6a, delta logL 12.6). During the 1978 inlet clog it reads near zero, so it is not stored on the filament. Its yield at low ionizing energy then tells parent from fragment. In the cloud, the yield at 22 and 30 eV relative to 70 eV is 1.47 (95% range 0.59 to 3.03) and 1.08 (0.49 to 2.04). That is what free P atoms or P4 give, and above the 0.56 to 0.73 expected from phosphine (Figure 6b). Below the clouds the same ion behaves like a fragment, with 0 counts at 22 eV against 14 expected.
+In the cloud, the phosphorus ion rises with the air entering the instrument, not with a constant background (Figure 6a). While the inlet was blocked in 1978, it read almost zero, so it was not stored inside the instrument. The instrument also ran at lower electron energies, and that separates whole molecules from pieces of them. In the cloud, the ion's yield at low energy is 1.08 to 1.47 times its normal yield (wide error bars). That matches free phosphorus atoms or P4 better than the 0.56 to 0.73 expected from phosphine (Figure 6b). Below the clouds the same ion behaves like a piece of a larger molecule.
 
-The quantity is the second clue. Phosphine would need about 20 ppm, 1,000 to 20,000 times the remote limits. Aerosol phosphorus at the level the Vega landers reported (1 to 5 mg/m3) equals about 1 to 5 ppm of P atoms if the hot filament breaks it up. That is the only candidate I found that matches the amount, the atom-like behaviour and the clog test. The tension: Vega saw no phosphorus above 52 km, and the ion is present from 59.9 km. If this holds, the clouds carry an involatile phosphorus phase that no remote instrument has seen.
+The amount is the second clue. Phosphine would need about 20 ppm, which is 1,000 to 20,000 times the limits from telescopes. Phosphorus in cloud particles, at the level the Vega landers reported (1 to 5 mg per cubic metre), would give about 1 to 5 ppm of atoms if the hot filament broke it up. That is the only candidate I found that fits the amount, the atom-like behaviour and the blocked-inlet test. One problem: Vega saw no phosphorus above 52 km, and the ion is present from 59.9 km. If this holds, the clouds carry solid phosphorus that no telescope has seen.
 
-![Figure 6. The P+ ion in the Pioneer Venus mass spectra. (a) Counts in the in-cloud 70 eV scans against incoming 13CO2+, with a gas-flow model and a constant background. (b) Yield at 30 and 22 eV relative to 70 eV, per CO2, in and below the clouds, against predicted ranges for free P atoms, P4, P2 and PH3. The downward triangle is an upper limit from 0 counts.](fig06_pplus_ion.png)
+![Figure 6. The phosphorus ion. (a) Counts in the cloud against the air entering the instrument, with a flow model and a constant background. (b) Yield at low electron energy relative to normal, in and below the clouds, against the ranges expected for free phosphorus atoms, P4, P2 and phosphine. The downward triangle is an upper limit from zero counts.](fig06_pplus_ion.png)
 
 ### 5.2 A mass-47 ion below the clouds (post hoc)
 
-Below the clouds the 47.000 amu channel holds counts above the CO2 isotopologues. The excess tracks methanol-like (CH3O+), water and H2S channels, not SO2 or CO2. Chloromethane, nitrous acid and formic acid are excluded by their companion ions, and dimethyl sulfide cannot be the only source. If the excess is CH3S+ from sulfur organics, the best mixture is about two thirds methanethiol and one third ethanethiol (Figure 7a). DMSO is at most about 25%, and dimethyl disulfide is excluded.
+Below the clouds, the mass-47 channel holds more counts than carbon dioxide explains. The excess follows water and hydrogen sulfide, not SO2. Chloromethane, nitrous acid and formic acid are ruled out by the other ions they would make. If the excess comes from sulfur organics, the best mix is about two thirds methanethiol and one third ethanethiol (Figure 7a). Dimethyl disulfide is ruled out.
 
-The catch is one lab number. The methanethiol reading needs a companion at m/z 48, and SO+ from SO2 also lands there. The companion exists only if pure SO2 gives SO+/SO2+ below about 0.62 at 70 eV on this ion source (Figure 7b). Published values run from 0.49 to 0.82. So one calibration on a replica source decides whether the deep atmosphere held thiols. A model that fits with no sulfur organics at all is also allowed (share 0 to 80%).
+One lab number decides this. Methanethiol also makes an ion at mass 48, and so does SO2. The methanethiol reading works only if pure SO2 makes fewer than 0.62 mass-48 ions per SO2 ion on this kind of instrument (Figure 7b). Published values run from 0.49 to 0.82. A mix with no sulfur organics at all also fits.
 
-![Figure 7. The mass-47 excess below the clouds. (a) Share of each sulfur organic in the best forced mixture, with 95% ranges. (b) The m/z 48 companion that methanethiol needs, against the assumed SO+/SO2+ ratio for pure SO2. The grey band is the range seen in the clog scans.](fig07_mass47.png)
+![Figure 7. The mass-47 excess below the clouds. (a) Share of each sulfur organic in the best mix, with 95% ranges. (b) The mass-48 signal that methanethiol needs, against the assumed ratio for pure SO2. The grey band is the range seen while the inlet was blocked.](fig07_mass47.png)
 
-### 5.3 Mass-78 material made in the hot inlet (registered test, post hoc reading)
+### 5.3 Material made in the hot inlet (registered test, post hoc reading)
 
-The 1978 mass spectra hold a large signal at mass 78, the mass of benzene. The registered test (Amendment 8) found it is not ambient benzene. Above the clouds there is almost none (78/CO2 6e-6). It appears while the inlet is clogged with cloud material and grows after the inlet clears, from 25.9 km, when the inlet reached about 253 C (Figure 8a). Its fragment pattern matches benzene in only 2 of 5 checks (Figure 8b). Remote data allow no more than about 1.5 to 3 ppb of benzene gas at 60 to 80 km.
+The 1978 spectra hold a large signal at mass 78, the mass of benzene. The registered test found it is not benzene gas from the atmosphere. Above the clouds there is almost none. It appears while cloud material blocks the inlet and grows after the inlet clears, below 25.9 km, once the inlet passed about 253 °C (Figure 8a). Its pattern of fragments matches benzene in only 2 of 5 checks (Figure 8b). Telescopes allow no more than about 1.5 to 3 parts per billion of benzene at 60 to 80 km.
 
-My reading, which is post hoc: heated cloud material made it. Pyrolysis of trapped organics, or desulfonation of an aromatic sulfonic acid, would both do this. The "FeO" signal at mass 72 tracks this transient (Spearman 0.95), not iron. So the inlet was a small chemical reactor, and what it made says something about what the droplets held.
+My reading, which is post hoc: heated cloud material made it, either by baking trapped organics or by releasing a ring compound bound to sulfuric acid. The mass-72 signal once read as iron oxide follows this signal closely, not iron. So the inlet acted as a small chemical reactor, and what it made tells us something about the droplets.
 
-![Figure 8. Mass-78 material in the Pioneer Venus mass spectra. (a) Mass-78 counts per CO2 count above the clouds, while the inlet was clogged, and after it cleared. (b) Fragment ratios observed over the benzene reference pattern. Orange bars fail the registered check.](fig08_mass78.png)
+![Figure 8. Mass-78 material in the Pioneer Venus mass spectra. (a) Mass-78 counts per carbon dioxide count above the clouds, while the inlet was blocked, and after it cleared. (b) Fragment ratios observed, relative to benzene. Orange bars fail the registered check.](fig08_mass78.png)
 
-### 5.4 Aldol products as the ultraviolet absorber (registered)
+### 5.4 Acid-made organic dyes as the ultraviolet absorber (registered)
 
-Aldehydes in concentrated sulfuric acid condense into coloured oligomers, the "red oil" of industrial acid. I fitted MESSENGER spectra with bands at positions measured in the lab: 270, 365 and 458 nm, with and without 388 nm. Both sets met the registered fit limit (rms 0.0337 and 0.0335), as good as ferric chloride plus SO2 (0.0305) but not better (Figure 9a). Two other sets did not fit: an older published set (255, 341 and 430 nm) and the 365 and 458 nm bands alone. The fitted 458/365 ratio, 0.023 to 0.027, is below the 0.042 that droplet measurements allow, which points to a young mixture rich in the 365 nm product (Figure 9b).
+Small aldehydes in strong sulfuric acid join into coloured chains, the "red oil" known from industrial acid. I fitted MESSENGER spectra with bands at positions measured in the lab (270, 365 and 458 nm). These fit as well as iron chloride plus SO2, but not better (Figure 9a). Two other band sets did not fit. The 458 nm band comes out at about 2.5% of the 365 nm band, inside the limit from droplet measurements. That points to a young mixture (Figure 9b).
 
-This is a candidate that fits the spectrum and does not have ferric chloride's supply problem (Section 4.4). It needs acetaldehyde-type precursors in the upper cloud, which no one has measured. The decisive step is lab band strengths, not more Venus data.
+This candidate fits the spectrum and has no known supply problem. It does need aldehydes in the upper cloud, which no one has measured. The next step is lab band strengths, not more Venus data.
 
-![Figure 9. Aldol-product bands against MESSENGER. (a) Fit residual for ferric chloride, ferric chloride plus SO2, and four band sets from lab spectra in strong acid. The dashed line is the registered fit limit. (b) The fitted 458 nm to 365 nm band ratio for the two sets that fit, against the droplet limit.](fig09_aldol_uv.png)
+![Figure 9. Acid-made dye bands against MESSENGER. (a) Fit error for iron chloride, iron chloride plus SO2, and four band sets from lab spectra in strong acid. The dashed line is the registered limit. (b) The 458 nm to 365 nm band ratio for the two sets that fit, against the droplet limit.](fig09_aldol_uv.png)
 
 ### 5.5 Elemental sulfur as a water-free SO2 store (registered)
 
-SO2 drops from about 130 ppm below the clouds to under 1 ppm above them. The cloud layer is too dry for any sink that uses water up (registered Amendment 15 tests, `lnms_deconvolution/NOTES.md`). So I asked which solids could store SO2 without water. Each candidate had to meet four registered criteria: no water used, stable in acid, a supply route, and SO2 released again below 45 km. Polysulfones, calcium and magnesium sulfites, ammonium sulfite and nitrosyl sulfate all fail (Figure 10). Two candidates stay open, and both are elemental sulfur: sulfur made when CO reduces SO2 (no measured rate in acid), and Claus sulfur (which needs H2S that the acid cloud lacks).
+SO2 falls from about 130 ppm below the clouds to under 1 ppm above them. The cloud is too dry for any process that uses up water to remove it (Appendix B.12). So I asked which solids could store SO2 without water. Each candidate had to use no water, survive in acid, have a supply, and release SO2 again below 45 km. All failed except two, and both are elemental sulfur (Figure 10). One forms when carbon monoxide reduces SO2, but no one has measured how fast that happens in acid. The other forms from SO2 and hydrogen sulfide, but the acid cloud has almost no hydrogen sulfide. So if the SO2 is stored rather than destroyed, elemental sulfur is the most likely store. It would fall in particles and turn back into SO2 near 10 km.
 
-So if the SO2 is stored and not destroyed, the most likely store is elemental sulfur, carried down in falling particles and turned back into SO2 near 10 km. No candidate matches the mode 3 refractive index (1.32), so the mode 3 puzzle stays separate.
-
-![Figure 10. Candidate water-free SO2 stores against the four registered criteria (Amendment 16D). Grey means partly met or unknown.](fig10_so2_storage.png)
+![Figure 10. Possible water-free stores for SO2 against the four registered criteria. Grey means partly met or unknown.](fig10_so2_storage.png)
 
 ## 6. Discussion
 
 ### 6.1 What remains unexplained
 
-The tests remove the claimed biosignatures, but they leave real puzzles.
+The tests remove the claimed signs of life, but real puzzles remain.
 
-- **The phosphorus ion at the P+ position.** It is real, it follows the outside gas, and it is not 15NO+, CF+ or SiH+. In the clouds it acts like a parent ion and is too strong to be a phosphine fragment. Phosphorus-oxygen carriers are unlikely unless they make no more PO+ than P+. Section 5.1 gives the leading reading.
-- **The mass-34 excess at 51.3 km.** It fits hydrogen sulfide, but it is about 20 times too rich to come from the known 1978 inlet clog.
-- **The SOIR C-H shortfall.** The C-H orders sit 2% to 3% below every acid model, uniformly with altitude. This is either an instrument effect or something in the haze that absorbs less than acid.
-- **The ultraviolet absorber.** No candidate is yet both a good spectral match and confirmed in the lab. Aldol products are the best open candidate (Section 5.4).
-- **SO2 vanishing through the clouds.** It drops from about 150 ppm below the clouds to sub-ppm above them, and gas-phase chemistry cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)). My attempts to measure deep SO2 and water after 2010, which would test the sink models, gave no value (Section 4.6). Elemental sulfur is the only water-free store left open (Section 5.5).
+- **The phosphorus ion.** It is real and follows the incoming air, and it is too strong to be a piece of phosphine (Section 5.1).
+- **The mass-34 excess at 51.3 km.** It fits hydrogen sulfide, but it is about 20 times too large to come from the known inlet blockage.
+- **A small infrared shortfall in the upper haze.** The carbon-hydrogen region sits 2% to 3% below every acid model at all heights. Either the instrument or the haze causes it.
+- **The ultraviolet absorber.** No candidate both fits and is confirmed in the lab. Acid-made dyes are the best open candidate (Section 5.4).
+- **SO2 disappearing in the clouds.** Gas chemistry alone cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)). Appendix B.12 narrows the options, and elemental sulfur is the only water-free store left (Section 5.5).
 
 ### 6.2 Why the claims failed
 
-Each disputed claim turned on choices that someone could make after seeing the data: baseline order, line sign, fragment ratios, velocity frame. With correlated noise, those choices can produce a "3σ" feature where there is no line. Archive products add hidden scale factors: the ALMA cube's 15% response, and the JCMT velocity keyword. Any abundance read from an archive product needs an injection test like the ones here.
+Each claim depended on a choice that someone could make after seeing the data: the baseline curve, whether the line points up or down, the fragment pattern, the velocity. With noise that has structure, such choices can make a "three-sigma" feature where there is no line. Archive products add hidden factors, such as the ALMA cube's 15% response and the wrong JCMT velocity. Any amount read from an archive product needs a fake-line test like the ones here.
 
 ### 6.3 Experiments that could settle the open questions
 
-I list these from cheapest to most expensive. Appendix C.6 gives the full list.
+From cheapest to most expensive (Appendix C.6 gives the full list):
 
-1. **Run the frozen JCMT test on new data.** Apply it to the July 2026 campaign when it is released, and extend it to the broad line wings behind the in-cloud claim of about 0.3 ppm ([Clements 2024](https://arxiv.org/abs/2409.13438)). Public data and computing only.
-2. **Map the UV band shape across latitude and time.** A single compound should give one fixed shape. The Akatsuki 283/365 nm ratio already changes from 0.56 at the equator to 0.66 at 55°.
-3. **Ask the instrument teams for their calibrations.** These include the mass-spectrometer team's hydrogen sulfide profile, SOIR's order-by-order corrections, and calibrated SPICAV spectra.
-4. **Run a droplet-release test.** Put acid and ferric sulfate droplets on a copy of the 1978 inlet and record masses 31 to 34. This is the one route left open for the 51.3 km excess.
-5. **Measure laboratory spectra under cloud conditions.** These are iron(III) in 75 to 96 wt% sulfuric acid at 230 to 295 K, and gas-phase OSSO at 200 to 260 K. A protocol is written.
-6. **Observe two phosphine lines at once** (266.9 and 533.8 GHz). One line next to an SO2 line can never settle the question.
-7. **Fly the right instruments.** A mass spectrometer needs a resolving power above about 3,500. A particle inlet needs an acidity sensor. A balloon should stay near 52 to 55 km for days.
+1. **Run the frozen JCMT test on each new data release**, and extend it to the broad line wings behind the in-cloud claim of about 0.3 ppm ([Clements 2024](https://arxiv.org/abs/2409.13438)).
+2. **Measure three lab numbers:** the band strengths of acid-made dyes, the SO2 ion ratio that decides the mass-47 reading, and how phosphorus compounds behave on a hot filament.
+3. **Ask the instrument teams for their calibrations**, such as the mass-spectrometer team's hydrogen sulfide profile.
+4. **Map the ultraviolet band shape across latitude and time.** One compound should give one fixed shape, but the Akatsuki two-colour ratio already changes from 0.56 at the equator to 0.66 at 55°.
+5. **Run a droplet test on a copy of the 1978 inlet**, to see what heated cloud droplets release at masses 31 to 34 and 72 to 78.
+6. **Download the Very Large Array data from 2011 on** and run the registered radio test for SO2 below the clouds.
+7. **Observe two phosphine lines at once.** One line next to an SO2 line cannot settle the question.
+8. **Fly the right instruments:** a mass spectrometer with about four times the 1978 resolution, an acidity sensor on the particle inlet, and a balloon that stays near 52 to 55 km for days.
 
 ### 6.4 Limits of this work
 
-All analyses are mine and have not been peer reviewed. I worked from public products. For JCMT these are the reduced files, not the raw data, and 3 of the 11 observations from 2017 have no reduced product. The broad line wings and the July 2026 JCMT data are untested. For the mass spectrometer, the fragment ratios come from generic reference spectra, which widens the phosphine interval. Appendix B ends each test with its own limits. The deep SO2 tests (Appendix B.11) show a further limit: my infrared forward model, including a scattering code I wrote, could not reproduce a published retrieval from the same data.
+The analyses are mine and not peer reviewed. I worked from public products. For JCMT these are processed files, not raw data, and 3 of 11 observations from 2017 have no processed file. For the mass spectrometer, the fragment patterns come from general reference spectra, which widens the phosphine range. My infrared model, including a scattering code I wrote, could not reproduce a published result from the same data (Appendix B.11). Appendix B gives the limits of each test.
 
 ## 7. Conclusions
 
-No signal from Venus's clouds is evidence of life. Every life-relevant claim that I could rerun on its own public data fails. What remains is unexplained chemistry in an environment that excludes all known life. Five patterns in that chemistry may be new (Section 5), and each has a cheap laboratory test. The droplets are more acidic and far drier than anything Earth life grows in. The next progress is cheap and on the ground: laboratory spectra, a droplet-release test, and the same frozen test on each new data release. Fixing analysis choices in advance, in public, costs almost nothing. It would have narrowed this debate much sooner.
+No signal from Venus's clouds is evidence of life. Every life-related claim that I could rerun on its own public data fails. What remains is unexplained chemistry in droplets far more acidic and far drier than anything Earth life grows in. Five patterns in that chemistry may be new (Section 5), and each has a cheap lab test. Fixing analysis choices in public before looking at the data costs almost nothing, and it would have narrowed this debate much sooner.
 
 ## Acknowledgments
 
@@ -953,6 +945,22 @@ The scattering code passes its own internal checks to about 1e-15. The far-wing 
 **Radio.** Water cannot be measured at 22 GHz: it changes the disc temperature by about 0.1%, 12 to 50 times below the registered threshold. SO2 can be. My radio model fits published VLA disc temperatures at 11.6 to 20 mm with deep SO2 of 85 to 140 ppm (best fits over all nuisance cases) and passes its registered validation. The VLA archive data from 2011 on are registered but not yet downloaded.
 
 **Limits.** All three iSHELL models were judged on one night. The HITRAN line list lacks some CO2 hot bands. Code and outputs: `ishell/`, `virtis/`, `so2_budget/`. Notes: `lnms_deconvolution/NOTES.md`.
+
+### B.12. Where does the SO2 go?
+
+**The puzzle.** Below the clouds the air holds about 130 ppm of SO2. Above them it holds less than 1 ppm. Sunlight-driven gas chemistry alone leaves about 100 ppm at 70 km in my model, so something inside the clouds removes it. I tested the possible routes one at a time (registered Amendments 10A, 15 and 16D, plus post hoc budgets, in `so2_budget/` and `lnms_deconvolution/NOTES.md`).
+
+**1. Things that fall in or blow in are far too scarce.** Iron from meteors, salts in dust, and sulfur particles can each remove at most 1/10,000 to 1/1,000,000 of the SO2 that disappears. SO2 also dissolves too poorly in the acid droplets.
+
+**2. Oxygen made by sunlight is not enough.** Sunlight splits carbon dioxide into oxygen and carbon monoxide. That oxygen could turn SO2 into sulfuric acid. But every oxygen atom made this way leaves one carbon monoxide molecule behind. Carbon monoxide rises only 10 to 20 ppm through the clouds, so this route explains at most 10% to 15% of the loss. A slower-mixing model that lets oxygen do the job leaves 10 to 10,000 times more oxygen above the clouds than is observed.
+
+**3. The clouds are too dry for routes that use water.** Any route that uses water can remove only as much SO2 as there is water to spend. Turning SO2 into sulfuric acid uses one water molecule per SO2, so it can remove at most 21% to 54% of it. In my one-column model, a sunlight-driven sulfur cycle (including one that life might run) and ammonium salts both dry the layer at 60 to 65 km to below 0.01 ppm of water. Measurements there give 1 to 20 ppm. So both are disfavoured, but this conclusion depends on the model.
+
+**4. What is left: storing SO2 without water.** A solid that binds SO2, falls out of the clouds and releases it again lower down survives every test I could run. It would need to fall at about 0.7 to 2.1 kg per square metre per year, which is close to what the large cloud particles carry (0.6 to 3.2). I then checked named solids against four registered criteria (Section 5.5). Every named solid failed except elemental sulfur.
+
+**5. What cannot be tested yet.** Two registered tests need SO2 and water below the clouds for more years than are published. My attempts to add those years failed their own checks (Appendix B.11). The radio route from the Very Large Array remains open.
+
+**Bottom line.** SO2 is most likely stored as a solid, not burnt by oxygen or used up with water, and elemental sulfur is the only known candidate. A lab rate for carbon monoxide turning SO2 into sulfur in strong acid would test this directly.
 
 ## Appendix C. Literature review, gaps and next experiments
 
