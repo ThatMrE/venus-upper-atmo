@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venus cloud evidence walkthrough</title>
-<meta name="claude:search" content="An interactive walkthrough of Venus's clouds. It opens with five reanalyses of claimed signs of life (phosphine in probe and radio data, glycine, the ultraviolet absorber), switching models and recipes against line-free positions. A scroll-driven descent from 90 km to the surface follows, with a depth gauge, a zooming lens and the chemistry of each layer. It ends with bounties for open lab, telescope and spacecraft tests, like a journal figure supplement or a museum exhibit.">
+<meta name="claude:search" content="An interactive walkthrough of Venus's clouds. It opens with five reanalyses of claimed signs of life (phosphine in probe and radio data, glycine, the ultraviolet absorber), switching models and recipes against line-free positions. A scroll-driven descent from 90 km to the surface follows, with a depth gauge, a zooming lens and the chemistry of each layer. It ends with ten open questions and bounties for lab, telescope and spacecraft tests, like a journal figure supplement or a museum exhibit.">
 <meta name="description" content="What Venus's clouds are made of, layer by layer, and five claimed signs of life rerun on their own public data. None survives as a detection.">
 <meta property="og:title" content="Venus's clouds show anomalies, not life">
 <meta property="og:description" content="Descend through the cloud layers, then test five claimed signs of life against their own public data.">
@@ -100,6 +100,11 @@ html{scroll-padding-top:calc(var(--navh,64px) + 8px)}
 .bounty{background:var(--band);border-radius:10px;padding:14px 16px}
 .bounty h3{font:600 20px/1.2 Spectral,Georgia,serif;margin:6px 0 8px}.bounty p{margin:0 0 8px}.bounty small{color:var(--muted);font-size:13px}
 .btag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--bg);color:var(--accent)}
+.oqg{font:600 20px/1.2 Spectral,Georgia,serif;margin:18px 0 8px}.oqg:first-child{margin-top:0}
+.oqlist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.oq{background:var(--band);border-radius:10px;padding:14px 16px}.oq h4{font:600 19px/1.25 Spectral,Georgia,serif;margin:6px 0 8px}.oq p{margin:0 0 8px}
+.oqb{display:flex;flex-wrap:wrap;gap:8px}.oqb button{font-weight:600;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--bg);color:var(--accent);cursor:pointer;min-height:36px}
+.bounty.flash{outline:3px solid var(--accent);outline-offset:2px}
 .b-lab .btag{color:var(--s3)}.b-craft .btag{color:var(--claim)}
 .whowrap{grid-column:1/-1;min-width:0}.who{margin-top:28px;max-width:70ch}.who h3{font:600 24px/1.2 Spectral,Georgia,serif;margin:0 0 8px}
 .mtab{min-width:720px}.mtab th,.mtab td{text-align:center;padding:5px 4px}.mtab th:first-child,.mtab td:first-child{text-align:left;white-space:nowrap;padding-right:10px}
@@ -114,7 +119,7 @@ html{scroll-padding-top:calc(var(--navh,64px) + 8px)}
 <body>
 <header>
 <h1>Venus's clouds show anomalies, not life</h1>
-<p class="lede">Start with five claimed signs of life, each tested against its own public data. Each claim sits next to what the same method finds where no line can be: that comparison is the whole argument. Then go down through the clouds, layer by layer, and end with the open bounties.</p>
+<p class="lede">Start with five claimed signs of life, each tested against its own public data. Each claim sits next to what the same method finds where no line can be: that comparison is the whole argument. Then go down through the clouds, layer by layer, and end with the open questions and the bounties that would answer them.</p>
 <p class="lede" id="loading">Loading the charts…</p>
 </header>
 <nav id="nav" aria-label="Steps"></nav>
@@ -150,6 +155,7 @@ const STEPS = [
  {id:'jcmt', nav:'3. Phosphine above, JCMT'},
  {id:'glycine', nav:'4. Glycine'},
  {id:'uv', nav:'5. UV absorber'},
+ {id:'open', nav:'Open questions'},
  {id:'bounties', nav:'Bounties'}];
 
 const nav = document.getElementById('nav'), main = document.getElementById('main');
@@ -168,7 +174,8 @@ function overview(){
    [4, 'Phosphine above the clouds (JCMT, 2017 to 2025)', `${jPass} of ${E.jcmt.length} campaigns pass the pre-registered threshold`, 'Not detected'],
    [5, 'Glycine (ALMA compact array)', `Signal-to-noise ${f1(glyRange[1])} to ${f1(glyRange[0])}, claim ${E.glycine.claimed_snr}`, 'Not supported'],
    [6, 'The ultraviolet absorber', `Best fit: ${best.name}, but chemically doubtful`, 'Unidentified'],
-   [7, 'Bounties', 'Open lab questions and the next telescope and spacecraft tests', 'Open'],
+   [7, 'Open questions', 'Ten things the data still cannot explain', 'Unsolved'],
+   [8, 'Bounties', 'Open lab questions and the next telescope and spacecraft tests', 'Open'],
    [1, 'Down through the clouds, 90 km to the surface', 'What each layer holds, measured or only claimed', 'Composition']];
   return `<section class="step"><div class="text">
    <h2>No signal requires biology</h2>
@@ -527,6 +534,27 @@ const BOUNTIES = [
  ['craft', 'Spacecraft', 'Look at collected particles under a microscope', 'Whether mode 3 particles are solid, salt or cell-like', 'Sub-micron imaging with fluorescence or Raman, and mineral false-positive controls.', 'Down through the clouds'],
  ['craft', 'Spacecraft', 'Tell elemental sulfur from sulfate in falling particles', 'Whether the clouds store SO₂ as sulfur', 'A probe that separates the two in particles below the cloud base tests the storage idea directly.', 'Down through the clouds']];
 let bSel = 'all';
+// Open questions: [group, question, where it stands, what would answer it, bounty numbers]
+const OPENQ = [
+ ['Chemistry nobody can explain yet', 'What absorbs ultraviolet light at the cloud tops?', 'Iron chloride fails on supply: no source keeps enough iron aloft. The acid-made dye ladder failed its registered computed-spectrum test, each band 50 to 70 nm too blue. No candidate fits both the spectrum and the supply.', 'Lab spectra of acid-made dyes in cloud-strength acid; maps of the absorber from orbit.', [1, 2]],
+ ['Chemistry nobody can explain yet', 'Where does the SO₂ go?', 'It falls from about 130 ppm below the clouds to under 1 ppm above them. Every supplied removal agent I tested falls short by 4 to 6 orders of magnitude. Only oxygen with slow mixing could work, so the answer is either that or an unknown base or oxidant.', 'A rate for carbon monoxide turning SO₂ into sulfur in strong acid; a probe that tells elemental sulfur from sulfate.', [3, 16]],
+ ['Chemistry nobody can explain yet', 'What carries the cloud phosphorus?', 'Phosphine, P₄, PCl₃ and intact phosphoric acid are ruled out (Amendment 23). Particle phosphorus broken down to atoms on the hot inlet fits, most likely phosphate, but cannot name the compound. Pioneer Venus saw phosphorus at 55 to 60 km; Vega saw it only below 52 km.', 'Spray phosphate-bearing acid and phosphate dust onto a hot copy of the 1978 inlet.', [5, 6]],
+ ['Particles', 'What are the large "mode 3" particles?', 'Big acid drops, sulfur-coated drops, phosphoric acid drops, or salt slurries. My radio test could not tell liquid from solid at 51 to 54 km.', 'Two-band radio occultation, particle shape from a nephelometer, or particles under a microscope.', [15]],
+ ['Particles', 'What made the in-cloud mass-34 signal in 1978?', 'Not phosphine (at most 7 to 36% of it) and probably not hydrogen sulfide in the air. The best guess is sulfur gas made inside the hot inlet. Unproven.', 'Feed acid droplets into a copy of the 1978 inlet; fly a mass spectrometer that can split mass 34.', [7, 11]],
+ ['Particles', 'Does the mass-47 ion point to sulfur organics?', 'Methanethiol is disfavoured. One lab ion ratio for pure SO₂ on the 1978 ion source would settle the rest.', 'Measure ions at mass 48 per SO₂ ion at three electron energies.', [4]],
+ ['Measurements never made', 'How much oxygen is at 60 to 70 km?', 'Never measured; the limit is 300 ppb. It decides whether formaldehyde can bring enough carbon into the droplets.', 'An in situ oxygen sensor at the cloud tops.', [13]],
+ ['Measurements never made', 'How much SO₂ and water sit at 30 to 45 km now?', 'No value after 2019. My three routes (iSHELL, VIRTIS-H, the VLA) each failed their own registered checks.', 'Calibrated VLA data or new observations; the DAVINCI descent profile.', [10]],
+ ['Measurements never made', 'Is there ammonia in the middle cloud?', 'It rests on one tentative report and a tight limit at the cloud tops.', 'A balloon with ammonia and water sensors at 52 to 55 km.', [14]],
+ ['The life question', 'Could any droplet be habitable?', 'Nothing found requires biology, and nothing rules it out. The droplets score 0.004 or less for water activity; the driest place Earth life grows scores 0.585. A habitable niche would need something unknown: less acidic pockets, a different solvent, or chemistry nobody has imagined.', 'Acidity and water activity measured particle by particle inside the clouds. No such mission is funded.', [12, 14, 15]]];
+function openq(){
+  const groups = [...new Set(OPENQ.map(q => q[0]))];
+  return `<section class="step openq"><div class="text">
+   <span class="verdict">Unsolved</span>
+   <h2>Open questions: what the data still cannot explain</h2>
+   <p>Ruling out a claim is not the same as explaining the clouds. The phosphine claims are settled as not required or not detected, and the 1978 benzene signal is an inlet artifact. These ten questions stay open. Each card says where it stands and which bounty would answer it.</p></div>
+   <div>${groups.map(g => `<h3 class="oqg">${g}</h3><ol class="oqlist">${OPENQ.map((q, i) => [q, i]).filter(([q]) => q[0] === g).map(([[, t, now, next, bs], i]) => `<li class="oq"><span class="btag">Question ${i + 1}</span><h4>${t}</h4><p><b>Where it stands:</b> ${now}</p><p><b>What would answer it:</b> ${next}</p><div class="oqb">${bs.map(n => `<button data-bounty="${n}">Bounty ${n}</button>`).join('')}</div></li>`).join('')}</ol>`).join('')}
+   <p class="cap">Sources: the registered tests and results in organics_lines/PREREGISTRATION.md and lnms_deconvolution/NOTES.md, and the steps of this walkthrough.</p></div></section>`;
+}
 // Who could claim which bounty. s = could settle, h = helps but does not settle. Status as reported by December 2026.
 const MISSIONS = [
  ['scope', 'JCMT', 'Telescope, Hawaii', 'Operating now', 'Submillimetre spectra of the phosphine line at 267 GHz.', {8:'s'}, 'Settles bounty 8 one campaign at a time, with the test fixed in advance.'],
@@ -562,8 +590,8 @@ function bounties(){
 }
 
 /* ---------- routing ---------- */
-const RENDER = [overview, descent, massSpec, alma, jcmt, glycine, uv, bounties];
-const DRAW = [null, drawDescent, drawLnms, drawAlma, drawJcmt, drawGly, drawUv, null];
+const RENDER = [overview, descent, massSpec, alma, jcmt, glycine, uv, openq, bounties];
+const DRAW = [null, drawDescent, drawLnms, drawAlma, drawJcmt, drawGly, drawUv, null, null];
 let cur = 0;
 function go(i, push = true){
   cur = Math.max(0, Math.min(STEPS.length - 1, i));
@@ -580,6 +608,7 @@ main.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'prev') go(cur - 1); else if (b.id === 'next') go(cur + 1);
   else if (b.dataset.go) go(+b.dataset.go);
+  else if (b.dataset.bounty){ bSel = 'all'; go(STEPS.findIndex(s => s.id === 'bounties')); const t = document.getElementById('bounty-' + b.dataset.bounty); if (t){ t.scrollIntoView({block: 'start'}); t.classList.add('flash'); } }
   else if (b.dataset.model){ lnmsModel = b.dataset.model; document.querySelectorAll('[data-model]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawLnms(); }
   else if (b.dataset.b){ bSel = b.dataset.b; document.querySelectorAll('[data-b]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.bounty').forEach(li => li.hidden = !(bSel === 'all' || li.dataset.k === bSel)); }
   else if (b.dataset.j){ jSel = b.dataset.j; document.querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawJcmt(); }
