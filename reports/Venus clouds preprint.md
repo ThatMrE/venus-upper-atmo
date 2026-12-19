@@ -32,7 +32,7 @@ The layer that matters is 48 to 60 km. There, pressure and temperature are close
 
 ## 2. Data
 
-I analysed 10 public datasets (Appendix A lists all of them with access details):
+I analysed 12 public datasets (Appendix A lists all of them with access details):
 
 - the Pioneer Venus Large Probe mass-spectrometer count table, 1978
 - 692 reduced JCMT spectra at 266.94 GHz, 2017 to 2025
@@ -44,6 +44,8 @@ I analysed 10 public datasets (Appendix A lists all of them with access details)
 - Venus Express radio occultations (5 open-loop and 241 closed-loop passes)
 - 14 Akatsuki 283/365 nm image pairs
 - 99 Akatsuki radio occultation profiles
+- IRTF iSHELL frames of Venus and a standard star from 2019-01-03
+- Venus Express VIRTIS-H night-side cubes: 23 from January to June 2011 and 1,093 from 2006 to 2007 (219,057 spectra used)
 
 ## 3. Methods
 
@@ -72,6 +74,7 @@ Table 1 lists each test and its result. The sections below give the main numbers
 | Ferric chloride as the UV absorber? | MESSENGER with laboratory spectra | Best fit of any candidate, but needs about 10 M chloride | Best match, chemically doubtful |
 | Organics in the upper haze? | SOIR | No C-H band. Organics below about 1% of droplet volume | None found |
 | Acid vapor below the clouds? | Venus Express radio occultations | 0 to 5 ppm in 2007, rising about threefold at the north pole by 2009 to 2012 | Ordinary chemistry, variable background |
+| Deep SO2 and water below the clouds since 2011? | IRTF iSHELL 2019, VIRTIS-H 2006 to 2011, registered | Three iSHELL models failed to recover a published value. The VIRTIS-H null test was undefined | No new deep value. Radio route still open |
 
 ### 4.1 Phosphine in the Pioneer Venus mass spectra
 
@@ -111,6 +114,10 @@ So the limit on identifying the absorber is laboratory data under cloud conditio
 
 Two results set the abiotic background. SOIR shows no organic C-H band in the upper haze, which limits organics to below about 1% of droplet volume. Radio occultations show that acid vapor below the clouds changes by a factor of 2 to 3 between places and years. The polar cloud base is also 20 to 30 K colder than the standard model. A single descent through the clouds therefore cannot tell an anomaly from ordinary variation.
 
+### 4.6 Deep SO2 and water below the clouds
+
+To test explanations of the SO2 drop, I tried to measure SO2 and water at 30 to 45 km for years after 2010 (Appendix B.11). Each route had a decision rule fixed before I ran it. Neither infrared route passed its own check. My iSHELL models could not recover the published 160 ppm SO2 from the same night's data, and two of the three sent SO2 to zero. The VIRTIS-H band ratios failed their year-to-year null test. A radio model does fit published VLA disc temperatures (deep SO2 85 to 140 ppm), but the archive data from 2011 on are not yet downloaded. So this work adds no new deep SO2 or water value.
+
 ## 5. Discussion
 
 ### 5.1 What remains unexplained
@@ -121,7 +128,7 @@ The tests remove the claimed biosignatures, but they leave real puzzles.
 - **The mass-34 excess at 51.3 km.** It fits hydrogen sulfide, but it is about 20 times too rich to come from the known 1978 inlet clog.
 - **The SOIR C-H shortfall.** The C-H orders sit 2% to 3% below every acid model, uniformly with altitude. This is either an instrument effect or something in the haze that absorbs less than acid.
 - **The ultraviolet absorber.** No candidate is both a good spectral match and chemically sound.
-- **SO2 vanishing through the clouds.** It drops from about 150 ppm below the clouds to sub-ppm above them, and gas-phase chemistry cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)).
+- **SO2 vanishing through the clouds.** It drops from about 150 ppm below the clouds to sub-ppm above them, and gas-phase chemistry cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)). My attempts to measure deep SO2 and water after 2010, which would test the sink models, gave no value (Section 4.6).
 
 ### 5.2 Why the claims failed
 
@@ -141,7 +148,7 @@ I list these from cheapest to most expensive. Appendix C.6 gives the full list.
 
 ### 5.4 Limits of this work
 
-All analyses are mine and have not been peer reviewed. I worked from public products. For JCMT these are the reduced files, not the raw data, and 3 of the 11 observations from 2017 have no reduced product. The broad line wings and the July 2026 JCMT data are untested. For the mass spectrometer, the fragment ratios come from generic reference spectra, which widens the phosphine interval. Appendix B ends each test with its own limits.
+All analyses are mine and have not been peer reviewed. I worked from public products. For JCMT these are the reduced files, not the raw data, and 3 of the 11 observations from 2017 have no reduced product. The broad line wings and the July 2026 JCMT data are untested. For the mass spectrometer, the fragment ratios come from generic reference spectra, which widens the phosphine interval. Appendix B ends each test with its own limits. The deep SO2 tests (Appendix B.11) show a further limit: my infrared forward model, including a scattering code I wrote, could not reproduce a published retrieval from the same data.
 
 ## 6. Conclusions
 
@@ -229,8 +236,10 @@ I downloaded and analysed these datasets directly:
 - Venus Express radio-occultation recordings (5 open-loop and 241 closed-loop passes)
 - 14 Akatsuki 283/365 nm image pairs
 - 99 Akatsuki radio occultation profiles
+- IRTF iSHELL frames of Venus and a standard star from 2019-01-03
+- Venus Express VIRTIS-H night-side cubes: 23 from January to June 2011 and 1,093 from 2006 to 2007 (219,057 spectra used)
 
-I obtained no SOFIA data (archive metadata only) and no VIRTIS spectra.
+I obtained no SOFIA data (archive metadata only) and no VIRTIS-M spectra. The VLA archive data from 2011 on need an NRAO request with a login, which is not yet submitted.
 
 Archive access changed during this work. At first the ESA Planetary Science Archive returned HTTP 401, with a notice that access "is now restricted to authenticated users". By 15 December 2026 the Venus Express VIRTIS, SPICAV, VMC and radio-science directories were open again without login ([PSA file tree](https://archives.esac.esa.int/psa/ftp/VENUS-EXPRESS/)). I used no credentials. The newest Akatsuki releases carry data only to March and April 2024 ([DARTS](https://darts.isas.jaxa.jp/missions/akatsuki/index_en.html)), so that archive appears to be closing.
 
@@ -864,6 +873,26 @@ The data are 692 pipeline-reduced spectra from CADC:
 - **The 2023 campaign is the strongest test, and it is empty.** Its 257 spectra have the cleanest baselines. Over the campaign, Venus's velocity swings by 26 km/s, which smears instrument ripple relative to a line fixed on Venus. At the phosphine position the residual is −1.4 ± 1.3 mK. The test would have recovered a disc-wide line of 5 km/s width at 14 mK (line-to-continuum 8e-5). A line as deep as the 2022 and 2025 dips (5e-4) would have stood about six times above that. So either those dips are ripple, as the surrogate test says, or the absorber was absent through May to September 2023.
 - **What it does not test.** The recipes look for lines up to 16 km/s wide. The team's in-cloud "0.3 ppm" rests on broad line wings. This test does not reach those wings, and polynomial baselines model them most easily. The pipeline products also arrive with baselines already removed. The July 2026 campaign is not yet public.
 
+### B.11. Deep SO2 and water since 2011: the infrared routes fail their own checks
+
+**Why.** Tests of the SO2 sink need SO2 and water at 30 to 45 km for years after 2010. The only published value from that period is 160 ± 8 ppm SO2 from IRTF iSHELL on 2019-01-03 ([Marcq et al. 2021](https://doi.org/10.1051/0004-6361/202140837)). I registered each route below, with its decision rule, before I ran it (`organics_lines/PREREGISTRATION.md`, Amendments 16 to 20). Amendment 20 is the exception: I wrote it after Amendment 19 failed, so it is post hoc.
+
+**iSHELL, 2019-01-03.** I reduced the public frames myself (27 orders, resolving power about 21,500, wavelength scale tied to 150 telluric lines within 0.03 cm⁻¹). Before any other night, the model had to recover SO2 within 25% of 160 ppm (and within 2σ) and CO within 15% of 27.7 ppm from this night. A scattered-light term also had to stay below 0.5.
+
+| Model | Scattered light | SO2 | CO | Verdict |
+|---|---|---|---|---|
+| No cloud scattering (Amendment 17, registered) | 0.66 | not fitted | at its 200 ppm bound | Fails the scattered-light limit |
+| My two-stream scattering code (Amendment 19, registered) | 0.31 | 0 ppm | 33.4 ppm (+21%) | Fails |
+| Plus published CO2 far wings (Amendment 20, post hoc) | 0.21 to 0.23 | 0 ppm | 22.6 ppm (−18%) | Fails |
+
+The scattering code passes its own internal checks to about 1e-15. The far-wing line shape is the Perrin and Hartmann (1989) form that [Cotton et al. (2012)](https://arxiv.org/abs/1105.4406) used for this window. With it, CO moves from 7 to 34 ppm across the wing-strength error range, and fits to orders 4 to 8 and to orders 9 to 12 disagree. The fit asks for 3 to 12 times more smooth absorption than the published wings give. As registered, the iSHELL work stops here, and no iSHELL value is reported. My best guess is that the smooth absorption near 4,000 cm⁻¹ is still wrong, but I have not shown that.
+
+**VIRTIS-H, January to June 2011.** The test compared SO2 and water band ratios in 2011 with 2006 and 2007, after a null test that 2006 and 2007 agree. The 2011 data have low enough noise (noise ratio 0.60). But the window radiances are only about 0.01 W m⁻² sr⁻¹ µm⁻¹, about 5% of single spectra are negative, and one bin's mean SO2 window signal is below zero. The registered log ratio is then undefined, and an undefined null test is not a pass. No 2011 value is reported. A post hoc check that drops those bins still fails by tens of sigma. Even the CO control ratio moves by up to 0.3 between years, and for water a shift of 0.2 means a factor of 13. Calibration offsets and changing observing conditions swamp the band ratios. [Marcq et al. (2023)](https://doi.org/10.1016/j.icarus.2023.115714) use a full retrieval per spectrum instead.
+
+**Radio.** Water cannot be measured at 22 GHz: it changes the disc temperature by about 0.1%, 12 to 50 times below the registered threshold. SO2 can be. My radio model fits published VLA disc temperatures at 11.6 to 20 mm with deep SO2 of 85 to 140 ppm (best fits over all nuisance cases) and passes its registered validation. The VLA archive data from 2011 on are registered but not yet downloaded.
+
+**Limits.** All three iSHELL models were judged on one night. The HITRAN line list lacks some CO2 hot bands. Code and outputs: `ishell/`, `virtis/`, `so2_budget/`. Notes: `lnms_deconvolution/NOTES.md`.
+
 ## Appendix C. Literature review, gaps and next experiments
 
 This appendix holds the joint conclusions in full, the review of published claims, the biology those claims would imply, Earth analogues, missions, and the full list of gaps.
@@ -1146,6 +1175,7 @@ The gaps below come from the first-hand tests (Appendix C.1) and from the litera
 | The JCMT broad line wings are untested | The narrow-line test is done (Appendix B.10): no line in any public campaign. Remaining: (1) rerun from raw data with the Starlink ACSIS chain, which restores the 3 missing 2017 observations and avoids the pipeline's own baselines. (2) Test the broad wings with the same surrogate method. (3) Apply the same frozen test to the July 2026 campaign when it is released, around August 2027 | Whether the in-cloud "0.3 ppm" ([Clements 2024](https://arxiv.org/abs/2409.13438)) survives. The injection tests predict that baseline choices most easily make broad wings | Weeks |
 | The SOIR C-H orders sit 2% to 3% below every acid model (Appendix B.9), uniformly with altitude, so the formal 1% organic limit has an instrument loophole | Leakage scaling is ruled out (Appendix B.9). (1) Ask the SOIR team for their order-by-order transmittance calibration and AOTF corrections at orders 128 to 132. (2) Repeat the held-out test on orders measured in the same occultation on solar-only calibration scans, so any order-dependent bias appears without the atmosphere. (3) Fit wide sets with a temperature profile for the acid constants | Whether the deficit is instrumental (then the organic limit is about 1%) or atmospheric (then something in the haze absorbs less than acid at 2860 to 2975 cm⁻¹) | Weeks |
 | Radio vapor ended in 2012. Akatsuki extends it to 2024 (Appendix B.8), but only as an X-band estimate | Fit the Akatsuki absorption with the vapor shape left free, and correct for antenna pointing as I did for Venus Express. Add the 2016 to 2024 temperature profiles to the latitude record | Whether low latitudes really carry about 20 ppm of sub-cloud vapor, and whether the 2023 rise is real | Weeks |
+| No deep SO2 or water value after 2019 from this work (Appendix B.11) | Submit the NRAO request and run the registered VLA test on 2011 to 2025 data. For iSHELL, first find a CO2 continuum model that recovers a published value on a different night. For VIRTIS-H, remove offsets and retrieve each spectrum | Whether deep SO2 changes with cloud-top SO2, which tests the sink models | Weeks |
 
 #### C.6.2. With instrument-team data or new observations
 
