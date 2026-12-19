@@ -109,7 +109,12 @@ I reran several claims on public data. Where I could, I wrote the test and its d
 - The registered Amendment 15 tests disfavour any SO2 sink that uses water, including a light-driven (possibly biological) sulfur cycle. Measured water at 60 to 65 km is 1 to 20 ppm, and those sinks leave under 0.01 ppm in my model. This result depends on the model.
 - **Amendment 16.** No candidate water-free solid passes all four registered criteria. Two elemental sulfur routes stay open. The 22 GHz water test cannot work by design, because water changes the disc temperature by about 0.1%.
 - **Amendment 16F (registered).** My radio model gives deep SO2 of 85 to 140 ppm (best fits over all nuisances) from published VLA disc temperatures. It passes its registered validation rule. The pass is on the high side and disagrees with one older paper. I have not yet run the VLA series from 2011 on.
-- **Amendment 17: iSHELL, 2019-01-03.** The forward model failed its registered stop rule. The scattered-light term was 0.66, above the 0.5 limit, and the fit was poor (reduced chi2 131). **No iSHELL SO2 or CO value is reported.** My model window was far too opaque near 4,000 per cm. A validated Venus radiative transfer code with cloud scattering is needed. Building one was outside the amendment. Well, it was a clear result, just not the one I wanted.
+- **iSHELL, 2019-01-03 (Amendments 17, 19 and 20).** I tried three forward models on one night with a published SO2 value of 160 ppm. Each one had to recover that value and CO before I used it on other nights. None passed.
+  1. Amendment 17 (registered): a model with no cloud scattering. The scattered-light term was 0.66, above the 0.5 limit (reduced chi2 131).
+  2. Amendment 19 (registered): my own scattering code, built like the one Marcq et al. used [33]. It passes its code checks and the scattered-light test (0.31). But the fit sends SO2 to 0 ppm and puts CO 21% high (reduced chi2 205).
+  3. Amendment 20 (post hoc): the published CO2 far-wing line shape [42, 43] in place of my old wings. SO2 again goes to 0 ppm in every fit, and CO is 18% low. The CO value moves from 7 to 34 ppm when I change the wing strength within its error. Two halves of the spectrum disagree. The fit wants 3 to 12 times more smooth absorption than the published wings give.
+
+  **No iSHELL SO2 or CO value is reported.** As registered, the iSHELL work in this project stops here. My best guess is that the smooth absorption near 4,000 per cm is still wrong, but I have not shown that. The absorber may not be CO2 at all. Well, three clear results, none of them the one I wanted.
 - **Amendments 18 and 18A (pending).** A differential band-ratio test on VIRTIS-H night-side spectra from January to June 2011 is registered. It must first pass a null test on 2006 against 2007 data. VLA archive data from 2011 on are also registered, and the download request is pending. Neither has produced a result.
 
 **Net for this section.** None of the claimed biosignatures survives my reruns. Four real puzzles stay open: the SO2 sink, the UV absorber, mode 3, and the LNMS phosphorus ion. I do not claim more than that.
@@ -127,7 +132,7 @@ I think the remote data have reached their limit for this question. The decisive
 ### 5.2 Ground-based and archive work
 
 1. Monitor phosphine and SO2 lines at the same time with JCMT and ALMA, with blinded pipelines and line-free control positions.
-2. Measure deep SO2 and water with high-resolution infrared spectra from iSHELL and similar instruments, with a validated scattering code.
+2. Measure deep SO2 and water with high-resolution infrared spectra from iSHELL and similar instruments. This needs a CO2 far-wing model that recovers a known SO2 value. My three attempts did not (Section 4.3).
 3. Use VLA multi-band disc temperatures from 2011 on as a time series of deep SO2.
 
 ### 5.3 Lab work in concentrated sulfuric acid
@@ -141,7 +146,7 @@ I think the remote data have reached their limit for this question. The decisive
 
 1. Amendment 18: VIRTIS-H 2011 band ratios, after the 2006 to 2007 null test.
 2. Amendment 18A: VLA epochs from 2011 on, after the NRAO archive delivers the data.
-3. A validated Venus radiative transfer code with cloud scattering, of the type Marcq et al. used [33], before any new iSHELL retrieval.
+3. iSHELL: closed. The scattering code exists, but no model passed validation on 2019-01-03 (Section 4.3). A new attempt needs a CO2 wing model checked on a different night first.
 4. The lab protocol for the aldol bands (`venus_uv_osso/enal_tddft/LAB_PROTOCOL.md`).
 
 ## 6. Speculation
@@ -200,3 +205,5 @@ My bet is that the first probe finds interesting chemistry and no clear sign of 
 39. Dreier, C. 2026 (23 April). The FY 2027 NASA budget request. The Planetary Society. https://www.planetary.org/articles/analyzing-the-fy-2027-nasa-budget-request
 40. Akins, A. B., Bocanegra-Bahamon, T. M., Wang, K.-N., et al. 2023. Approaches for retrieving sulfur species abundances from dual X/Ka band radio occultations of Venus with EnVision and VERITAS. arXiv:2304.02006 (accepted to The Planetary Science Journal). https://arxiv.org/abs/2304.02006
 41. European Space Agency. 2024 (25 January). We're heading for Venus: ESA approves EnVision. https://www.esa.int/Science_Exploration/Space_Science/We_re_heading_for_Venus_ESA_approves_EnVision
+42. Perrin, M. Y., Hartmann, J. M. 1989. Temperature-dependent measurements and modeling of absorption by CO2-N2 mixtures in the far line-wings of the 4.3 um CO2 band. Journal of Quantitative Spectroscopy and Radiative Transfer 42, 311.
+43. Cotton, D. V., Bailey, J., Crisp, D., Meadows, V. S. 2012. The distribution of carbon monoxide in the lower atmosphere of Venus. Icarus 217, 570. https://arxiv.org/abs/1105.4406
