@@ -7,19 +7,19 @@ Output per layer (optical depth for volume mixing ratio 1, vertical path):
   CO, SO2, OCS, H2O (HDO x 120): Lorentz, 1.3 x air broadening, cut 25 cm-1. CIA: 3.5e-8 cm-1 amagat-2 (x n_amagat^2 x
   dz, per unit CO2 fraction squared).
 Grid: 3975-4450 cm-1 at 0.01; layers with P > 3 atm are computed at 0.05 (P > 15 atm: 0.2) and interpolated.
-Usage: python3 -I 08_venus_xsec.py <hitran dir> <ucl npz> <out npz>"""
+Usage: python3 -I 08_venus_xsec.py <hitran dir> <ucl npz> <out npz> [top km, default 60]"""
 import sys, os, re, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lbl import read_par, strength, c2
-hd, uf, out = sys.argv[1:4]
+hd, uf, out = sys.argv[1:4]; ZT = float(sys.argv[4]) if len(sys.argv) > 4 else 60.0   # top (km); 70 for Amendment 19
 grid = np.arange(3975, 4450.0001, 0.01)
 kB = 1.380649e-23; g0, M, R = 8.87, 0.04345, 8.314
-zf = np.arange(0, 60.001, 0.05)
-Tf = np.where(zf <= 48, 735 - 7.95 * zf, 353.4 - (353.4 - 263) / 12 * (zf - 48))
+zf = np.arange(0, ZT + 0.001, 0.05)
+Tf = np.where(zf <= 48, 735 - 7.95 * zf, np.where(zf <= 60, 353.4 - (353.4 - 263) / 12 * (zf - 48), 263 - (263 - 190) / 30 * (zf - 60)))  # above 60 km as so2_budget/09
 Pf = np.empty_like(zf); Pf[0] = 92.1
 for i in range(1, len(zf)): Pf[i] = Pf[i - 1] * np.exp(-0.05 / (R * 0.5 * (Tf[i] + Tf[i - 1]) / (M * g0) / 1000))
 nf = Pf * 1e5 / (kB * Tf) * 1e-6                      # cm-3
-zb = np.arange(0, 60.001, 2.0); LT, LP, LN, LA2 = [], [], [], []
+zb = np.arange(0, ZT + 0.001, 2.0); LT, LP, LN, LA2 = [], [], [], []
 for a, b in zip(zb[:-1], zb[1:]):
     m = (zf >= a - 1e-9) & (zf <= b + 1e-9); w = nf[m]
     LN.append(np.trapezoid(w, zf[m]) * 1e5); LT.append((Tf[m] * w).sum() / w.sum()); LP.append((Pf[m] * w).sum() / w.sum() / 1.01325)
