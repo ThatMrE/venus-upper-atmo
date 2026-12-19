@@ -574,3 +574,32 @@ broadening. Per the rule, VLA data cannot measure deep water and are not downloa
 Post hoc reading: the same model shows that radio is a strong probe of deep SO2 (12% of Tb for 150 ppm). A 3% flux
 scale gives about +/-25% on SO2, comparable to the 2.3 um retrievals, so VLA multi-band data from 2011 on could supply
 the deep SO2 epochs that test 16B needs. That would need its own registered rule (H2SO4 vapour and CIA degeneracies).
+
+### Amendment 16F validation: deep SO2 from published VLA disk Tb (so2_budget/10, vla_so2_validation.json)
+- Data (16F-1 substitution): Perley and Butler VLA disk Tb at 11.6, 13.4, 17.1 and 20 mm, as compiled in Dahal et al.
+  2023 Table 2. Retrieval: one constant SO2 below 48 km, 54-point registered nuisance grid, flux scale prior 3%.
+- Nominal (CIA x1, broadening x1, H2SO4 tau22 0.015): SO2 110 to 120 ppm (1 sigma 80 to 155), chi2/dof 1.5 to 2.0.
+- Registered envelope over all nuisances: best fits 85 to 140 ppm, 1 sigma envelope 55 to 175 ppm, chi2/dof 1.16 to 2.6.
+- Verdict under the 16F-1 rule: PASS (overlaps 35 to 105 ppm, chi2/dof < 3).
+- Caveats: the pass sits on the high side. The result does not agree with Butler et al. 2001 (at most about 50 ppm).
+  Four points, one free parameter, and a simple temperature profile. Post hoc: +4 and +8 K warmer profiles move the
+  best fit up by 5 to 10 ppm and worsen chi2. The epoch of the Perley and Butler points was not confirmed.
+- 2011+ series: not run. The NRAO archive download needs an NRAO account or a user email; no data were obtained.
+  16B and 16C stay not testable from radio until VLA visibilities are downloaded and calibrated.
+
+### Amendment 16D: candidate water-free storage solids (research_notes/amendment16_storage_solids.md)
+| Candidate | (i) w <= 0 | (ii) acid-stable | (iii) supply | (iv) releases SO2 below 45 km | Verdict |
+|---|---|---|---|---|---|
+| Polysulfones (olefin + SO2) | yes | no: ceiling T 175 to 293 K at cloud SO2; acid eats olefins | olefins not seen | yes (unzip) | excluded |
+| CaSO3 / MgSO3 | yes | no: acid releases SO2 | no: meteoric Ca/Mg 5 to 6 orders short | yes | excluded |
+| Ammonium (bi)sulfite, pyrosulfite | no (0.5 to 1, plus 2.5 for NH3) | partly | NH3 not seen | yes | excluded |
+| NOHSO4 | no (cycle uses 1) | melts at 343 K | needs ppm NOx | yes | excluded |
+| Elemental sulfur from SO2 + 2CO | yes | likely (no data at 330 to 370 K) | CO ample; no uncatalysed rate | yes (returns to SO2 near 10 km) | open |
+| Claus sulfur (SO2 + 2H2S) | yes | yes | no: H2S absent in acid cloud | yes | excluded |
+| Polythionic acids, SO2 clathrate, Fe sulfite | n/a | no | n/a | n/a | excluded |
+- Answer: no known solid is viable. The only open candidate is elemental sulfur made by CO reduction of SO2, which
+  needs a catalyst or rate that is not measured. Lefevre et al. 2026 find polysulfur stores only 0.5 to 4 ppm of S.
+- No candidate solid matches the mode 3 refractive index (1.32 for spheres); all are above 1.45.
+- Mass check: the 16D supply floor (8.4e11 cm-2 s-1) gives only 0.04 to 0.5 kg m-2 yr-1 of product. The 05 model's
+  0.7 to 2.1 kg is right for its own sink column (1.5e13 to 4.5e13 cm-2 s-1). The model needs 5 to 50 times the
+  floor flux because it removes SO2 that mixing resupplies. Both numbers stand; they answer different questions.
