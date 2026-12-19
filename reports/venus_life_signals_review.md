@@ -6,6 +6,17 @@ December 2026. Short review. Not peer reviewed.
 
 A few terms, defined once. SO2 is sulfur dioxide. "ppm" and "ppb" mean parts per million and parts per billion of the air. A "registered" test is one whose method and pass rule I wrote into the repository before I looked at the data. A "post hoc" result came after I saw the data, so it counts only as a lead. Amendment numbers point to entries in the repository files; you can skip them.
 
+## Summary in plain language
+
+I reran the main claimed signs of life in the Venus clouds on public data. None of them holds up.
+
+- **Phosphine and glycine.** The telescope signals do not pass checks that I wrote down before I looked. Ammonia rests on a tentative, unpublished radio report and a tight upper limit at the cloud tops, so it stays unconfirmed. The phosphorus seen by the Pioneer Venus probe in 1978 is real, but it behaves more like phosphorus in cloud particles than like phosphine gas.
+- **Four puzzles stay open:** where the SO2 goes inside the clouds, what absorbs the ultraviolet light, what the large cloud particles are, and that phosphorus. None of them needs life.
+- **The ultraviolet absorber.** Iron chloride, the usual answer, fails on supply: the clouds need at least 100 times more iron than any known source can keep there. Dyes made from small organic molecules in the acid are now the strongest candidate, but not yet a likely one. Whether there is enough carbon for them depends on how much oxygen is at the cloud tops. I tried to measure that oxygen in archive telescope spectra, and the data were not good enough.
+- **SO2 below the clouds after 2019 is not measured.** I tried three routes: infrared spectra from iSHELL, Venus Express spectra from VIRTIS-H, and radio data from the Very Large Array (VLA). Each had to pass a check first, and each failed. For the VLA, NRAO does not calibrate the 2021 Venus data. I calibrated one night by hand, and the calibration failed its check, even after I removed the band that satellite TV signals disturb. So I stopped. My radio model does match the published VLA values, but that is a check of the model, not a new measurement.
+
+The questions that remain need measurements inside the clouds and lab work in concentrated sulfuric acid, not more telescope time (Section 5).
+
 ## 1. Why the clouds
 
 The Venus surface is about 450 C, so nobody looks for life there [14]. The clouds are a different place. Near 50 km the temperature is about 30 to 70 C, and the air pressure is close to that at sea level on Earth [14]. The lower cloud layer (47.5 to 50.5 km) is at about 60 C and the same pressure as sea level [1]. In this review, "the clouds" means the layer from 48 to 70 km.
@@ -113,7 +124,7 @@ I reran several claims on public data. The main files are `lnms_deconvolution/NO
 
 - The registered Amendment 15 tests count against any process that uses up water to remove SO2. That includes a light-driven sulfur cycle, which could be biological. Measured water at 60 to 65 km is 1 to 20 ppm, and those processes leave under 0.01 ppm in my model. This result depends on the model.
 - **Amendment 16.** No candidate dry solid passes all four registered tests. Two routes to elemental sulfur stay open. A test with the 22 GHz water line cannot work by design, because water changes the planet's radio brightness by only about 0.1%.
-- **Amendment 16F (registered).** From published radio brightness measured with the Very Large Array (VLA) radio telescope, my model gives 85 to 140 ppm of SO2 deep below the clouds. These are the best fits across all the unknowns. The result passes its registered check. The pass is near the top of the allowed range and disagrees with one older paper. I have not yet run the VLA data from 2011 on.
+- **Amendment 16F (registered).** From published radio brightness measured with the Very Large Array (VLA) radio telescope, my model gives 85 to 140 ppm of SO2 deep below the clouds. These are the best fits across all the unknowns. The result passes its registered check. The pass is near the top of the allowed range and disagrees with one older paper. The archive data after 2019 could not be used (Amendments 18A to 18C, below).
 - **iSHELL, 3 January 2019 (Amendments 17, 19 and 20).** I tried three ways to model one night of spectra, for which a published paper gives 160 ppm of SO2. Each model had to recover that value, and the carbon monoxide (CO) value, before I used it on other nights. None passed.
   1. Amendment 17 (registered): a model that ignores light scattered by the clouds. It needed too much scattered light (0.66 against a limit of 0.5), and the fit was poor.
   2. Amendment 19 (registered): my own code for light scattered in the clouds, built like the one Marcq et al. used [33]. It passes its own checks and the scattered-light limit (0.31). But the fit sends SO2 to 0 ppm and puts CO 21% too high, and the fit is even worse.
