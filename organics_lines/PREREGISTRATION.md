@@ -725,3 +725,44 @@ Venus forward model was run or any Venus line depth was fitted. Nothing below wa
 - Scattered light: model = order scale x [V + s x T], with V the convolved night-side model normalized to 1 at its
   continuum peak near 4250 cm-1 and T the convolved telluric transmission. s > 0.5 excludes the frame group.
 - Errors on the data: per-pixel errors from the extraction; fit covariance scaled by reduced chi2 (17A).
+
+### Amendment 18 (2026-12-19): VIRTIS-H night-side spectra, January to June 2011
+Written and committed before any VIRTIS-H file or archive file list is searched for, downloaded or opened.
+Known before writing: the Amendment 17 line-by-line model failed on iSHELL (its 2.3 um window is far too opaque at
+3990 to 4060 cm-1). So this amendment does not use an absolute retrieval. It uses a differential band-ratio method
+anchored on a published VIRTIS-H value.
+- Data: public Venus Express VIRTIS-H calibrated spectra (PSA) from 2011-01-01 to 2011-06-30 (test set) and from
+  2006-05-01 to 2007-12-31 (reference set, the Marcq et al. 2008 period). Night side only: solar incidence > 95 deg,
+  emission angle < 60 deg, latitude 50S to 50N. Spectra flagged bad in the archive are dropped. If VIRTIS-H took no
+  usable night-side data in the test period, the result is "not available".
+- Quality: for each set, noise = robust sd of the 2.20 to 2.27 um radiance about a straight line, per spectrum. If the
+  2011 median noise is more than 3 times the reference median, the 2011 set is "not usable".
+- Averaging: spectra are averaged in 10 deg latitude bins and in emission angle bins (0 to 30, 30 to 60 deg). Only
+  bins present in both sets are compared.
+- Indices (radiance ratios; each is a feature window over a reference window):
+  SO2: 2.455 to 2.465 um over 2.440 to 2.446 um. H2O: 2.385 to 2.395 over 2.360 to 2.370 um.
+  Control (CO): 2.305 to 2.320 over 2.290 to 2.300 um.
+  If an index window turns out to fall off the detector range of an order, the nearest wavelengths within 0.01 um
+  that stay in range are used and the shift is reported.
+- Change per bin: d = ln R(2011) - ln R(reference), error from 1000 bootstrap resamples of spectra in each bin.
+  Combined over bins by inverse-variance weighting.
+- Conversion: d ln q = d / s, with s = d ln R / d ln q from the 08/09 forward model degraded to VIRTIS-H resolution
+  (FWHM 0.0015 um near 2.4 um), at nominal SO2 130 ppm and H2O 30 ppm. Because that model failed its absolute test,
+  s is given a factor 2 error (s/2 to 2s), folded into the result. SO2(2011) = 130 x exp(d/s) ppm with the Marcq 2008
+  error (+/-50 ppm) and the s range combined. H2O(2011) = 31 x exp(d/s) ppm likewise (31 +/- 2, Marcq 2008).
+- Validation (null test, must pass first): the same method applied to 2006 against 2007 within the reference set
+  must give |d| < 2 sigma for SO2 and H2O, and the control index must give |d| < 2 sigma between 2011 and reference
+  after the latitude matching. If either fails, stop: no 2011 value is reported as a measurement.
+- Use: a validated SO2(2011) joins the deep SO2 epochs for 16B and 16C (registered rules unchanged), and a validated
+  H2O(2011) is the first 2011+ deep water epoch for 16A. A value whose 1 sigma error exceeds 50% of its value is
+  reported but not used for 16B.
+
+### Amendment 18A (2026-12-19): VLA data selection for 16F from 2011 on
+Written before any NRAO archive search or download request is made.
+- Data: VLA project 21A-260 and every VLA calibration or test project (TCAL, TSKY, TDEM and similar codes) with Venus
+  scans from 2011 to 2025, in bands C, X, Ku and K (4 to 26.5 GHz), plus any other public project with Venus scans in
+  those bands. Downloads are requested through the NRAO archive with the user's email (approved by the user).
+- Calibration: the VLA pipeline (CASA) or the archive's calibrated products, flux scale from 3C286, 3C138 or 3C48
+  (Perley and Butler 2017 scale). Measurement and retrieval exactly as Amendment 16F and 16F-1 (validation already
+  passed). One epoch per observing day.
+- If the data are not delivered within this work session, the VLA epochs are "pending", not failed.
