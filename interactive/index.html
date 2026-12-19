@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venus cloud evidence walkthrough</title>
-<meta name="claude:search" content="An interactive walkthrough of five reanalyses of claimed signs of life in Venus's clouds: phosphine in 1978 probe mass spectra, phosphine in ALMA and JCMT radio spectra, glycine, and the ultraviolet absorber. The reader steps through each claim, switches models, baseline recipes and observing campaigns, and sees how the claimed signal compares with line-free positions. It reads like an interactive figure supplement to a journal article.">
+<meta name="claude:search" content="An interactive walkthrough of five reanalyses of claimed signs of life in Venus's clouds: phosphine in 1978 probe mass spectra, phosphine in ALMA and JCMT radio spectra, glycine, and the ultraviolet absorber. The reader steps through each claim, switches models, baseline recipes and observing campaigns, and sees how the claimed signal compares with line-free positions. A final scroll-driven descent shows the chemical makeup of each cloud layer from 90 km to the surface, with a depth gauge and a zooming lens. It reads like a journal figure supplement or a museum exhibit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,40 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
 .scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 @media(max-width:600px){table{font-size:13px}}
+:root{--l1:light-dark(#f6f1dc,#2a2836);--l2:light-dark(#f1e3a8,#3b3426);--l3:light-dark(#e9c977,#4a3a1f);--l4:light-dark(#dca657,#55391c);--l5:light-dark(#c98a52,#4c2e1d);--l6:light-dark(#a8664a,#3d2219)}
+.descent{padding:24px 0}
+.dintro{max-width:760px}.dintro p{margin:0 0 12px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.dpanel{position:sticky;top:0;z-index:1;background:var(--bg);display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.dcol{width:100%;height:170px;border-radius:8px;display:block}
+.dside{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.read small{display:block;color:var(--muted);font-size:13px}.read .k{font-size:28px}
+.lens{width:120px;height:120px}.zlab{grid-column:1/-1;color:var(--muted);font-size:13px}
+@media(max-width:899px){.read .k{font-size:24px}.read b{font-size:14px}}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+ .dpanel{top:72px;align-self:start;grid-template-columns:110px minmax(0,1fr);border:0;padding:0}
+ .dcol{height:calc(100vh - 110px);max-height:620px}.dside{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .read{grid-template-columns:minmax(0,1fr)}.read .k{font-size:40px}.lens{width:min(100%,240px);height:auto;aspect-ratio:1}}
+.dcol .cl{fill:var(--ink);font:12px Inter,system-ui,sans-serif}
+.dcol .pv{stroke:var(--ink);stroke-width:2}.dcol .pl{stroke:var(--claim);stroke-width:2}.dcol .pc{fill:var(--claim);stroke:var(--bg);stroke-width:2}
+.lens .rim{fill:none;stroke:var(--ink);stroke-width:3}.lens .dot{fill:var(--ink);opacity:.35}
+.lens .drop{fill:var(--bg);fill-opacity:.55;stroke:var(--ink);stroke-width:1.2}.lens .mol{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.lens .lt{fill:var(--ink);font:600 13px Inter,system-ui,sans-serif}
+.cards{display:grid;gap:28px;padding-bottom:30vh}
+.layer{border-left:8px solid var(--c);padding:4px 0 4px 16px}
+.layer h3{font:600 clamp(22px,2.6vw,28px)/1.1 Spectral,Georgia,serif;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.layer h3 span{font:500 15px Inter,system-ui,sans-serif;color:var(--muted)}
+.tier{padding:8px 12px;margin:0 0 6px;border-radius:8px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.tier h4{margin:0 0 4px;font-size:15px}.tier p{margin:0 0 8px;max-width:64ch}
+.layer.on .tier.lit{background:var(--band);border-color:var(--rule)}
+.gas{display:grid;gap:8px;margin:4px 0 6px}
+.g{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 10px;align-items:center}.g small{grid-column:2;color:var(--muted);font-size:13px}
+.track{position:relative;height:12px;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+.track i{position:absolute;top:1px;bottom:1px;border-radius:5px;background:var(--accent)}
+.g-u i{background:transparent;border:2px solid var(--accent)}
+.g-c i{background:repeating-linear-gradient(135deg,var(--claim) 0 4px,transparent 4px 8px);border:1px solid var(--claim)}
+.ticks{border:0;background:none;height:16px}.ticks span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--muted);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+@media(prefers-reduced-motion:reduce){.tier{transition:none}}
 </style>
 </head>
 <body>
@@ -88,7 +122,8 @@ const STEPS = [
  {id:'alma', nav:'2. Phosphine above, ALMA'},
  {id:'jcmt', nav:'3. Phosphine above, JCMT'},
  {id:'glycine', nav:'4. Glycine'},
- {id:'uv', nav:'5. UV absorber'}];
+ {id:'uv', nav:'5. UV absorber'},
+ {id:'descent', nav:'6. Down through the clouds'}];
 
 const nav = document.getElementById('nav'), main = document.getElementById('main');
 nav.innerHTML = STEPS.map((s, i) => `<button id="nav-${s.id}" data-i="${i}">${s.nav}</button>`).join('');
@@ -105,7 +140,8 @@ function overview(){
    [2, 'Phosphine above the clouds (ALMA, 2019)', `Line-free positions cross naive 3σ in ${pct(almaRange[0])} to ${pct(almaRange[1])} of cases`, 'Not detected'],
    [3, 'Phosphine above the clouds (JCMT, 2017 to 2025)', `${jPass} of ${E.jcmt.length} campaigns pass the pre-registered threshold`, 'Not detected'],
    [4, 'Glycine (ALMA compact array)', `Signal-to-noise ${f1(glyRange[1])} to ${f1(glyRange[0])}, claim ${E.glycine.claimed_snr}`, 'Not supported'],
-   [5, 'The ultraviolet absorber', `Best fit: ${best.name}, but chemically doubtful`, 'Unidentified']];
+   [5, 'The ultraviolet absorber', `Best fit: ${best.name}, but chemically doubtful`, 'Unidentified'],
+   [6, 'Down through the clouds, 90 km to the surface', 'What each layer holds, measured or only claimed', 'Composition']];
   return `<section class="step"><div class="text">
    <h2>No signal requires biology</h2>
    <p>I reran every life-relevant claim I could test on its own public data. None survives as a detection. They fail for the same reason: significance was measured against Gaussian noise, but the real noise is correlated and much larger.</p>
@@ -319,9 +355,130 @@ function drawUv(){
    .each(function(){ const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > lw - 14 && s.length > 4){ s = s.slice(0, -2); t.text(s + '…'); } });
 }
 
+/* ---------- 6. Descent through the clouds ---------- */
+// Conditions: Pioneer Venus Large Probe values from the LNMS table at 59.9, 55.4, 51.3 and 48.4 km;
+// the rest are rounded reference-atmosphere values (VIRA), marked "about" on the page.
+const PT = [[90,175,0.0004],[80,195,0.004],[70,230,0.04],[65,243,0.1],[59.9,269,0.22],[55.4,295,0.47],[51.3,336,0.84],[48.4,361,1.23],[45,385,1.9],[40,417,3.5],[31,490,9],[20,580,22],[10,660,48],[0,737,92]];
+const MEAS = [59.9, 55.4, 51.3, 48.4];
+// kind: m measured, u upper limit only, c claimed or fitted but unconfirmed. Values in ppm.
+const LAYERS = [
+ {id:'haze-up', name:'Upper haze', top:90, bot:70, col:'--l1', drops:[[0.15,40]], mol:['H₂SO₄','H₂O'],
+  glance:'A thin haze above the yellow-white deck that telescopes see as the face of Venus. Cold (about −40 to −100 °C) and very thin air. Sunlight is strong enough here to split molecules.',
+  gases:[['SO₂',0.02,1,'m','varies with time, from tens of ppb to about 1 ppm'],['H₂O',1,3,'m','about 1 to 3 ppm'],['CO',30,60,'m','about 30 to 60 ppm, rising with height'],['HCl',0.1,0.4,'m','about 0.1 to 0.4 ppm'],['PH₃',0.001,0.02,'c','claimed 1 to 20 ppb (ALMA, JCMT)'],['Benzene',0.0005,0.003,'u','telescope limit about 1.5 to 3 ppb (60 to 80 km)']],
+  drop:'Small sulfuric acid droplets, mostly under half a micron. They form from the products of the chemistry just above.',
+  closer:'Ultraviolet light splits CO₂ into CO and oxygen, and SO₂ into SO and oxygen. The oxygen turns SO₂ into SO₃, and SO₃ plus water makes sulfuric acid. This is the factory for the whole cloud deck below.',
+  open:() => `<b>Phosphine.</b> The 2020 claim placed about 20 ppb here. On the same public data, ALMA gives any answer from the baseline recipe (step 2), and ${jPass} of ${E.jcmt.length} JCMT campaigns pass the pre-registered test (step 3). <b>Verdict: not detected.</b>`},
+ {id:'cloud-up', name:'Upper cloud', top:70, bot:57, col:'--l2', drops:[[0.2,26],[1,10]], mol:['H₂SO₄','H₂O','absorber?'],
+  glance:'The visible cloud tops. Here an unknown substance absorbs ultraviolet light and paints the dark streaks seen in UV images. Temperatures climb from about −40 °C to about 0 °C (269 K at 59.9 km).',
+  gases:[['SO₂',1,50,'m','falls from tens of ppm to under 1 ppm through the cloud'],['H₂O',1,20,'m','1 to 20 ppm at 60 to 65 km'],['CO',30,45,'m','about 30 to 45 ppm'],['O₂',0.001,0.3,'u','never measured, limit 300 ppb'],['Benzene',0.0005,0.003,'u','limit about 1.5 to 3 ppb']],
+  drop:'Two families of droplets: about 0.2 micron and about 1 micron across. They are about 75 to 85% sulfuric acid, with an estimated pH of −1.5 to 0.5.',
+  closer:'The ultraviolet absorber sits at 57 to 70 km, and every candidate fits best here. Iron chloride, the usual answer, fails on supply: it needs at least 100 times more iron than any known source can keep aloft. Dyes made from small aldehydes in acid fit the spectra as well.',
+  open:() => `<b>Oxygen</b> here has never been measured. It decides whether formaldehyde can bring enough carbon into the droplets. <b>Water</b> here is too high for any SO₂ removal that uses water up, including a sunlight-driven sulfur cycle that life might run. <b>UV absorber verdict: unidentified</b> (step 5).`},
+ {id:'cloud-mid', name:'Middle cloud', top:57, bot:50.5, col:'--l3', drops:[[0.2,18],[1,10],[4,4]], mol:['H₂SO₄','H₂O','mode 3?'],
+  glance:'The layer with Earth-like conditions: 0.47 bar and 22 °C at 55.4 km, 0.84 bar and 63 °C at 51.3 km. This is the band most proposals for cloud life point to.',
+  gases:[['SO₂',16,96,'m','radio occultation at 51 to 54 km: median 30 to 49 ppm (weak constraint)'],['H₂S',3,14,'c','extra ~8 ppm in my 1978 refit at 51.3 km'],['PH₃',0.1,10,'c','1978 mass 34 read as phosphine, 1% to 85% of that signal'],['NH₃',0.1,10,'c','tentative, unpublished']],
+  drop:'A third, larger family appears: "mode 3", larger than 7 micron, 10 to 50 per cubic cm. Nobody knows what it is: large acid drops, salts, or an instrument artifact.',
+  closer:'The 1978 Pioneer Venus mass spectrometer sampled here. Its mass-34 signal is real, but hydrogen sulfide fits it as well as or better than phosphine (step 1). Water it reports (370 to 880 ppm) is water released from acid on its hot inlet, not wetter air.',
+  open:() => `<b>Phosphine in the clouds: not required.</b> <b>Ammonia: unconfirmed.</b> It rests on a tentative report and a tight limit at the cloud tops. The best way to settle this layer is a balloon that stays at 52 to 55 km for days.`},
+ {id:'cloud-low', name:'Lower cloud', top:50.5, bot:47.5, col:'--l4', drops:[[1,8],[4,9]], mol:['H₂SO₄','Fe sulfate?','P?'],
+  glance:'The densest part of the deck and its base: 1.23 bar and 88 °C at 48.4 km. Below here the droplets start to evaporate.',
+  gases:[['SO₂',100,150,'m','about 130 ppm, the value just below the clouds'],['H₂O',20,40,'m','about 30 ppm below the clouds'],['H₂S',0.1,5,'u','remote limits near 5 ppm'],['CO',20,60,'u','about 20 to 30 ppm below, limit near 60']],
+  drop:'Mostly large droplets of the strongest acid, up to about 98%. On a water-activity scale where pure water is 1, they score 0.004 or less. The driest place Earth life grows scores 0.585.',
+  closer:'Vega 1 and 2 tentatively found phosphorus in particles at 52 to 47 km. The 1978 phosphorus behaves like phosphorus in cloud particles, not phosphine gas. A 2025 reanalysis reads the particles as about 60% water with iron sulfate and acid; that needs an independent check.',
+  open:() => `<b>Open:</b> what the phosphorus is, what the large particles are, and where the SO₂ goes. SO₂ falls from about 130 ppm below the clouds to under 1 ppm above them. If it is stored rather than destroyed, elemental sulfur is the likeliest store.`},
+ {id:'haze-low', name:'Lower haze', top:47.5, bot:31, col:'--l5', drops:[[0.3,14]], mol:['acid vapor','SO₃','H₂O'],
+  glance:'Hot, clear-ish haze, from about 100 °C to over 200 °C. Falling acid evaporates here and breaks into SO₃ and water, which rise and rebuild the cloud.',
+  gases:[['SO₂',130,180,'m','160 ppm (IRTF, 2019), 130 to 180 ppm'],['H₂SO₄',4,40,'m','vapor peak about 23 ppm at low latitudes (my radio occultation)'],['H₂O',25,35,'m','about 30 ppm'],['CO',20,30,'m','27.7 ppm on the 2019 night'],['OCS',1,5,'m','a few ppm near 33 km, more lower down']],
+  drop:'Sparse sub-micron particles. One proposal puts dried-out spores here, waiting to be lifted back up. No detection.',
+  closer:'Infrared windows on the night side see this layer, so its gases are measured from orbit and from telescopes. Water and SO₂ here are the inputs to every test of where SO₂ goes.',
+  open:() => `<b>Not measured after 2019.</b> I tried three routes for deep SO₂ (iSHELL, VIRTIS-H, the VLA). Each failed its own registered check, so this work adds no new value here.`},
+ {id:'surface', name:'Below to the surface', top:31, bot:0, col:'--l6', drops:[], mol:['CO₂','N₂','SO₂'],
+  glance:'Clear, crushing and hot: 92 bar and about 465 °C at the surface. No one looks for life here.',
+  gases:[['SO₂',100,180,'m','about 130 to 180 ppm'],['OCS',1,20,'m','rises toward the surface'],['H₂O',25,35,'m','about 30 ppm']],
+  drop:'No cloud particles. Gas only.',
+  closer:'If the cloud stores SO₂ as elemental sulfur, that sulfur falls and turns back into SO₂ near 10 km, closing the cycle. The Pioneer Venus inlet was blocked by cloud material from about 50 to 26 km, so the 1978 data say little about this zone.',
+  open:() => `<b>Next:</b> a mass spectrometer with four times the 1978 resolution, an acidity sensor on the particle inlet, and lab work in concentrated acid.`}];
+
+function ptAt(a){ for (let i = 0; i < PT.length - 1; i++){ const [z0,t0,p0] = PT[i], [z1,t1,p1] = PT[i+1];
+  if (a <= z0 && a >= z1){ const f = (z0 - a) / (z0 - z1); return [t0 + f * (t1 - t0), Math.exp(Math.log(p0) + f * (Math.log(p1) - Math.log(p0)))]; } }
+  return [PT.at(-1)[1], PT.at(-1)[2]]; }
+const lx = v => Math.max(0, Math.min(100, (Math.log10(v) + 3) / 6 * 100)); // 1 ppb .. 1000 ppm
+const KIND = {m:'measured', u:'upper limit only', c:'claimed, not confirmed'};
+function fmtP(p){ return p < 0.01 ? p.toPrecision(1) + ' bar' : (p < 10 ? p.toFixed(2) : p.toFixed(0)) + ' bar'; }
+
+function descent(){
+  const card = (L, i) => `<article class="layer" id="ly-${L.id}" data-i="${i}" style="--c:var(${L.col})">
+   <h3>${L.name}<span>${L.top} to ${L.bot} km</span></h3>
+   <div class="tier" data-t="0"><h4>At a glance</h4><p>${L.glance}</p></div>
+   <div class="tier" data-t="1"><h4>In the air</h4>
+    <div class="gas">${L.gases.map(([g, lo, hi, k, note]) => `<div class="g g-${k}"><b>${g}</b><div class="track"><i style="left:${k === 'u' ? 0 : lx(lo)}%;width:${Math.max(1.5, lx(hi) - (k === 'u' ? 0 : lx(lo)))}%"></i></div><small>${note} · ${KIND[k]}</small></div>`).join('')}
+    <div class="g scale"><b></b><div class="track ticks"><span style="left:0">1 ppb</span><span style="left:50%">1 ppm</span><span style="left:100%">1000 ppm</span></div></div></div></div>
+   <div class="tier" data-t="2"><h4>In the droplets</h4><p>${L.drop}</p><p>${L.closer}</p></div>
+   <div class="tier" data-t="3"><h4>Claims and open questions</h4><p>${L.open()}</p></div>
+  </article>`;
+  return `<section class="descent"><div class="text dintro">
+   <span class="verdict">Composition by height</span>
+   <h2>Down through the clouds, layer by layer</h2>
+   <p>Scroll to descend from the haze at 90 km to the surface. The gauge tracks your height, pressure and temperature. The lens zooms in as you move through each layer: first the layer, then a droplet, then what is inside it. Every layer is about 96.5% CO₂ and 3.5% N₂. The cards list the rest.</p>
+   <p class="cap">Bars sit on a log scale from 1 ppb to 1000 ppm. Solid: measured. Hollow: upper limit only, so anywhere along the bar or lower. Striped: claimed or fitted, not confirmed. Conditions at 59.9, 55.4, 51.3 and 48.4 km are the 1978 Pioneer Venus probe values; the others are rounded reference values.</p></div>
+   <div class="dgrid"><div class="dpanel" aria-hidden="true">
+    <svg id="d-col" class="dcol"></svg>
+    <div class="dside"><div class="read"><div><small>Height</small><span class="k" id="r-alt">90 km</span></div><div><small>Pressure</small><b id="r-p"></b></div><div><small>Temperature</small><b id="r-t"></b></div><div><small>Layer</small><b id="r-l"></b></div></div>
+    <svg id="d-lens" class="lens" viewBox="-100 -100 200 200"></svg><small id="r-z" class="zlab"></small></div></div>
+   <div class="cards">${LAYERS.map(card).join('')}
+   <p class="cap">How this display works: scrolling stands for descending, as in <a href="https://neal.fun/deep-sea/">The Deep Sea</a>, which shows depth and zone names as you scroll down the ocean. The lens borrows the zoom steps of the Eames film <a href="https://en.wikipedia.org/wiki/Powers_of_Ten_(film)">Powers of Ten</a>. Splitting each stop into a quick look and deeper panels follows layered museum labels, as in the Smithsonian's <a href="https://airandspace.si.edu/exhibitions/griffin-exploring-planets">Exploring the Planets gallery</a>. Everything stays readable without scrolling effects.</p></div></div></section>`;
+}
+
+let dState = {i:-1, t:-1, z:-1}, dBound = false, dRaf = 0;
+const zH = a => a >= 30 ? (90 - a) / 60 * 0.86 : 0.86 + (30 - a) / 30 * 0.14; // height fraction, the deep zone compressed
+function drawDescent(){
+  const col = document.getElementById('d-col'); if (!col) return;
+  const W = col.clientWidth || 110, H = col.clientHeight || 420;
+  col.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  col.innerHTML = LAYERS.map(L => { const y0 = zH(L.top) * H, y1 = zH(L.bot) * H;
+    return `<rect x="0" y="${y0}" width="${W}" height="${y1 - y0}" fill="var(${L.col})"/><text x="6" y="${y0 + 14}" class="cl">${L.top} km</text>`; }).join('')
+   + MEAS.map(a => `<line x1="${W - 10}" x2="${W}" y1="${zH(a) * H}" y2="${zH(a) * H}" class="pv"/>`).join('')
+   + `<g id="d-probe"><line x1="0" x2="${W}" y1="0" y2="0" class="pl"/><circle cx="${W / 2}" cy="0" r="7" class="pc"/></g>`;
+  dState = {i:-1, t:-1, z:-1};
+  if (!dBound){ dBound = true; addEventListener('scroll', () => { if (!dRaf) dRaf = requestAnimationFrame(() => { dRaf = 0; dUpdate(); }); }, {passive: true}); }
+  dUpdate();
+}
+function dUpdate(){
+  const cards = [...document.querySelectorAll('.layer')]; if (!cards.length) return;
+  const mid = innerHeight * 0.45; let i = 0, f = 0;
+  for (const [j, c] of cards.entries()){ const r = c.getBoundingClientRect(); if (r.top <= mid){ i = j; f = Math.max(0, Math.min(1, (mid - r.top) / r.height)); } }
+  if (cards[0].getBoundingClientRect().top > mid) f = 0;
+  const L = LAYERS[i], a = L.top - f * (L.top - L.bot), [T, P] = ptAt(a);
+  const col = document.getElementById('d-col'), H = col.clientHeight || 420;
+  document.getElementById('d-probe').setAttribute('transform', `translate(0 ${zH(a) * H})`);
+  document.getElementById('r-alt').textContent = a.toFixed(a < 10 ? 1 : 0) + ' km';
+  const exact = MEAS.find(m => Math.abs(m - a) < 0.3);
+  document.getElementById('r-p').textContent = (exact ? '' : 'about ') + fmtP(P);
+  document.getElementById('r-t').textContent = (exact ? '' : 'about ') + Math.round(T - 273) + ' °C';
+  document.getElementById('r-l').textContent = L.name;
+  const t = Math.min(3, Math.floor(f * 4)), z = Math.min(2, Math.floor(f * 3));
+  if (i !== dState.i || t !== dState.t){ cards.forEach((c, j) => { c.classList.toggle('on', j === i);
+    c.querySelectorAll('.tier').forEach(d => d.classList.toggle('lit', j === i && +d.dataset.t <= t)); }); }
+  if (i !== dState.i || z !== dState.z) lens(L, z);
+  dState = {i, t, z};
+}
+function lens(L, z){
+  const g = document.getElementById('d-lens'), rnd = (s => () => (s = (s * 9301 + 49297) % 233280) / 233280)(L.top * 7 + 3);
+  let s = `<defs><clipPath id="lc"><circle r="92"/></clipPath></defs><circle r="96" class="rim"/><g clip-path="url(#lc)"><rect x="-100" y="-100" width="200" height="200" fill="var(${L.col})"/>`;
+  if (z === 0){ const n = L.drops.reduce((t, d) => t + d[1], 0) * 4; for (let k = 0; k < n; k++) s += `<circle cx="${rnd() * 200 - 100}" cy="${rnd() * 200 - 100}" r="${0.8 + rnd() * 1.6}" class="dot"/>`; }
+  if (z === 1){ if (!L.drops.length) s += `<text y="5" text-anchor="middle" class="lt">gas only</text>`;
+    L.drops.forEach(([d, n], j) => { for (let k = 0; k < Math.min(n, 12); k++){ const r = 4 + Math.sqrt(d) * 9; s += `<circle cx="${rnd() * 150 - 75}" cy="${rnd() * 150 - 75}" r="${r}" class="drop"/>`; } });
+    }
+  if (z === 2) L.mol.forEach((m, j) => { const ang = j / L.mol.length * 2 * Math.PI - Math.PI / 2, x = Math.cos(ang) * 46, y = Math.sin(ang) * 46;
+    s += `<circle cx="${x}" cy="${y}" r="36" class="mol"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="lt">${m}</text>`; });
+  g.innerHTML = s + '</g>';
+  const sz = L.drops.map(([d]) => d < 1 ? d + ' µm' : d === 1 ? '1 µm' : 'mode 3, over 7 µm').join(', ');
+  document.getElementById('r-z').textContent = ['Lens: the layer', 'Lens: droplets' + (sz ? ', about ' + sz : ', none here'), 'Lens: main ingredients'][z];
+}
+
 /* ---------- routing ---------- */
-const RENDER = [overview, massSpec, alma, jcmt, glycine, uv];
-const DRAW = [null, drawLnms, drawAlma, drawJcmt, drawGly, drawUv];
+const RENDER = [overview, massSpec, alma, jcmt, glycine, uv, descent];
+const DRAW = [null, drawLnms, drawAlma, drawJcmt, drawGly, drawUv, drawDescent];
 let cur = 0;
 function go(i, push = true){
   cur = Math.max(0, Math.min(STEPS.length - 1, i));
