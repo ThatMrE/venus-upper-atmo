@@ -4,7 +4,7 @@
 
 ## Bottom line
 
-None of the claimed signs of life in or above Venus's clouds holds up when you rerun it on its own public data. Three real puzzles remain: SO2 vanishing inside the clouds, an unidentified ultraviolet absorber, and large "mode 3" particles of unknown composition. A fourth puzzle comes from the 1978 Pioneer Venus probe: a real phosphorus ion. The data allow non-biological explanations for all four, but none of them is fully solved. The most useful new result is about water. The cloud layer at 60 to 65 km holds too much water for any SO2 sink that uses water up, and that includes a light-driven (possibly biological) sulfur cycle.
+None of the claimed signs of life in or above Venus's clouds holds up when you rerun it on its own public data. Three real puzzles remain: SO2 vanishing inside the clouds, an unidentified ultraviolet absorber, and large "mode 3" particles of unknown composition. A fourth puzzle comes from the 1978 Pioneer Venus probe: a real phosphorus ion. The data allow non-biological explanations for all four, but none of them is fully solved. The most useful new result is about water. The cloud layer at 60 to 65 km holds too much water for any SO2 sink that uses water up, and that includes a light-driven (possibly biological) sulfur cycle. My attempts to measure deep SO2 and water from 2011 on with infrared spectra failed their own validation checks, so radio data are now the only open route for that.
 
 Labels used below: **registered** means the test and its decision rule were committed to the repository before I looked at the data. **Post hoc** means the analysis came after seeing the data; treat those results as leads, not tests.
 
@@ -59,6 +59,18 @@ SO2 falls from about 130 ppm below the clouds to under 1 ppm above them. Gas che
 
 **Reading:** the only sink class that survives every test I could run is water-free storage: a base or polymer that binds SO2 and rains out as solid. That links the SO2 puzzle to the mode 3 puzzle, since the stored solid would be a large part of the lower-cloud particle mass. Plain photochemistry also survives if cloud mixing is about 4e3 to 6e3 cm2/s.
 
+**Update (Amendment 16D, registered criteria):** I then checked named water-free solids one by one. None is viable. Polysulfones, calcium and magnesium sulfite, ammonium sulfite and nitrosyl sulfate all fail. Two candidates stay open, and both are elemental sulfur: sulfur made when CO reduces SO2 (no measured rate) and Claus sulfur (but there is no H2S supply in the acid cloud). No candidate matches the mode 3 refractive index (1.32; all candidates are above 1.45). So "water-free storage" survives as a class, but only elemental sulfur is left inside it.
+
+**Measuring deep SO2 and water from 2011 on (Amendments 16E to 20):** tests 15B and 15C need below-cloud values for more years.
+
+| Test | Verdict |
+|---|---|
+| 16E Water from the VLA 22 GHz line | **Cannot work by design.** Water changes the disc temperature by about 0.1%, 12 to 50 times below the registered threshold. |
+| 16F Deep SO2 from published VLA disc temperatures | **Passes** its registered validation. Deep SO2 85 to 140 ppm (best fits over all nuisances), on the high side. |
+| 17, 19, 20 iSHELL, validation night 2019-01-03 | **Failed, iSHELL closed.** Three forward models (no scattering, my scattering code, published CO2 far wings) could not recover the published 160 ppm SO2. The last two sent SO2 to 0 ppm. Amendment 20 was post hoc. No iSHELL value is reported. |
+| 18 VIRTIS-H band ratios, January to June 2011 | **Failed, closed.** The 2006 against 2007 null test was undefined (weak signal, some negative averages). A post hoc check showed even the CO control ratio moves by up to 0.3 between years. No 2011 value is reported. |
+| 18A VLA archive data from 2011 on | Pending. The NRAO archive needs a login, so the data request waits on a manual submission. |
+
 The Pioneer Venus mass spectrometer cannot test sulfur, ammonia or hydrogen at cloud level. Its listed masses are blends of partly resolved peaks, and the apparent "excess sulfur" turned out to be O2+.
 
 ## 4. The phosphorus ion
@@ -98,7 +110,10 @@ The 30.973 amu channel holds a real phosphorus ion that follows the incoming gas
 | SO2 removed by photochemical O2 | At most 10 to 15% (CO budget) |
 | SO2 removed by light-driven or biological S disproportionation | Disfavoured by cloud water (15A) |
 | SO2 stored as ammonium salt | Disfavoured by cloud water; ammonia unmeasured |
-| SO2 stored by a water-free base or polymer | Open; survives all runnable tests |
+| SO2 stored by a water-free base or polymer | Excluded for every named solid (16D) |
+| SO2 stored as elemental sulfur | Open; no measured rate for CO reduction of SO2 |
+| Deep water from VLA 22 GHz | Not testable by design (16E) |
+| Deep SO2 from iSHELL or VIRTIS-H band ratios | Not measured; validation failed (17 to 20) |
 | Phosphine as the P+ carrier | Excluded by quantity |
 | Aerosol phosphorus as the P+ carrier | Open, post hoc lead |
 | FeO at mass 72 | Follows an inlet artifact |
@@ -108,7 +123,7 @@ The 30.973 amu channel holds a real phosphorus ion that follows the incoming gas
 1. **Lab UV spectra** of aldehyde products in 75 to 96% sulfuric acid at 250 to 300 K, with band strengths. This decides the absorber.
 2. **Run the frozen JCMT phosphine test** on each new campaign, and extend it to the broad line wings.
 3. **Find a water-free SO2 storage chemistry** and look for its solid in mode 3 particles. A measurement that tells sulfite or sulfone from sulfate in falling particles would test the storage idea directly.
-4. **Below-cloud water and SO2 from 2011 on** (2.3 µm night-side window). These unlock tests 15B and 15C.
+4. **Below-cloud SO2 from 2011 on, by radio.** Submit the NRAO request and run the VLA series (18A). The infrared routes failed validation: iSHELL needs a CO2 far-wing model that recovers a known SO2 value, and VIRTIS-H needs offset removal and a full retrieval per spectrum. These unlock tests 15B and 15C.
 5. **Lab scans of phosphorus compounds** on a hot-filament ion source, or the probe's filament settings from the NASA Ames final report.
 6. **A droplet-release test** on a copy of the 1978 inlet (masses 31 to 34 and 72 to 78).
 7. **Mission level:** a mass spectrometer with resolving power above 3,500, an in situ ammonia and water sensor in the middle cloud, and a long-lived balloon near 52 to 55 km.
