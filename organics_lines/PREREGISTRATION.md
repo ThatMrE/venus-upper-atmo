@@ -766,3 +766,26 @@ Written before any NRAO archive search or download request is made.
   (Perley and Butler 2017 scale). Measurement and retrieval exactly as Amendment 16F and 16F-1 (validation already
   passed). One epoch per observing day.
 - If the data are not delivered within this work session, the VLA epochs are "pending", not failed.
+
+### Amendment 19 (2026-12-19, POST HOC): night-side radiative transfer with scattering clouds
+Written after the Amendment 17 forward model failed on iSHELL 2019-01-03 (scattered-light term 0.66, reduced chi2
+131, window far too opaque at 3990 to 4060 cm-1). It is labelled post hoc for that reason. It is committed before
+the new model is run on any Venus spectrum and before any VIRTIS-H index is computed.
+- Radiative transfer: thermal emission with multiple scattering. Two-stream fluxes (Toon et al. 1989, hemispheric
+  mean for thermal sources, delta-M scaled Henyey-Greenstein phase function), then the emergent intensity at the
+  observed mu by integrating the two-stream source function along the line of sight (Toon et al. 1989 source-function
+  method). Layers every 2 km from 0 to 70 km. Same spectral grid and gas cross sections as 08 (17A/17B choices kept).
+- Clouds: 75 wt% H2SO4 droplets, log-normal modes 1, 2, 2' and 3 with the Pollack et al. 1993 radii and widths
+  (0.30 um / 1.56, 1.0 / 1.29, 1.4 / 1.23, 3.65 / 1.28) and their nominal vertical number-density profiles
+  (lower haze 31 to 48 km, cloud 48 to 70 km). Mie optical properties at 2.4 um from the 75% H2SO4 refractive index
+  of Palmer and Williams 1975. If a citable value cannot be found, n = 1.42 and k = 1e-3 are used, with k x 3 and
+  k / 3 as a nuisance pair. One free factor scales the total cloud optical depth (replaces the grey cloud of 17A).
+- Fit: as 09 (per-order linear scale, telluric fixed, Doppler shift, FWHM, continuum factor, SO2, CO free) plus
+  the cloud factor. The scattered-light test is unchanged (s > 0.5 excludes the frame group).
+- Validation: the Amendment 17 stop rule, unchanged (frames 96 to 103: SO2 within 25% of 160 ppm and within 2
+  combined sigma of 160 +/- 8; CO within 15% of 27.7 ppm). Error budget as 17A/17B.
+- Code checks done before any Venus fit, without Venus data: (a) no scattering, (b) isothermal atmosphere gives
+  B(T) for any cloud, (c) zero cloud reproduces the 09 radiance within 1%. Only errors found by such checks may be
+  fixed after the first Venus fit, and each fix is logged in NOTES.
+- Link to Amendment 18: if this model passes validation, its d ln R / d ln q replaces the 08/09 value in the
+  Amendment 18 conversion, with a factor 1.5 error. If it fails, Amendment 18 keeps the 08/09 value with a factor 2.
