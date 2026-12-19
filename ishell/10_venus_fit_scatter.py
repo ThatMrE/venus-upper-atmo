@@ -3,6 +3,9 @@ Same as 09 except the radiance: thermal emission with multiple scattering (rt_sc
 function at mu = 0.92), 35 layers 0-70 km (08 run with top 70 km), cloud optics from cloud_optics.py (75% H2SO4,
 Pollack 1993 modes, Knollenberg and Hunten 1980 number densities) times one free factor fcl. No grey cloud term.
 Modes: checks (code checks a-c, no Venus data), scatter (s free), so2, eval.
+Amendment 20 options (environment): A20_WINGS=<ph_wings npz from 08b> uses the Perrin-Hartmann CO2 wings (variant
+A20_VAR = nom|lo|hi) in place of the 17A far wings and sets the separate CIA to 0 (the free continuum factor then
+scales the wings only). A20_ORDERS=a-b restricts the SO2 fit to orders a..b (split-order safeguard).
 Usage: python3 -I 10_venus_fit_scatter.py <xsec70.npz> <cloud_optics.npz> <telluric.npz> <wavegrid.npz> <star.npz>
          <venus.npz> <venus airmass> <grid offset> <mode> <linelist: H|U> <b: 20|14|26> <out json> [eval params]"""
 import sys, json, numpy as np
@@ -26,6 +29,10 @@ fark = 'far%d' % B
 near = sum(X[p + '_near'].astype(float) for p in pieces)
 far = sum(X[p + '_' + (fark if p != 'U1' else 'far20')].astype(float) for p in pieces)
 cia = X['cia'][:, None] * np.ones_like(g)[None]
+A20 = os.environ.get('A20_WINGS'); A20V = os.environ.get('A20_VAR', 'nom')
+if A20:
+    W = np.load(A20); assert np.allclose(W['grid'], g)
+    far = W['%s_ph_%s' % (LL, A20V)].astype(float); cia = np.zeros_like(cia)
 below40 = (zm < 40).astype(float); qocs = np.where(zm <= 33, 0.5e-6, np.clip(0.5e-6 * (40 - zm) / 7, 0, None))
 fixed = (qocs[:, None] * X['OCS'] + 30e-6 * X['H2O'] + (1 - below40)[:, None] * 30e-6 * X['CO']).astype(float)
 c2 = 1.4387769; mu = 0.92
@@ -76,7 +83,10 @@ if mode == 'checks':
     res['pass_b'] = max(v for k, v in res.items() if k.startswith('b_iso')) < 1e-3
     res['pass_c'] = res['c_zero_cloud_max_rel'] < 0.01
     print(json.dumps(res, indent=1)); json.dump(res, open(outj, 'w'), indent=1); sys.exit()
-K = list(range(4, 27)) if mode in ('so2', 'eval') else list(range(13, 27)); PX = np.arange(150, 1890)
+K = list(range(4, 27)) if mode in ('so2', 'eval') else list(range(13, 27))
+if os.environ.get('A20_ORDERS') and mode == 'so2':
+    a_, b_ = map(int, os.environ['A20_ORDERS'].split('-')); K = list(range(a_, b_ + 1))
+PX = np.arange(150, 1890)
 # blaze from the star
 Tsc = fftconvolve(Ts, gk(tp[3], 0.005), 'same'); blaze = {}
 for k in range(4, 27):
@@ -120,7 +130,7 @@ r = least_squares(resid, p0, bounds=(lo, hi), x_scale=[50, 5, 0.2, 0.01, 0.02, 0
 res = r.fun; dof = len(res) - len(r.x) - 2 * len(K); rc = (res ** 2).sum() / dof
 cov = np.linalg.pinv(r.jac.T @ r.jac) * rc; err = np.sqrt(np.diag(cov))
 names = ['so2_ppm', 'co_ppm', 'fc', 'shift_cm', 'fwhm_cm', 'fcl', 's'][:len(r.x)]
-out = dict(status=int(r.status), nfev=int(r.nfev), cost_start=float(best[0]), cost_end=float((res ** 2).sum()), mode=mode, linelist=LL, b=B, nsub=NSUB, offset=off, airmass=am, orders=K, chi2_red=rc, npix=len(res),
+out = dict(status=int(r.status), nfev=int(r.nfev), cost_start=float(best[0]), cost_end=float((res ** 2).sum()), mode=mode, linelist=LL, b=B, nsub=NSUB, a20_wings=bool(A20), a20_var=A20V if A20 else None, offset=off, airmass=am, orders=K, chi2_red=rc, npix=len(res),
            params=dict(zip(names, r.x.tolist())), errors=dict(zip(names, err.tolist())))
 print(json.dumps(out, indent=1)); json.dump(out, open(outj, 'w'), indent=1)
 np.save(outj.replace('.json', '_model.npy'), np.array([resid(r.x, True)[k] for k in K], dtype=object), allow_pickle=True)

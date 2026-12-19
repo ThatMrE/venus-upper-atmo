@@ -753,3 +753,34 @@ Code: `virtis/vh_read.py`, `virtis/01_extract.py`, `virtis/02_indices.py`. Resul
   opacity changes) dominate the band ratios. A usable VIRTIS-H result needs offset removal and a full retrieval
   per spectrum (as in Marcq et al. 2008), not a band-ratio difference.
 - The 2011 test indices were computed by the same run (all NaN) and were not examined further.
+
+## Amendment 20 result (2026-12-19, POST HOC): Perrin and Hartmann CO2 wings, iSHELL 2019-01-03
+Registered in PREREGISTRATION.md (Amendment 20) before any wing table or fit was computed.
+Code: ishell/08b_ph_wings.py (wing table, |dnu| > 3 cm-1, HITRAN 2020 CO2 3450 to 4950 cm-1, 135,799 lines) and
+ishell/10_venus_fit_scatter.py with A20_WINGS / A20_VAR / A20_ORDERS. Outputs: ishell/out/a20/.
+
+| Fit | SO2 ppm | CO ppm | cont. factor | cloud factor | s | red. chi2 |
+|---|---|---|---|---|---|---|
+| scatter, H, nominal | (free) | 22.4 | 12.0 | 0.69 | 0.207 | 114 |
+| scatter, U, nominal | (free) | 24.9 | 11.0 | 0.67 | 0.229 | 109 |
+| SO2, H, nominal | 0 (sigma 170) | 22.6 +/- 0.9 | 6.4 | 0.78 | | 216 |
+| SO2, U, nominal | 0 (sigma 92) | 22.3 +/- 0.9 | 3.4 | 0.77 | | 212 |
+| SO2, H, B x 1.3 (lo) | 0 | 33.7 +/- 1.2 | 17.8 | 0.74 | | 199 |
+| SO2, H, B x 0.7 (hi) | 0 | 6.7 +/- 0.3 | 0.05 | 0.88 | | 234 |
+| SO2, H, orders 4 to 8 | 70 (no valid sigma) | 180 | 20 (bound) | 5 (bound) | | 218 |
+| SO2, H, orders 9 to 12 | 0 | 46 +/- 2.5 | 3.6 | 0.65 | | 139 |
+
+Verdict under the unchanged Amendment 17 stop rule:
+- Scattered-light test passes (s = 0.21 and 0.23, limit 0.5).
+- SO2: FAIL. Every full fit drives SO2 to 0 ppm (target 160 +/- 8).
+- CO: FAIL. 22.6 ppm is 18% below 27.7 (limit 15%). The wing-strength variants move CO from 7 to 34 ppm, so CO
+  is set by the wing model, not by the CO lines.
+- Split-order safeguard: FAIL. Orders 4 to 8 run to parameter bounds; orders 9 to 12 give 0 ppm.
+- The wing change raised the continuum factor from 0.45 (Amendment 19) to 3 to 12, so the PH wings are too weak
+  in this setup by that factor, or the missing absorber is not CO2 wings at all. Reduced chi2 stays near 200.
+
+Result: Amendment 20 is "not validated". As registered, the iSHELL chain stops for good in this project and no
+further model change will be judged on 2019-01-03. The 08/09 conversion factor s (with its factor 2 error) stays
+the only iSHELL-based number, and it carries no validation.
+Deviations: HITRAN 2020 lacks some hot bands that HITEMP has; the UCL case only replaces 3965 to 4460 cm-1.
+Neither is likely to explain a total SO2 loss, but both are recorded.
