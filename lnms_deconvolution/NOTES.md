@@ -617,3 +617,22 @@ the deep SO2 epochs that test 16B needs. That would need its own registered rule
 - Routes that could close it: reprocess archived iSHELL 2019/2020 frames (validation on identical data) and later
   public iSHELL runs (2017 to 2025); VIRTIS-H cubes Jan to Jun 2011; VLA 21A-260 (2021) and TCAL blocks
   (2011 to 2025, needs an NRAO download request); ALMA 2015.1.01531.S and 2022.1.01080.S.
+
+### Amendment 17: iSHELL 2019-01-03 reduction, steps 1 to 5 (wavelength solution done; retrieval not yet run)
+Scripts in `ishell/`, products in `ishell/out/`. Status: reduction and wavelength calibration complete for the
+validation night. The registered retrieval and stop rule (SO2 within 25% of 160 ppm and within 2 combined sigma
+of 160 +/- 8; CO within 15% of 27.7 ppm) have NOT been run yet.
+
+| Step | Result |
+|---|---|
+| Orders (01) | 27 orders traced from the 1.5" K3 flats (00134 to 00138), edge rms about 0.3 px |
+| Slit geometry (02, 03) | from guider images only (no offsets logged). Hemisphere ambiguity: H2 adopted because it puts frames 96 to 103 at -11.5 deg, next to Marcq's -12.3 deg; H1 has no bin near -12 deg. This uses the paper's stated latitude and is disclosed as such. |
+| Extraction (04) | Venus 96 to 103 (sky 88 to 91), star HR4567 1 to 4 (sky 5 to 8). SNR about 70 (star) and 120 (Venus) per pixel. Flat pixels < 5% masked; spikes repaired. |
+| Wavelength (05f, 05h, 05i) | echelle orders m = 207 + k (k = trace index 0 to 26), nu(k, x) = m G(x) + small terms; centres 3927.6 to 4420.9 cm-1, dispersion 0.0154 to 0.0174 cm-1/px, nu increasing with pixel. 150 star lines matched to a Mauna Kea telluric template within 0.03 cm-1 (controls with shifted line lists: 49 to 68); rms 0.015 cm-1 (0.9 px). All 27 orders cross-correlate with the template at NCC 0.59 to 0.94. |
+| Resolution | arc lines 11 px FWHM in the 1.5" slit (slit image 12 px at 0.125"/px), so Venus R about 21,500 at 4200 cm-1, consistent with Marcq's R about 20,000. |
+
+Dead ends, kept for the record (scripts 05, 05b to 05e, 05g): they assumed a dispersion of 0.0093 cm-1/px
+(one free spectral range per detector width), which is wrong by a factor 1.75; adjacent orders overlap by
+about 1170 px. The NIST ThAr list has almost no Ar I lines in this band, so the arc alone could not anchor the
+scale. Post hoc engineering choices (no effect on any registered decision rule): template PWV 1.5 mm, line
+prominence 0.05, tolerance 0.03 cm-1.
