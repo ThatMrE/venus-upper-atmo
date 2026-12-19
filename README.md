@@ -15,4 +15,6 @@ The questions that remain need measurements inside the clouds and lab work in co
 
 Full write-ups: the review (`reports/venus_life_signals_review.md`), the preprint (`reports/Venus clouds preprint.md`) and the findings summary (`reports/Findings summary.md`). Test rules registered before the data were read: `organics_lines/PREREGISTRATION.md`. Results, including failed checks: `lnms_deconvolution/NOTES.md`.
 
+The interactive walkthrough is live at https://venus-cloud-evidence.netlify.app. Its source is `interactive/index.html`. To redeploy, run `interactive/deploy/prepare_site.sh <empty folder>` and upload that folder to Netlify.
+
 The main write-up is in `reports/`. Each analysis folder has its own `NOTES.md` with data sources, script usage and results.

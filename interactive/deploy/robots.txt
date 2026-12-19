@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://venus-cloud-evidence.netlify.app/sitemap.xml
