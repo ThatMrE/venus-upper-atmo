@@ -17,7 +17,7 @@ The reruns turned up five patterns worth a closer look. None is a detection, non
 | A phosphorus ion in the 1978 mass spectra (section 4) | Post hoc | It rises and falls with the air entering the instrument. In the cloud it behaves like free phosphorus atoms, not phosphine. Phosphorus in cloud particles, broken up by the instrument's hot filament, fits best | Lab scans of phosphorus compounds on a hot-filament instrument |
 | An ion at mass 47 below the clouds | Post hoc | An excess that follows water and hydrogen sulfide. If it comes from sulfur organics, about two thirds is methanethiol and one third ethanethiol. A mix with none also fits | One lab ratio for pure SO2: ions at mass 48 per SO2 ion (the methanethiol reading needs less than 0.62) |
 | Material made in the probe's hot inlet (section 5) | Registered: not benzene. The reading is post hoc | A signal at mass 78 appears only once the inlet passes about 253 °C, and matches benzene in only 2 of 5 checks. The signal once read as iron oxide follows it | Heat acid droplets with candidate organics in a copy of the inlet |
-| Acid-made organic dyes as the ultraviolet absorber (section 2) | Registered: fits, not preferred | Band positions measured in the lab fit as well as iron chloride plus SO2 | Lab band strengths in 75 to 96% acid at cloud temperatures |
+| Acid-made organic dyes as the ultraviolet absorber (section 2) | Registered: fits, not preferred | Band positions measured in the lab fit as well as iron chloride plus SO2; carbon supply depends on unmeasured oxygen | Lab band strengths in 75 to 96% acid at cloud temperatures, and oxygen at 60 to 70 km |
 | Elemental sulfur as a store for SO2 that needs no water (section 3) | Registered: open | Every other named solid fails the four criteria | A lab rate for carbon monoxide turning SO2 into sulfur in acid |
 
 Rerun check (December 2026): I reran every registered test that failed, gave a negative answer or could not be run, with unchanged code. All reproduced (`research_notes/failed_tests_rerun.md`).
@@ -43,7 +43,9 @@ I fitted spectra from the MESSENGER flyby (310 to 690 nm) with a layered cloud m
 - **Organic dyes made in acid** (small aldehydes that join into coloured chains in strong sulfuric acid): the strongest candidate still standing, but not yet the likely answer.
   - Bands measured in the lab (270, 365 and 458 nm) fit as well as iron chloride plus SO2, at 0.0335 to 0.0337 (**registered**).
   - The 458 nm band comes out at about 2.5% of the 365 nm band, inside the limit from droplet measurements. That points to a young mixture.
-  - **Supply gap:** the one published model of organic carbon in the droplets (Spacek and co-authors) gives about 1,000 to 4,600 times too little to make enough dye. That gap is at least as large as iron's. Carbon itself is plentiful as carbon monoxide; turning it into dye is the bottleneck.
+  - **Possible supply gap:** the one published model of organic carbon in the droplets (Spacek and co-authors) gives about 1,000 to 4,600 times too little to make enough dye. Carbon itself is plentiful as carbon monoxide; turning it into dye is the bottleneck.
+  - **My formaldehyde model (registered, Amendment 21):** oxygen in the cloud layer, not nitric oxide, controls how much formaldehyde the clouds make. With almost no oxygen (1 ppb or less) and no nitric oxide, formaldehyde could bring enough carbon into the droplets, if the carbon stays there as glycolic acid instead of washing out. With 10 ppb oxygen or more, the gap stays. Oxygen at 60 to 70 km has never been measured: the limit is 300 ppb, and models predict more.
+  - **Two cautions:** the model is mine, checked only against the published effect of nitric oxide. And it says nothing about colour: so far the lab gets brown tar from this route, and colour may form too slowly at cloud-top temperatures.
   - Band positions from computer chemistry failed their registered test. Shifting them 15 nm bluer gives the best fit of any absorber (0.0273), but that is **post hoc**.
 - **What would settle it:** lab spectra of these dyes in 75 to 96% sulfuric acid at 250 to 300 K. The first number needed is the strength of the 365 and 458 nm bands. The protocol is written (`venus_uv_osso/enal_tddft/LAB_PROTOCOL.md`).
 
@@ -120,7 +122,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 | Iron chloride as the ultraviolet absorber | Ruled out on supply and chemistry |
 | OSSO as the ultraviolet absorber | Unlikely |
 | Broad organics as the ultraviolet absorber | Fit worse |
-| Organic dyes made in acid as the ultraviolet absorber | Open, leading, but 1,000 to 4,600 times short of organic carbon in the one published model; needs lab spectra |
+| Organic dyes made in acid as the ultraviolet absorber | Open, leading, but may be 1,000 to 4,600 times short of organic carbon; the gap could close if the clouds hold almost no oxygen; needs lab spectra |
 | SO2 removed by iron, dust or salts that fall in | Ruled out (10,000 to 1,000,000 times short) |
 | SO2 removed by oxygen made by sunlight | At most 10 to 15% (carbon monoxide budget) |
 | SO2 removed by a sunlight-driven or living sulfur cycle | Disfavoured by cloud water |
@@ -138,6 +140,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 ## 8. Next steps, cheapest first
 
 1. **Lab ultraviolet spectra** of the acid-made dyes in 75 to 96% sulfuric acid at 250 to 300 K, with band strengths. This decides the absorber.
+   Also run glycolic acid with formaldehyde in cold acid for weeks, to see whether this route ever gives a sharp 365 nm band instead of tar. An oxygen measurement at 60 to 70 km would decide the carbon supply.
 2. **Run the frozen JCMT phosphine test** on each new campaign, and extend it to the broad edges of the line.
 3. **Measure how fast carbon monoxide turns SO2 into elemental sulfur in strong acid** at 330 to 370 K. A probe that can tell elemental sulfur from sulfate in falling particles would test the storage idea directly.
 4. **SO2 below the clouds after 2010, by radio.** Send the archive request and run the registered Very Large Array test. The infrared routes would each need a new model that first recovers a known value.
