@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, these results or the registered test rules, please cite them as below, and cite the original data archives and instrument papers listed in the reports."
+title: "Venus cloud evidence: reanalyses of public data on claimed signs of life in the Venus clouds"
+type: software
+authors:
+  - name: "{Author name}"
+repository-code: "https://github.com/ThatMrE/venus-upper-atmo"
+url: "https://venus-cloud-evidence.netlify.app"
+abstract: >-
+  Independent reanalyses of public Venus data (Pioneer Venus mass spectrometer, ALMA, JCMT, MESSENGER,
+  Venus Express, Akatsuki, iSHELL, VLA and ESPRESSO) that test claimed signs of life in the Venus clouds.
+  Tests and pass rules were committed to the repository before the data were read. No claimed sign of life
+  survives as a detection; four chemical puzzles remain open.
+keywords:
+  - Venus
+  - clouds
+  - phosphine
+  - astrobiology
+  - reanalysis
+  - preregistration
+  - reproducibility
+license: MIT
+date-released: "2026-12-19"
