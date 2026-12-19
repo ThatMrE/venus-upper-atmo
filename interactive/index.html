@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venus cloud evidence walkthrough</title>
-<meta name="claude:search" content="An interactive walkthrough of Venus's clouds. It opens with a scroll-driven descent from 90 km to the surface, with a depth gauge, a zooming lens and the chemistry of each layer. Then the reader steps through five reanalyses of claimed signs of life (phosphine in probe and radio data, glycine, the ultraviolet absorber), switching models and recipes against line-free positions. It ends with bounties for open lab, telescope and spacecraft tests, like a journal figure supplement or a museum exhibit.">
+<meta name="claude:search" content="An interactive walkthrough of Venus's clouds. It opens with five reanalyses of claimed signs of life (phosphine in probe and radio data, glycine, the ultraviolet absorber), switching models and recipes against line-free positions. A scroll-driven descent from 90 km to the surface follows, with a depth gauge, a zooming lens and the chemistry of each layer. It ends with bounties for open lab, telescope and spacecraft tests, like a journal figure supplement or a museum exhibit.">
 <meta name="description" content="What Venus's clouds are made of, layer by layer, and five claimed signs of life rerun on their own public data. None survives as a detection.">
 <meta property="og:title" content="Venus's clouds show anomalies, not life">
 <meta property="og:description" content="Descend through the cloud layers, then test five claimed signs of life against their own public data.">
@@ -101,12 +101,13 @@ html{scroll-padding-top:calc(var(--navh,64px) + 8px)}
 .bounty h3{font:600 20px/1.2 Spectral,Georgia,serif;margin:6px 0 8px}.bounty p{margin:0 0 8px}.bounty small{color:var(--muted);font-size:13px}
 .btag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--bg);color:var(--accent)}
 .b-lab .btag{color:var(--s3)}.b-craft .btag{color:var(--claim)}
+.dyefig{grid-column:1/-1;margin:8px 0 0}.dyefig img{display:block;width:100%;min-width:900px;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
 </style>
 </head>
 <body>
 <header>
 <h1>Venus's clouds show anomalies, not life</h1>
-<p class="lede">Start with what the clouds are made of, layer by layer. Then test five claimed signs of life against their own public data, and end with the open bounties. Each claim sits next to what the same method finds where no line can be: that comparison is the whole argument.</p>
+<p class="lede">Start with five claimed signs of life, each tested against its own public data. Each claim sits next to what the same method finds where no line can be: that comparison is the whole argument. Then go down through the clouds, layer by layer, and end with the open bounties.</p>
 <p class="lede" id="loading">Loading the charts…</p>
 </header>
 <nav id="nav" aria-label="Steps"></nav>
@@ -135,8 +136,8 @@ const jPass = E.jcmt.filter(c => c.p_one <= 0.01).length;
 const m = E.lnms.models;
 
 const STEPS = [
- {id:'descent', nav:'Down through the clouds'},
  {id:'overview', nav:'The five claims'},
+ {id:'descent', nav:'Down through the clouds'},
  {id:'mass-spec', nav:'1. Phosphine in the clouds'},
  {id:'alma', nav:'2. Phosphine above, ALMA'},
  {id:'jcmt', nav:'3. Phosphine above, JCMT'},
@@ -161,7 +162,7 @@ function overview(){
    [5, 'Glycine (ALMA compact array)', `Signal-to-noise ${f1(glyRange[1])} to ${f1(glyRange[0])}, claim ${E.glycine.claimed_snr}`, 'Not supported'],
    [6, 'The ultraviolet absorber', `Best fit: ${best.name}, but chemically doubtful`, 'Unidentified'],
    [7, 'Bounties', 'Open lab questions and the next telescope and spacecraft tests', 'Open'],
-   [0, 'Down through the clouds, 90 km to the surface', 'What each layer holds, measured or only claimed', 'Composition']];
+   [1, 'Down through the clouds, 90 km to the surface', 'What each layer holds, measured or only claimed', 'Composition']];
   return `<section class="step"><div class="text">
    <h2>No signal requires biology</h2>
    <p>I reran every life-relevant claim I could test on its own public data. None survives as a detection. They fail for the same reason: significance was measured against Gaussian noise, but the real noise is correlated and much larger.</p>
@@ -352,12 +353,15 @@ function uv(){
    <h2>The best spectral match is chemically doubtful</h2>
    <p>Something at the cloud tops absorbs ultraviolet light. I fitted MESSENGER's 2007 spectra with a layered cloud model and compared candidates by how far the model misses the data. Shorter bars fit better.</p>
    <p>Ferric chloride fits best, but the form that fits needs about 10 M chloride, and chloride should leave cloud acid as HCl within weeks to months. OSSO fits only if its band sits near 316 nm, and then needs about 250 times the column that photochemistry makes.</p>
+   <p>The other open candidate is a family of dyes made in the acid itself. Small aldehydes join into coloured chains, and each added C=C bond moves the band about 90 nm to the red. Only the two-bond member sits where the cloud absorbs. These dyes fit as well as iron chloride plus SO₂, but nobody has measured how strongly they absorb at cloud acid strength (bounty 1).</p>
    <p>So the next step is laboratory spectra under cloud conditions, not more spectra of Venus.</p></div>
    <div><svg class="chart" id="c-uv" role="img" aria-label="Misfit of each absorber candidate in the layered cloud model"></svg>
    <p class="cap">Misfit: rms of ln(I/F) residuals, in the cloud layer each candidate fits best. Hover for the layer and the column it needs.</p>
    <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Candidate</th><th>Misfit</th><th>Layer</th><th>Column per isomer (cm⁻²)</th></tr></thead><tbody>
    ${E.uv.map(d => `<tr><td>${esc(d.name)}</td><td class="n">${d3.format('.3f')(d.rms)}</td><td>${esc(d.layer || '')}</td><td class="n">${d.column ? d3.format('.1e')(d.column) : ''}</td></tr>`).join('')}
-   </tbody></table></div></details></div></section>`;
+   </tbody></table></div></details></div>
+   <figure class="dyefig"><div class="scroll" tabindex="0" aria-label="Dye figure, scroll sideways on small screens"><a href="dyes.webp"><img src="dyes.webp" width="1600" height="1320" loading="lazy" decoding="async" alt="Candidate acid-made dyes. Panel A: the aldol ladder from propanal, from protonated 2-methyl-2-pentenal (about 270 nm) to the protonated dienal (365 nm, the candidate) and the protonated trienal (458 nm, which must stay under 3.5 percent of the 365 nm band). Panel B: pentamethylbenzenium, a pentadienyl cation, triphenylpyrylium, a protonated quinoline and a cyclopentenyl cation, with their bands. Panel C: each band against the cloud absorber window at 362 to 388 nm and the 455 nm limit."></a></div>
+   <figcaption class="cap">Candidate acid-made dyes. The bands of the propanal ladder were measured in 76 wt% acid (Van Wyngarden et al. 2015); matching each band to a structure is my interpretation. On a phone, scroll it sideways or tap to open it full size.</figcaption></figure></section>`;
 }
 function drawUv(){
   const svg = d3.select('#c-uv'); if (svg.empty()) return;
@@ -530,8 +534,8 @@ function bounties(){
 }
 
 /* ---------- routing ---------- */
-const RENDER = [descent, overview, massSpec, alma, jcmt, glycine, uv, bounties];
-const DRAW = [drawDescent, null, drawLnms, drawAlma, drawJcmt, drawGly, drawUv, null];
+const RENDER = [overview, descent, massSpec, alma, jcmt, glycine, uv, bounties];
+const DRAW = [null, drawDescent, drawLnms, drawAlma, drawJcmt, drawGly, drawUv, null];
 let cur = 0;
 function go(i, push = true){
   cur = Math.max(0, Math.min(STEPS.length - 1, i));
