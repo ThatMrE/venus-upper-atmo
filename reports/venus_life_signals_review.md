@@ -123,7 +123,25 @@ I reran several claims on public data. Where I could, I wrote the test and its d
   So calibration offsets and changing observing conditions swamp the band ratios. A usable result needs offset removal and a full retrieval per spectrum, as in published VIRTIS-H work [34].
 - **Amendment 18A (pending).** VLA archive data from 2011 on are registered. The NRAO archive needs a login, so the download request is still waiting on me. No result yet.
 
-**Net for this section.** None of the claimed biosignatures survives my reruns. Four real puzzles stay open: the SO2 sink, the UV absorber, mode 3, and the LNMS phosphorus ion. I do not claim more than that.
+### 4.4 Chemistry that might be new
+
+Five patterns in my reruns point to chemistry that no published explanation fits well. None is a detection, and none needs biology. Three are post hoc, so they count only as leads. The preprint gives the figures (Section 5 of `Venus clouds preprint.md`).
+
+| Lead | Status | Key numbers | What would settle it |
+|---|---|---|---|
+| Phosphorus ion that behaves like free atoms | Post hoc | Low-energy yield 1.08 to 1.47 of normal in the cloud. Phosphine predicts 0.56 to 0.73 | Lab scans of phosphorus compounds on a hot-filament ion source |
+| Mass-47 ion below the clouds | Post hoc | Best mix: about 2/3 methanethiol, 1/3 ethanethiol | One lab ratio: mass-48 ions per SO2 ion for pure SO2 |
+| Material made in the hot inlet (mass 78) | Registered (not benzene). Reading post hoc | Appears after the inlet passes about 253 C. Matches benzene in 2 of 5 fragment checks | Heat acid droplets with candidate organics in a copy of the inlet |
+| Acid-made organic dyes as the UV absorber | Registered | Fit error 0.034, against 0.031 for iron chloride plus SO2. Band ratio 0.023 to 0.027, under the 0.042 limit | Lab band strengths in 75 to 96% acid at cloud temperatures |
+| Elemental sulfur as a water-free SO2 store | Registered, open | The only candidate store that is not excluded | A lab rate for CO turning SO2 into sulfur in acid |
+
+1. **The phosphorus ion.** The ion follows the air entering the instrument and reads almost zero while the inlet was blocked. At low electron energy it acts like free atoms in the cloud, and like a piece of a larger molecule below it. Phosphorus in cloud particles at the Vega level (1 to 5 mg per cubic metre) would give about 1 to 5 ppm of atoms if the hot filament broke it up. That fits the amount. One problem: Vega saw no phosphorus above 52 km, and the ion is present from 59.9 km.
+2. **Mass 47 below the clouds.** The excess over CO2 follows water and H2S, not SO2. Chloromethane, nitrous acid, formic acid and dimethyl disulfide are excluded. The sulfur organic reading works only if pure SO2 gives fewer than 0.62 mass-48 ions per SO2 ion on this kind of instrument. Published values run from 0.49 to 0.82, so a mix with no sulfur organics also fits.
+3. **The hot inlet as a reactor.** The mass-78 signal and the old "FeO" signal at mass 72 rise together after cloud material blocked the inlet. My reading is that heated droplets made them, from trapped organics or from a ring compound bound to the acid. What the inlet made may tell us what the droplets hold.
+4. **Acid-made dyes.** Small aldehydes in strong acid join into coloured chains ("red oil"). Bands at lab positions fit MESSENGER as well as iron chloride plus SO2, but not better. The candidate needs aldehydes in the upper cloud, which no one has measured.
+5. **Elemental sulfur.** Every named water-free store failed the four registered criteria except two routes to elemental sulfur (Amendment 16D). The CO route has no measured rate in acid. The route through H2S lacks H2S in the cloud. If the SO2 is stored and not destroyed, sulfur in falling particles is the most likely store.
+
+**Net for this section.** None of the claimed biosignatures survives my reruns. Four real puzzles stay open: the SO2 sink, the UV absorber, mode 3, and the LNMS phosphorus ion. Section 4.4 lists five chemistry leads that may bear on them. I do not claim more than that.
 
 ## 5. Next steps that could confirm or exclude life
 
@@ -144,9 +162,11 @@ I think the remote data have reached their limit for this question. The decisive
 ### 5.3 Lab work in concentrated sulfuric acid
 
 1. Measure the band strengths of aldol products at 365 and 458 nm in 75 to 96% acid at 250 to 300 K.
-2. Measure the uptake rate of SO2 by candidate solids, and the rate of SO2 reduction by CO.
+2. Measure the rate at which CO turns SO2 into elemental sulfur in concentrated acid. This is the only open water-free SO2 store (Section 4.4).
 3. Run electron-impact scans of phosphorus compounds on a hot filament source, to explain the LNMS phosphorus ion.
-4. Extend the stability tests for nucleobases and peptides to realistic temperatures and timescales [29, 30].
+4. Measure the mass-48 to mass-64 ion ratio for pure SO2 on a copy of the LNMS ion source. A value under 0.62 supports sulfur organics below the clouds (Section 4.4).
+5. Heat sulfuric acid droplets with candidate organics in a copy of the LNMS inlet, past 253 C, and record what forms at masses 72 and 78.
+6. Extend the stability tests for nucleobases and peptides to realistic temperatures and timescales [29, 30].
 
 ### 5.4 This project's queue
 
@@ -160,8 +180,8 @@ I think the remote data have reached their limit for this question. The decisive
 Everything in this section is hypothesis. None of it is evidence.
 
 - **Hypothesis 1: an organic pigment.** If the UV absorber is organic, a probe may find fluorescent particles near 60 to 65 km. That is what acid-driven chemistry predicts [21]. A biological pigment would need a narrower, more specific signature.
-- **Hypothesis 2: a sulfur store in mode 3.** The large particles may hold a water-free solid that binds SO2 and then settles. That would join two puzzles in one answer, and it needs no life.
-- **Hypothesis 3: phosphorus in the aerosol.** The LNMS ion may come from phosphorus compounds in the droplets, not from gas. If so, a probe will find phosphorus in particles and no phosphine gas at ppm levels.
+- **Hypothesis 2: a sulfur store in mode 3.** The large particles may hold a water-free solid that binds SO2 and then settles. Elemental sulfur is the only candidate my tests leave open. That would join two puzzles in one answer, and it needs no life.
+- **Hypothesis 3: phosphorus in the aerosol.** The LNMS ion may come from phosphorus compounds in the droplets, not from gas. If so, a probe will find phosphorus in particles and no phosphine gas at ppm levels. The ion's atom-like yield at low electron energy supports this (Section 4.4), but the reading is post hoc.
 - **Hypothesis 4: a wetter cloud.** If the 2025 water estimate holds [25], some droplets may be less hostile than the standard model allows. Water activity would then be the first number to measure.
 - **Hypothesis 5: a haze refuge.** Dry spores may wait in the lower haze at 33 to 48 km [3]. Gravity waves may then lift them back into the clouds [3]. A probe would then find more cells below the clouds than in them.
 - **Hypothesis 6: life with a short visit.** Cells may arrive by impact and survive for a short time [32]. That would make Venus a test of survival, not of origin.
