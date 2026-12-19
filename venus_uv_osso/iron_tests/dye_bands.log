@@ -1,0 +1,11 @@
+1 protonated dienal/dienone 372/60           upper rms 0.1246 (+0.0744 disfavoured) +SO2 0.0458 (+0.0153 disfavoured)
+1 narrow end 362/50                          upper rms 0.0894 (+0.0393 disfavoured) +SO2 0.0531 (+0.0226 disfavoured)
+1 wide end 388/70                            haze  rms 0.1629 (+0.1127 disfavoured) +SO2 0.0696 (+0.0391 disfavoured)
+1 + 300/45 wing (free)                       upper rms 0.0396 (-0.0105 favoured   ) +SO2 0.0395 (+0.0090 disfavoured)
+1 + 300/45 + 455/70 next oligomer (free)     upper rms 0.0304 (-0.0198 favoured   ) +SO2 0.0303 (-0.0001 comparable)
+2 polymethylbenzenium/naphthalenium 380/65   upper rms 0.1496 (+0.0994 disfavoured) +SO2 0.0568 (+0.0263 disfavoured)
+3 dienyl cation 396/60                       haze  rms 0.1715 (+0.1214 disfavoured) +SO2 0.0796 (+0.0491 disfavoured)
+4 triphenylpyrylium 356/50 + 0.8 x 404/55    upper rms 0.1471 (+0.0970 disfavoured) +SO2 0.0624 (+0.0319 disfavoured)
+5 quinine-like 348/45                        upper rms 0.0716 (+0.0215 disfavoured) +SO2 0.0700 (+0.0395 disfavoured)
+Perez-Hoyos 340/140 (reference shape)        haze  rms 0.0626 (+0.0125 disfavoured) +SO2 0.0494 (+0.0189 disfavoured)
+FeCl3 0.0501, FeCl3+SO2 0.0305

@@ -1,0 +1,9 @@
+ICL2 D2X: 27760 Doppler samples 1.8375..2.6085833333334367  gaps>0.1s 0  count dt median 0.100000 s  NCO f range 169744.7..335967.9 Hz  spurious 0
+ICL2 AG1: 27760 AGC samples
+dropped 2363 of 27759 10 Hz samples as loop dropouts
+1 s samples 2519, noise floor -108.2 dBm, free-space level -69.3 dBm (38.8 dB above noise)
+free-space fit (pre, 1603 s): k = 8.420787e+09 (k/F 1.0003), rms 0.020 Hz with drift; without drift k/F 1.0002 rms 0.038 Hz
+in      in lat   -2 LST  7.5 D   8961 km | baseline deg 2 rms 0.034 Hz (784 s) | 228 samples, h 47.6..250.2 km, alpha max 42.4 mrad
+
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,

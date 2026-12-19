@@ -1,0 +1,153 @@
+{
+ "tau365_floor": 0.237890548323133,
+ "nmin": [
+  {
+   "species": "hematin, acetic acid",
+   "eps": 72800,
+   "metal": "Fe",
+   "status": "verified at 365 (OMLC 121)",
+   "N_min": 854531200871063.8
+  },
+  {
+   "species": "hemin monomer, DMSO",
+   "eps": 36000,
+   "metal": "Fe",
+   "status": "figure at 365",
+   "N_min": 1728051983983706.8
+  },
+  {
+   "species": "hemin pi-pi dimer, pH 10",
+   "eps": 55000,
+   "metal": "Fe",
+   "status": "figure at 365, path assumed",
+   "N_min": 1131088571334790.0
+  },
+  {
+   "species": "hemin mu-oxo dimer, 40% DMSO",
+   "eps": 46000,
+   "metal": "Fe",
+   "status": "figure at 365, path assumed",
+   "N_min": 1352388509204640.2
+  },
+  {
+   "species": "Fe(TPrP)Cl (Fe(TPP)Cl analogue)",
+   "eps": 57500,
+   "metal": "Fe",
+   "status": "at 378 nm (near-365 proxy)",
+   "N_min": 1081910807363712.1
+  },
+  {
+   "species": "Fe2(OH)2 4+ (table, 370 nm)",
+   "eps": 315,
+   "metal": "Fe",
+   "status": "verified table, per Fe",
+   "N_min": 1.974916553124236e+17
+  },
+  {
+   "species": "Fe2(OH)2 4+ (figure, 365 nm)",
+   "eps": 500,
+   "metal": "Fe",
+   "status": "figure, per Fe",
+   "N_min": 1.244197428468269e+17
+  },
+  {
+   "species": "ferrioxalate",
+   "eps": 625,
+   "metal": "Fe",
+   "status": "figure at 365 (+-30%)",
+   "N_min": 9.95357942774615e+16
+  },
+  {
+   "species": "FeSCN2+ (band max 460, CH2Cl2-MeOH)",
+   "eps": 13700,
+   "metal": "Fe",
+   "status": "band max (upper bound), not water",
+   "N_min": 4540866527256456.0
+  },
+  {
+   "species": "protoporphyrin IX dimethyl ester",
+   "eps": 42900,
+   "metal": "none",
+   "status": "verified at 365 (OMLC 149)",
+   "N_min": 1450113552993320.2
+  },
+  {
+   "species": "H4TPP2+ (porphyrin dication)",
+   "eps": 25300,
+   "metal": "none",
+   "status": "verified at 365 (OMLC 113)",
+   "N_min": 2458888198553891.0
+  },
+  {
+   "species": "chlorin e6",
+   "eps": 47800,
+   "metal": "none",
+   "status": "verified at 365 (OMLC 140)",
+   "N_min": 1301461745259695.5
+  },
+  {
+   "species": "vitamin B12 (Co)",
+   "eps": 24900,
+   "metal": "Co",
+   "status": "verified at 365 (OMLC 036)",
+   "N_min": 2498388410578853.0
+  }
+ ],
+ "iron_under_1e15": [
+  "hematin, acetic acid"
+ ],
+ "fecl3_rms": 0.0501465263016112,
+ "fecl3_so2_rms": 0.030484360537271524,
+ "fits": {
+  "hematin (Fe protoporphyrin IX), acetic acid": {
+   "best_layer": "upper",
+   "rms": 0.15324164463540385,
+   "vs_fecl3": 0.10309511833379265,
+   "verdict": "disfavoured",
+   "rms_so2": 0.07963878655362189,
+   "vs_fecl3_so2": 0.04915442601635037,
+   "verdict_so2": "disfavoured",
+   "peak_nm": 395.736328125
+  },
+  "protoporphyrin IX dimethyl ester": {
+   "best_layer": "lower",
+   "rms": 0.1744039370329031,
+   "vs_fecl3": 0.1242574107312919,
+   "verdict": "disfavoured",
+   "rms_so2": 0.09038904666993137,
+   "vs_fecl3_so2": 0.059904686132659854,
+   "verdict_so2": "disfavoured",
+   "peak_nm": 407.3595275878906
+  },
+  "H4TPP2+ porphyrin dication": {
+   "best_layer": "lower",
+   "rms": 0.15802109277338205,
+   "vs_fecl3": 0.10787456647177085,
+   "verdict": "disfavoured",
+   "rms_so2": 0.12021881474905631,
+   "vs_fecl3_so2": 0.08973445421178479,
+   "verdict_so2": "disfavoured",
+   "peak_nm": 444.5570068359375
+  },
+  "chlorin e6": {
+   "best_layer": "lower",
+   "rms": 0.15977836295769426,
+   "vs_fecl3": 0.10963183665608306,
+   "verdict": "disfavoured",
+   "rms_so2": 0.08635107170373053,
+   "vs_fecl3_so2": 0.05586671116645901,
+   "verdict_so2": "disfavoured",
+   "peak_nm": 400.385498046875
+  },
+  "vitamin B12": {
+   "best_layer": "haze",
+   "rms": 0.17609435859017847,
+   "vs_fecl3": 0.12594783228856726,
+   "verdict": "disfavoured",
+   "rms_so2": 0.1203274457953513,
+   "vs_fecl3_so2": 0.08984308525807978,
+   "verdict_so2": "disfavoured",
+   "peak_nm": 360.8699035644531
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "median": 0.0005791145802313969,
+ "p84": 0.001475333263347882,
+ "cases": {
+  "middle cloud mean (51 to 56 km), 0.03 dB/km per g/m3": {
+   "pred_dB_km": 0.000201,
+   "verdict": "not testable"
+  },
+  "middle cloud mean (51 to 56 km), 0.19 dB/km per g/m3": {
+   "pred_dB_km": 0.001273,
+   "verdict": "marginal"
+  },
+  "lower cloud mean, 0.03 dB/km per g/m3": {
+   "pred_dB_km": 0.0006,
+   "verdict": "marginal"
+  },
+  "lower cloud mean, 0.19 dB/km per g/m3": {
+   "pred_dB_km": 0.0038,
+   "verdict": "marginal"
+  },
+  "Table 4 peak at 49 km, 0.03 dB/km per g/m3": {
+   "pred_dB_km": 0.00279,
+   "verdict": "marginal"
+  },
+  "Table 4 peak at 49 km, 0.19 dB/km per g/m3": {
+   "pred_dB_km": 0.01767,
+   "verdict": "excluded"
+  }
+ }
+}

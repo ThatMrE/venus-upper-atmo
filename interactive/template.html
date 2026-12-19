@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venus cloud evidence walkthrough</title>
+<meta name="claude:search" content="An interactive walkthrough of five reanalyses of claimed signs of life in Venus's clouds: phosphine in 1978 probe mass spectra, phosphine in ALMA and JCMT radio spectra, glycine, and the ultraviolet absorber. The reader steps through each claim, switches models, baseline recipes and observing campaigns, and sees how the claimed signal compares with line-free positions. It reads like an interactive figure supplement to a journal article.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--muted:light-dark(#5c5a62,#a4a3b3);
+ --rule:light-dark(#dcdce3,#2a2c3d);--band:light-dark(#eceef6,#1b1d2d);--accent:light-dark(#1d2bd8,#8f98ff);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--claim:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{font:600 clamp(30px,4.6vw,48px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
+h2{font:600 clamp(24px,3vw,32px)/1.1 Spectral,Georgia,serif;margin:0 0 8px}
+.lede{max-width:68ch;color:var(--muted);margin:0 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-current=true],button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.step{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}
+@media(min-width:900px){.step{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.text p{margin:0 0 12px;max-width:62ch}
+.verdict{display:inline-block;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--band);margin-bottom:12px}
+.k{font:600 clamp(28px,4vw,40px)/1 Spectral,Georgia,serif;color:var(--accent)}
+.figs{display:flex;flex-wrap:wrap;gap:24px;margin:12px 0}
+.figs div{flex:1 1 140px}.figs small{display:block;color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+.chart .lab{fill:var(--ink);font-weight:500}
+.axis path,.axis line{stroke:var(--rule)}
+.cap{font-size:14px;color:var(--muted);margin:6px 0 0;max-width:70ch}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;min-height:32px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pager{display:flex;justify-content:space-between;gap:10px;padding:10px 0 30px;border-top:1px solid var(--rule)}
+.overview{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.overview li button{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;min-height:56px}
+.overview b{font-weight:600}.overview span{color:var(--muted);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .1s;z-index:5}
+footer{color:var(--muted);font-size:13px;padding-bottom:40px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Venus's clouds show anomalies, not life</h1>
+<p class="lede">Five claimed signs of life, each rerun on its own public data. Step through them. At every step the claimed signal sits next to what the same method finds at positions where no line can be. That comparison is the whole argument.</p>
+<p class="lede" id="loading">Loading the charts…</p>
+</header>
+<nav id="nav" aria-label="Steps"></nav>
+<main id="main"></main>
+<footer>
+<p>Every number on this page is read from the result files in the project repository (https://github.com/ThatMrE/venus-upper-atmo), folder <code>interactive</code>, built by <code>build_evidence.py</code>. The analyses are original and not peer reviewed. The preprint explains each method and its limits.</p>
+</footer>
+<div id="tip" role="status"></div>
+<script id="evidence" type="application/json">/*EVIDENCE*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const E = JSON.parse(document.getElementById('evidence').textContent);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip = document.getElementById('tip');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = d3.format('.1f'), f2 = d3.format('.2f'), pct = d3.format('.0%');
+function showTip(ev, html){ tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, innerWidth - 270); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+
+const best = E.uv.reduce((a, b) => a.rms < b.rms ? a : b);
+const almaRange = d3.extent(E.alma, d => d.fp_any3);
+const glyRange = d3.extent(E.glycine.rows, d => d.snr);
+const jPass = E.jcmt.filter(c => c.p_one <= 0.01).length;
+const m = E.lnms.models;
+
+const STEPS = [
+ {id:'overview', nav:'Overview'},
+ {id:'mass-spec', nav:'1. Phosphine in the clouds'},
+ {id:'alma', nav:'2. Phosphine above, ALMA'},
+ {id:'jcmt', nav:'3. Phosphine above, JCMT'},
+ {id:'glycine', nav:'4. Glycine'},
+ {id:'uv', nav:'5. UV absorber'}];
+
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+nav.innerHTML = STEPS.map((s, i) => `<button id="nav-${s.id}" data-i="${i}">${s.nav}</button>`).join('');
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+
+function pager(i){ return `<div class="pager"><button id="prev" ${i ? '' : 'disabled'}>Previous</button><button id="next" ${i < STEPS.length - 1 ? '' : 'disabled'}>Next</button></div>`; }
+
+function size(svg, h){ const w = svg.node().clientWidth || 600; svg.attr('viewBox', `0 0 ${w} ${h}`).attr('height', h); return w; }
+
+/* ---------- overview ---------- */
+function overview(){
+  const items = [
+   [1, 'Phosphine in the clouds (Pioneer Venus, 1978)', 'Hydrogen sulfide fits as well or better', 'Not required'],
+   [2, 'Phosphine above the clouds (ALMA, 2019)', `Line-free positions cross naive 3σ in ${pct(almaRange[0])} to ${pct(almaRange[1])} of cases`, 'Not detected'],
+   [3, 'Phosphine above the clouds (JCMT, 2017 to 2025)', `${jPass} of ${E.jcmt.length} campaigns pass the pre-registered threshold`, 'Not detected'],
+   [4, 'Glycine (ALMA compact array)', `Signal-to-noise ${f1(glyRange[1])} to ${f1(glyRange[0])}, claim ${E.glycine.claimed_snr}`, 'Not supported'],
+   [5, 'The ultraviolet absorber', `Best fit: ${best.name}, but chemically doubtful`, 'Unidentified']];
+  return `<section class="step"><div class="text">
+   <h2>No signal requires biology</h2>
+   <p>I reran every life-relevant claim I could test on its own public data. None survives as a detection. They fail for the same reason: significance was measured against Gaussian noise, but the real noise is correlated and much larger.</p>
+   <p>Pick a claim to see its test.</p></div>
+   <div><ul class="overview">${items.map(([i, t, s, v]) => `<li><button data-go="${i}"><div><b>${t}</b><br><span>${s}</span></div><span class="verdict">${v}</span></button></li>`).join('')}</ul></div></section>`;
+}
+
+/* ---------- 1. mass spectrometer ---------- */
+const MODELS = [['none', 'Outside air only', '--s1'], ['H2S', 'Plus H2S release', '--s2'], ['PH3', 'Plus PH3 release', '--s3']];
+let lnmsModel = 'H2S';
+function massSpec(){
+  const t = E.lnms.tests;
+  return `<section class="step"><div class="text">
+   <span class="verdict">Phosphine not required</span>
+   <h2>19 counts that cannot tell phosphine from hydrogen sulfide</h2>
+   <p>The in-cloud claim rests on one 1978 scan at 51.3 km. Phosphine and hydrogen sulfide differ by 0.00966 amu at mass 34, and the instrument could not separate them. So I fitted the outside air plus a gas release, and let the channels around mass 34 decide.</p>
+   <div class="figs"><div><span class="k">${f1(m.H2S.lnL - m.none.lnL)}</span><small>log-likelihood gain, H2S release</small></div>
+   <div><span class="k">${f1(m.PH3.lnL - m.none.lnL)}</span><small>log-likelihood gain, PH3 release</small></div>
+   <div><span class="k">&lt; ${f1(E.lnms.PH3_95_upper_with_H2S_free)}</span><small>PH3 parent counts (95%) with H2S free</small></div></div>
+   <p>The P+ channel decides it. Phosphine predicts more P+ than the scan shows. Hydrogen sulfide does not make P+ at all. With the instrument's own fragment ratios at their least favourable, the preference fades.</p></div>
+   <div><div class="controls" role="group" aria-label="Model">${MODELS.map(([k, n]) => `<button data-model="${k}" aria-pressed="${k === lnmsModel}">${n}</button>`).join('')}</div>
+   <svg class="chart" id="c-lnms" role="img" aria-label="Observed counts and model predictions for the weak channels of the 51.3 km scan"></svg>
+   <p class="cap">Bars: counts the selected model predicts. Dots: counts observed, with a ±√n bar. Only channels under 60 counts are shown. The strong channels fit every model equally.</p>
+   <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Mass (amu)</th><th>Observed</th>${MODELS.map(x => `<th>${x[1]}</th>`).join('')}</tr></thead><tbody>
+   ${E.lnms.channels.map((c, i) => `<tr><td>${esc(c.mass)} ${esc(c.ion)}</td><td class="n">${c.obs}</td>${MODELS.map(x => `<td class="n">${f1(m[x[0]].mu[i])}</td>`).join('')}</tr>`).join('')}
+   </tbody></table></div></details></div></section>`;
+}
+function drawLnms(){
+  const svg = d3.select('#c-lnms'); if (svg.empty()) return;
+  const H = 320, W = size(svg, H), mg = {t:16, r:10, b:64, l:44};
+  const idx = E.lnms.channels.map((c, i) => i).filter(i => E.lnms.channels[i].obs < 60);
+  const mu = m[lnmsModel].mu, col = css(MODELS.find(x => x[0] === lnmsModel)[2]);
+  const x = d3.scaleBand(idx, [mg.l, W - mg.r]).padding(0.3);
+  const y = d3.scaleLinear([0, d3.max(idx, i => Math.max(E.lnms.channels[i].obs + Math.sqrt(E.lnms.channels[i].obs), m.PH3.mu[i], m.H2S.mu[i], m.none.mu[i])) * 1.08], [H - mg.b, mg.t]);
+  svg.selectAll('*').remove();
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+  svg.append('text').attr('x', 4).attr('y', mg.t - 4).text('counts');
+  const g = svg.append('g');
+  g.selectAll('rect').data(idx).join('rect').attr('x', i => x(i)).attr('width', x.bandwidth())
+   .attr('y', i => y(mu[i])).attr('height', i => y(0) - y(mu[i])).attr('rx', 3).attr('fill', col);
+  const o = g.selectAll('g.o').data(idx).join('g').attr('class', 'o');
+  o.append('line').attr('x1', i => x(i) + x.bandwidth() / 2).attr('x2', i => x(i) + x.bandwidth() / 2)
+   .attr('y1', i => y(E.lnms.channels[i].obs - Math.sqrt(E.lnms.channels[i].obs))).attr('y2', i => y(E.lnms.channels[i].obs + Math.sqrt(E.lnms.channels[i].obs)))
+   .attr('stroke', css('--ink')).attr('stroke-width', 2);
+  o.append('circle').attr('cx', i => x(i) + x.bandwidth() / 2).attr('cy', i => y(E.lnms.channels[i].obs)).attr('r', 5)
+   .attr('fill', css('--ink')).attr('stroke', css('--bg')).attr('stroke-width', 2);
+  g.selectAll('rect.hit').data(idx).join('rect').attr('class', 'hit').attr('x', i => x(i) - x.step() * x.paddingInner() / 2).attr('width', x.step())
+   .attr('y', mg.t).attr('height', H - mg.b - mg.t).attr('fill', 'transparent')
+   .on('pointermove', (ev, i) => { const c = E.lnms.channels[i];
+     showTip(ev, `<b>${esc(c.mass)} amu</b> ${esc(c.ion)}<br>observed ${c.obs}<br>${MODELS.map(x2 => `${x2[1]}: ${f1(m[x2[0]].mu[i])}`).join('<br>')}`); })
+   .on('pointerleave', hideTip);
+  const lab = svg.append('g');
+  idx.forEach(i => { const c = E.lnms.channels[i], cx = x(i) + x.bandwidth() / 2;
+    lab.append('text').attr('x', cx).attr('y', H - mg.b + 16).attr('text-anchor', 'middle').text(c.mass);
+    if (c.ion) lab.append('text').attr('class', 'lab').attr('x', cx).attr('y', H - mg.b + 32).attr('text-anchor', 'middle').text(c.ion.split(' ')[0] === 'mass' ? 'mass 34' : c.ion.split(' ')[0]); });
+  svg.append('text').attr('x', W - mg.r).attr('y', mg.t + 4).attr('text-anchor', 'end').attr('class', 'lab')
+   .text(`${MODELS.find(x2 => x2[0] === lnmsModel)[1]}: log-likelihood ${f2(m[lnmsModel].lnL)}`);
+}
+
+/* ---------- 2. ALMA ---------- */
+function alma(){
+  const obsR = d3.extent(E.alma, d => d.obs_snr);
+  return `<section class="step"><div class="text">
+   <span class="verdict">Not detected</span>
+   <h2>The same data give any answer you like</h2>
+   <p>The ALMA phosphine claim removed baseline ripple with a polynomial. I ran 15 reasonable recipes (polynomial order by line window) on the same cube. At the phosphine position, the naive signal-to-noise runs from <b>${f1(obsR[0])}</b> to <b>${f1(obsR[1])}</b>, depending only on the recipe.</p>
+   <p>Then I ran the same recipes where no line can be. The shaded band is where 95% of those line-free results fall. In every recipe it reaches far past the naive ±3 lines: ${pct(almaRange[0])} to ${pct(almaRange[1])} of line-free positions cross ±3.</p>
+   <p>A real line would have to stand outside the band. At the phosphine position, every recipe stays inside it.</p></div>
+   <div><svg class="chart" id="c-alma" role="img" aria-label="Naive signal-to-noise at the phosphine position for 15 baseline recipes, against the spread at line-free positions"></svg>
+   <p class="cap">Dot: phosphine position. Band: ±2 standard deviations of 2,000 line-free surrogates. Dashed lines: naive ±3σ. Hover a recipe for its false-alarm rate.</p>
+   <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Order</th><th>Window (km/s)</th><th>SNR at PH3</th><th>Line-free SD</th><th>Line-free past ±3</th></tr></thead><tbody>
+   ${E.alma.map(d => `<tr><td>${d.order}</td><td class="n">±${d.halfw}</td><td class="n">${f1(d.obs_snr)}</td><td class="n">${f1(d.surr_sd)}</td><td class="n">${pct(d.fp_any3)}</td></tr>`).join('')}
+   </tbody></table></div></details></div></section>`;
+}
+function drawAlma(){
+  const svg = d3.select('#c-alma'); if (svg.empty()) return;
+  const H = 340, W = size(svg, H), mg = {t:14, r:10, b:58, l:40};
+  const D = E.alma.map((d, i) => ({...d, i}));
+  const x = d3.scaleBand(D.map(d => d.i), [mg.l, W - mg.r]).paddingInner(0.25);
+  const lim = d3.max(D, d => Math.max(2 * d.surr_sd, Math.abs(d.obs_snr))) * 1.08;
+  const y = d3.scaleLinear([-lim, lim], [H - mg.b, mg.t]);
+  svg.selectAll('*').remove();
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
+  svg.append('text').attr('x', 4).attr('y', mg.t - 2).text('naive SNR');
+  [-3, 3].forEach(v => svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', css('--claim')).attr('stroke-dasharray', '4 4'));
+  svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--rule'));
+  svg.selectAll('rect.b').data(D).join('rect').attr('class', 'b').attr('x', d => x(d.i)).attr('width', x.bandwidth())
+   .attr('y', d => y(2 * d.surr_sd)).attr('height', d => y(-2 * d.surr_sd) - y(2 * d.surr_sd)).attr('rx', 4).attr('fill', css('--band'));
+  svg.selectAll('circle').data(D).join('circle').attr('cx', d => x(d.i) + x.bandwidth() / 2).attr('cy', d => y(d.obs_snr)).attr('r', 5.5)
+   .attr('fill', css('--s1')).attr('stroke', css('--bg')).attr('stroke-width', 2);
+  svg.selectAll('rect.hit').data(D).join('rect').attr('class', 'hit').attr('x', d => x(d.i) - 2).attr('width', x.step()).attr('y', mg.t).attr('height', H - mg.b - mg.t).attr('fill', 'transparent')
+   .on('pointermove', (ev, d) => showTip(ev, `<b>Order ${d.order}, ±${d.halfw} km/s</b><br>SNR at phosphine: ${f1(d.obs_snr)}<br>line-free SD: ${f1(d.surr_sd)}<br>line-free past ±3: ${pct(d.fp_any3)}`))
+   .on('pointerleave', hideTip);
+  const orders = d3.groups(D, d => d.order);
+  orders.forEach(([o, ds]) => { const x0 = x(ds[0].i), x1 = x(ds[ds.length - 1].i) + x.bandwidth();
+    svg.append('text').attr('x', (x0 + x1) / 2).attr('y', H - mg.b + 18).attr('text-anchor', 'middle').attr('class', 'lab').text(`order ${o}`);
+    svg.append('text').attr('x', (x0 + x1) / 2).attr('y', H - mg.b + 34).attr('text-anchor', 'middle').text(ds.map(d => d.halfw).join(' · ')); });
+  svg.append('text').attr('x', mg.l).attr('y', H - 6).text('line window, ± km/s');
+}
+
+/* ---------- 3. JCMT ---------- */
+let jSel = 'D3';
+function jcmt(){
+  return `<section class="step"><div class="text">
+   <span class="verdict">Not detected</span>
+   <h2>Fixed in advance, the JCMT dips are ordinary</h2>
+   <p>I published the whole test before I downloaded a single JCMT spectrum: 15 baseline recipes, the statistic, and a threshold of p ≤ 0.01. The statistic at the phosphine position is compared with the same statistic at line-free velocities in the same spectra.</p>
+   <p>Pick a campaign. The 2022 and 2025 spectra show a dip at the phosphine position on nearly every night. But line-free positions show dips just as large. The cleanest campaign, 2023, shows nothing.</p>
+   <div class="figs" id="j-figs"></div></div>
+   <div><div class="controls" role="group" aria-label="Campaign">${E.jcmt.map(c => `<button data-j="${c.id}" aria-pressed="${c.id === jSel}">${esc(c.label)}</button>`).join('')}</div>
+   <svg class="chart" id="c-jcmt" role="img" aria-label="Distribution of the test statistic at line-free velocities with the phosphine position marked"></svg>
+   <p class="cap" id="j-note"></p>
+   <svg class="chart" id="c-night" role="img" aria-label="Signal-to-noise per night at the phosphine position"></svg>
+   <p class="cap">Top: each grey dot is the test statistic at one line-free velocity. The line is the phosphine position. Bottom: signal-to-noise per night, positive is the absorption sign.</p>
+   <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Campaign</th><th>Spectra</th><th>One-sided p</th><th>Two-sided p</th><th>Depth (mK)</th><th>5 km/s line detectable at (K)</th></tr></thead><tbody>
+   ${E.jcmt.map(c => `<tr><td>${esc(c.label)}</td><td class="n">${c.n_obs}</td><td class="n">${f2(c.p_one)}</td><td class="n">${f2(c.p_two)}</td><td class="n">${d3.format('+.0f')(c.depth_mK)} ± ${d3.format('.0f')(c.depth_err_mK)}</td><td class="n">${d3.format('.3f')(c.sens5_K)}</td></tr>`).join('')}
+   </tbody></table></div></details></div></section>`;
+}
+function drawJcmt(){
+  const svg = d3.select('#c-jcmt'); if (svg.empty()) return;
+  const c = E.jcmt.find(d => d.id === jSel);
+  document.getElementById('j-figs').innerHTML = `<div><span class="k">${f2(c.p_one)}</span><small>p-value, threshold 0.01</small></div><div><span class="k">${c.surr.length}</span><small>line-free positions</small></div><div><span class="k">${c.nights.filter(n => n.snr > 0).length}/${c.nights.length}</span><small>nights with the absorption sign</small></div>`;
+  const H = 240, W = size(svg, H), mg = {t:20, r:14, b:40, l:14};
+  const vals = c.surr.map(s => s.T).concat([c.T0]);
+  const x = d3.scaleLinear(d3.extent(vals), [mg.l, W - mg.r]).nice();
+  const bins = d3.bin().domain(x.domain()).thresholds(40)(c.surr.map(s => s.T));
+  const r = 3.2, step = r * 2 + 1, maxN = d3.max(bins, b => b.length);
+  const cap = Math.floor((H - mg.t - mg.b) / step), k = Math.max(1, Math.ceil(maxN / cap));
+  svg.selectAll('*').remove();
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+  svg.append('text').attr('x', W - mg.r).attr('y', H - 2).attr('text-anchor', 'end').text('test statistic T (larger = stronger absorption)');
+  const pts = [];
+  bins.forEach(b => { for (let j = 0; j < Math.ceil(b.length / k); j++) pts.push({cx: x((b.x0 + b.x1) / 2), cy: H - mg.b - r - 1 - j * step}); });
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', d => d.cx).attr('cy', d => d.cy).attr('r', r).attr('fill', css('--muted')).attr('opacity', 0.55);
+  svg.append('line').attr('x1', x(c.T0)).attr('x2', x(c.T0)).attr('y1', mg.t - 6).attr('y2', H - mg.b).attr('stroke', css('--s1')).attr('stroke-width', 3);
+  const left = x(c.T0) > W * 0.65;
+  svg.append('text').attr('class', 'lab').attr('x', x(c.T0) + (left ? -6 : 6)).attr('y', mg.t + 4).attr('text-anchor', left ? 'end' : 'start').text(`phosphine position, p = ${f2(c.p_one)}`);
+  document.getElementById('j-note').textContent = k > 1 ? `Each grey dot stands for up to ${k} line-free positions.` : '';
+  svg.selectAll('rect.hit').data(bins).join('rect').attr('class', 'hit').attr('x', b => x(b.x0)).attr('width', b => Math.max(1, x(b.x1) - x(b.x0))).attr('y', mg.t).attr('height', H - mg.b - mg.t).attr('fill', 'transparent')
+   .on('pointermove', (ev, b) => showTip(ev, `${b.length} line-free positions with T from ${f1(b.x0)} to ${f1(b.x1)}`)).on('pointerleave', hideTip);
+  // nights
+  const sv = d3.select('#c-night'), H2 = 140, W2 = size(sv, H2), m2 = {t:20, r:14, b:30, l:14};
+  const ex = d3.max(c.nights, n => Math.abs(n.snr)) * 1.1;
+  const x2 = d3.scaleLinear([-ex, ex], [m2.l, W2 - m2.r]);
+  sv.selectAll('*').remove();
+  sv.append('g').attr('class', 'axis').attr('transform', `translate(0,${H2 - m2.b})`).call(d3.axisBottom(x2).ticks(6).tickSizeOuter(0));
+  sv.append('line').attr('x1', x2(0)).attr('x2', x2(0)).attr('y1', m2.t).attr('y2', H2 - m2.b).attr('stroke', css('--rule'));
+  sv.append('text').attr('x', m2.l).attr('y', m2.t - 2).attr('class', 'lab').text('Per-night SNR at the phosphine position');
+  const yy = d3.scalePoint(c.nights.map((n, i) => i), [m2.t + 8, H2 - m2.b - 8]).padding(0.5);
+  sv.selectAll('circle').data(c.nights).join('circle').attr('cx', n => x2(n.snr)).attr('cy', (n, i) => c.nights.length > 1 ? yy(i) : (H2 - m2.b + m2.t) / 2).attr('r', 5)
+   .attr('fill', css('--s2')).attr('stroke', css('--bg')).attr('stroke-width', 1.5)
+   .on('pointermove', (ev, n) => showTip(ev, `${esc(n.date)}: SNR ${f1(n.snr)}`)).on('pointerleave', hideTip);
+}
+
+/* ---------- 4. glycine ---------- */
+function glycine(){
+  return `<section class="step"><div class="text">
+   <span class="verdict">Not supported</span>
+   <h2>The glycine line is not in the data</h2>
+   <p>The claim reported glycine at 261.879 GHz with a signal-to-noise of ${E.glycine.claimed_snr}. I reran the same compact-array cubes with 9 recipes. Every recipe gives a value near zero or below: ${f1(glyRange[1])} to ${f1(glyRange[0])}.</p>
+   <p>The same method gives a naive "3σ" at ${pct(d3.min(E.glycine.rows, d => d.fp_any3))} to ${pct(d3.max(E.glycine.rows, d => d.fp_any3))} of line-free positions. The claimed line also sits 1 km/s from the sulfur oxide line that the observation targeted.</p></div>
+   <div><svg class="chart" id="c-gly" role="img" aria-label="Measured signal-to-noise at the glycine position for 9 recipes against the claimed value"></svg>
+   <p class="cap">Bars: signal-to-noise at 261.879 GHz, whole disc, per recipe. Red line: the published claim. Dashed lines: naive ±3.</p>
+   <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Order</th><th>Window (km/s)</th><th>SNR</th><th>Line-free past ±3</th></tr></thead><tbody>
+   ${E.glycine.rows.map(d => `<tr><td>${d.order}</td><td class="n">±${d.halfw}</td><td class="n">${f2(d.snr)}</td><td class="n">${pct(d.fp_any3)}</td></tr>`).join('')}
+   </tbody></table></div></details></div></section>`;
+}
+function drawGly(){
+  const svg = d3.select('#c-gly'); if (svg.empty()) return;
+  const D = E.glycine.rows, H = 34 * D.length + 50, W = size(svg, H), mg = {t:24, r:16, b:26, l:118};
+  const x = d3.scaleLinear([Math.min(-4, d3.min(D, d => d.snr)), E.glycine.claimed_snr + 1], [mg.l, W - mg.r]);
+  const y = d3.scaleBand(D.map((d, i) => i), [mg.t, H - mg.b]).padding(0.3);
+  svg.selectAll('*').remove();
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+  [-3, 3].forEach(v => svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', mg.t).attr('y2', H - mg.b).attr('stroke', css('--muted')).attr('stroke-dasharray', '4 4'));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mg.t).attr('y2', H - mg.b).attr('stroke', css('--rule'));
+  svg.selectAll('rect').data(D).join('rect').attr('y', (d, i) => y(i)).attr('height', y.bandwidth()).attr('x', d => x(Math.min(0, d.snr))).attr('width', d => Math.abs(x(d.snr) - x(0))).attr('rx', 3).attr('fill', css('--s1'))
+   .on('pointermove', (ev, d) => showTip(ev, `Order ${d.order}, ±${d.halfw} km/s<br>SNR ${f2(d.snr)}<br>line-free past ±3: ${pct(d.fp_any3)}`)).on('pointerleave', hideTip);
+  svg.selectAll('text.r').data(D).join('text').attr('class', 'r').attr('x', mg.l - 8).attr('y', (d, i) => y(i) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(d => `order ${d.order}, ±${d.halfw}`);
+  svg.append('line').attr('x1', x(E.glycine.claimed_snr)).attr('x2', x(E.glycine.claimed_snr)).attr('y1', mg.t - 8).attr('y2', H - mg.b).attr('stroke', css('--claim')).attr('stroke-width', 3);
+  svg.append('text').attr('class', 'lab').attr('x', x(E.glycine.claimed_snr) - 6).attr('y', mg.t - 10).attr('text-anchor', 'end').text(`claimed: ${E.glycine.claimed_snr}`);
+}
+
+/* ---------- 5. UV absorber ---------- */
+function uv(){
+  return `<section class="step"><div class="text">
+   <span class="verdict">Unidentified</span>
+   <h2>The best spectral match is chemically doubtful</h2>
+   <p>Something at the cloud tops absorbs ultraviolet light. I fitted MESSENGER's 2007 spectra with a layered cloud model and compared candidates by how far the model misses the data. Shorter bars fit better.</p>
+   <p>Ferric chloride fits best, but the form that fits needs about 10 M chloride, and chloride should leave cloud acid as HCl within weeks to months. OSSO fits only if its band sits near 316 nm, and then needs about 250 times the column that photochemistry makes.</p>
+   <p>So the next step is laboratory spectra under cloud conditions, not more spectra of Venus.</p></div>
+   <div><svg class="chart" id="c-uv" role="img" aria-label="Misfit of each absorber candidate in the layered cloud model"></svg>
+   <p class="cap">Misfit: rms of ln(I/F) residuals, in the cloud layer each candidate fits best. Hover for the layer and the column it needs.</p>
+   <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Candidate</th><th>Misfit</th><th>Layer</th><th>Column per isomer (cm⁻²)</th></tr></thead><tbody>
+   ${E.uv.map(d => `<tr><td>${esc(d.name)}</td><td class="n">${d3.format('.3f')(d.rms)}</td><td>${esc(d.layer || '')}</td><td class="n">${d.column ? d3.format('.1e')(d.column) : ''}</td></tr>`).join('')}
+   </tbody></table></div></details></div></section>`;
+}
+function drawUv(){
+  const svg = d3.select('#c-uv'); if (svg.empty()) return;
+  const D = [...E.uv].sort((a, b) => b.rms - a.rms), H = 40 * D.length + 30, W = size(svg, H);
+  const lw = Math.min(260, W * 0.45), mg = {t:6, r:46, b:24, l:lw};
+  const x = d3.scaleLinear([0, d3.max(D, d => d.rms)], [mg.l, W - mg.r]);
+  const y = d3.scaleBand(D.map(d => d.name), [mg.t, H - mg.b]).padding(0.3);
+  svg.selectAll('*').remove();
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(4).tickSizeOuter(0));
+  svg.selectAll('rect').data(D).join('rect').attr('x', mg.l).attr('y', d => y(d.name)).attr('height', y.bandwidth()).attr('width', d => x(d.rms) - mg.l).attr('rx', 3)
+   .attr('fill', d => d === best ? css('--accent') : d.kind === 'reference' ? css('--muted') : css('--s1'))
+   .on('pointermove', (ev, d) => showTip(ev, `<b>${esc(d.name)}</b><br>misfit ${d3.format('.3f')(d.rms)}${d.layer ? '<br>layer: ' + esc(d.layer) : ''}${d.column ? '<br>column ' + d3.format('.1e')(d.column) + ' cm⁻²' : ''}`)).on('pointerleave', hideTip);
+  svg.selectAll('text.n').data(D).join('text').attr('class', 'n lab').attr('x', d => x(d.rms) + 6).attr('y', d => y(d.name) + y.bandwidth() / 2 + 4).text(d => d3.format('.3f')(d.rms));
+  svg.selectAll('text.r').data(D).join('text').attr('class', 'r').attr('x', mg.l - 8).attr('y', d => y(d.name) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(d => d.name)
+   .each(function(){ const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > lw - 14 && s.length > 4){ s = s.slice(0, -2); t.text(s + '…'); } });
+}
+
+/* ---------- routing ---------- */
+const RENDER = [overview, massSpec, alma, jcmt, glycine, uv];
+const DRAW = [null, drawLnms, drawAlma, drawJcmt, drawGly, drawUv];
+let cur = 0;
+function go(i, push = true){
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  main.innerHTML = RENDER[cur]() + pager(cur);
+  nav.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === cur));
+  if (push) history.replaceState(null, '', '#' + STEPS[cur].id);
+  if (DRAW[cur]) DRAW[cur]();
+}
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'prev') go(cur - 1); else if (b.id === 'next') go(cur + 1);
+  else if (b.dataset.go) go(+b.dataset.go);
+  else if (b.dataset.model){ lnmsModel = b.dataset.model; document.querySelectorAll('[data-model]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawLnms(); }
+  else if (b.dataset.j){ jSel = b.dataset.j; document.querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawJcmt(); }
+});
+addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+addEventListener('hashchange', () => { const i = STEPS.findIndex(s => '#' + s.id === location.hash); if (i >= 0 && i !== cur) go(i, false); });
+const ro = new ResizeObserver(() => { if (DRAW[cur]) DRAW[cur](); }); ro.observe(main);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (DRAW[cur]) DRAW[cur](); });
+new MutationObserver(() => { if (DRAW[cur]) DRAW[cur](); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+document.getElementById('loading').remove();
+go(Math.max(0, STEPS.findIndex(s => '#' + s.id === location.hash)), false);
+}
+</script>
+</body>
+</html>

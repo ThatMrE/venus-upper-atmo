@@ -1,0 +1,56 @@
+{
+ "iron absorber low, 0.3 mg/m3": {
+  "S_column": 1.9156443719412723e+18,
+  "Fe_column": 1.5e+16,
+  "Fe_per_S": 0.007830263393199295,
+  "Fe_mass_ppm_of_acid": 3567.0490253685207
+ },
+ "iron absorber high, 0.3 mg/m3": {
+  "S_column": 1.9156443719412723e+18,
+  "Fe_column": 9e+16,
+  "Fe_per_S": 0.04698158035919577,
+  "Fe_mass_ppm_of_acid": 21402.29415221112
+ },
+ "supply-limited, 0.3 mg/m3": {
+  "S_column": 1.9156443719412723e+18,
+  "Fe_column": 100000000000000.0,
+  "Fe_per_S": 5.220175595466197e-05,
+  "Fe_mass_ppm_of_acid": 23.780326835790135
+ },
+ "iron absorber low, 1.0 mg/m3": {
+  "S_column": 6.385481239804242e+18,
+  "Fe_column": 1.5e+16,
+  "Fe_per_S": 0.002349079017959788,
+  "Fe_mass_ppm_of_acid": 1070.114707610556
+ },
+ "iron absorber high, 1.0 mg/m3": {
+  "S_column": 6.385481239804242e+18,
+  "Fe_column": 9e+16,
+  "Fe_per_S": 0.01409447410775873,
+  "Fe_mass_ppm_of_acid": 6420.688245663336
+ },
+ "supply-limited, 1.0 mg/m3": {
+  "S_column": 6.385481239804242e+18,
+  "Fe_column": 100000000000000.0,
+  "Fe_per_S": 1.566052678639859e-05,
+  "Fe_mass_ppm_of_acid": 7.134098050737039
+ },
+ "iron absorber low, 3.0 mg/m3": {
+  "S_column": 1.915644371941273e+19,
+  "Fe_column": 1.5e+16,
+  "Fe_per_S": 0.0007830263393199292,
+  "Fe_mass_ppm_of_acid": 356.704902536852
+ },
+ "iron absorber high, 3.0 mg/m3": {
+  "S_column": 1.915644371941273e+19,
+  "Fe_column": 9e+16,
+  "Fe_per_S": 0.0046981580359195755,
+  "Fe_mass_ppm_of_acid": 2140.229415221112
+ },
+ "supply-limited, 3.0 mg/m3": {
+  "S_column": 1.915644371941273e+19,
+  "Fe_column": 100000000000000.0,
+  "Fe_per_S": 5.220175595466194e-06,
+  "Fe_mass_ppm_of_acid": 2.378032683579013
+ }
+}

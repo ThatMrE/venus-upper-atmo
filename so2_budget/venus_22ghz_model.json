@@ -1,0 +1,74 @@
+{
+ "Tb_base_H2O0_SO2_150": {
+  "nu": [
+   18.0,
+   19.0,
+   20.0,
+   21.0,
+   22.0,
+   23.0,
+   24.0,
+   25.0,
+   26.0
+  ],
+  "Tb": [
+   551.27,
+   542.42,
+   532.42,
+   524.57,
+   515.72,
+   505.63,
+   493.03,
+   490.23,
+   486.34
+  ]
+ },
+ "H2O_30ppm_kf1": {
+  "abs_mean_K": -0.625,
+  "abs_frac": -0.00122,
+  "quad_resid_max_K": 0.6129,
+  "quad_resid_frac": 0.001194
+ },
+ "H2O_30ppm_kf3": {
+  "abs_mean_K": -0.928,
+  "abs_frac": -0.00181,
+  "quad_resid_max_K": 0.6132,
+  "quad_resid_frac": 0.001194
+ },
+ "H2O_60ppm_kf3": {
+  "abs_mean_K": -1.845,
+  "abs_frac": -0.00359,
+  "quad_resid_max_K": 1.2191,
+  "quad_resid_frac": 0.002374
+ },
+ "H2O_30ppm_line_only": {
+  "abs_mean_K": -0.472,
+  "abs_frac": -0.00092,
+  "quad_resid_max_K": 0.6128,
+  "quad_resid_frac": 0.001193
+ },
+ "SO2_150_vs_0": {
+  "abs_mean_K": -61.528,
+  "abs_frac": -0.11981,
+  "quad_resid_max_K": 5.3918,
+  "quad_resid_frac": 0.010499
+ },
+ "CIA_plus10pct": {
+  "abs_mean_K": -3.23,
+  "abs_frac": -0.00629,
+  "quad_resid_max_K": 0.07,
+  "quad_resid_frac": 0.000136
+ },
+ "opacity_at_tau1_22GHz": {
+  "cia": 0.052408668375433745,
+  "h2o_line": 0.0003057871074999457,
+  "h2o_cont_kf3": 0.0010584349604249772,
+  "so2": 0.03383177390514492
+ },
+ "tau1_level": {
+  "z_km": 18.75,
+  "P_bar": 24.56,
+  "T_K": 585.9
+ },
+ "verdict": "not testable by design"
+}

@@ -1,0 +1,23 @@
+accepted tau365: {'FeCl3, 12.2 M HCl / upper': np.float64(0.839), 'Perez-Hoyos 2018 absorber (MESSENGER-derived) / haze': np.float64(0.238), 'Perez-Hoyos 2018 absorber (MESSENGER-derived) / upper': np.float64(0.917)} -> floor 0.238
+species                                                   sigma365      N_min  basis
+FeCl4- (ours, 12.2 M HCl)                                 1.84e-17   1.29e+16  measured at 365
+Fe(III) in 80.3 wt% H2SO4 (ours)                          1.14e-18   2.09e+17  measured at 365
+Fe(III) in 73.1 wt% H2SO4 (ours)                          1.08e-18   2.21e+17  measured at 365
+FeOH2+                                                    7.59e-18   3.13e+16  band max 297-300 nm (upper bound)
+FeSO4+                                                    8.41e-18   2.83e+16  band max ~300 nm (upper bound)
+Fe(SO4)2-                                                 1.15e-17   2.07e+16  band max ~289 nm (upper bound)
+FeCl2+ (dichloro)                                         1.15e-17   2.07e+16  figure, ~365 nm
+hematite, small particles in acid (Sokolik & Toon n,k)    6.19e-18   3.85e+16  n,k at 365, Rayleigh
+hematite, Querry ordinary ray                             6.01e-18   3.96e+16  n,k at 365, Rayleigh
+limonite (goethite stand-in)                              1.24e-19   1.92e+18  n,k at 365, Rayleigh
+[2Fe-2S] ferredoxin                                       1.91e-17   1.24e+16  band max 420 nm (upper bound)
+[4Fe-4S] cluster                                          1.43e-17   1.66e+16  band max ~400 nm (upper bound)
+Fe(III)-enterobactin                                      2.14e-17   1.11e+16  band max 495 nm (upper bound)
+Fe-desferrioxamine B                                      8.80e-18   2.70e+16  band max ~429 nm (upper bound)
+Prussian blue                                             3.44e-17   6.91e+15  band max ~700 nm, unit unclear (upper bound)
+oxyhemoglobin (heme)                                      8.53e-17   2.79e+15  measured at 364-366
+deoxyhemoglobin (heme)                                    1.32e-16   1.81e+15  measured at 365
+heme Soret maximum (if it sat at 365 nm)                  5.01e-16   4.75e+14  band max 414 nm (upper bound)
+pre-registered rule (sigma at 365 nm): H2 dead for iron
+species under 1e15 even using band-maximum upper bounds: ['heme Soret maximum (if it sat at 365 nm)']
+no data: Fe2(OH)2 4+, ferrihydrite / schwertmannite, jarosite, ferrioxalate, FeSCN2+, goethite proper

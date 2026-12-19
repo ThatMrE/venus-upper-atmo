@@ -1,0 +1,299 @@
+{
+ "A dissolution in droplet acid": {
+  "cls": "storage",
+  "water_per_SO2": 0,
+  "coreactant": "-",
+  "leftover": "none",
+  "solid": "none (dissolved S(IV))",
+  "water_cap": [
+   "no limit",
+   "no limit"
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 0.0,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 0.0,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "B ammonium pyrosulfite (NH4)2S2O5": {
+  "cls": "storage",
+  "water_per_SO2": 0.5,
+  "coreactant": "NH3",
+  "leftover": "none",
+  "solid": "(NH4)2S2O5 salt slurry",
+  "water_cap": [
+   1.0,
+   0.4153846153846154
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 840700000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 40.093935104616406,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 8407000000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 400.939351046164,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "C calcium sulfite from carbonate dust": {
+  "cls": "storage",
+  "water_per_SO2": 0.5,
+  "coreactant": "CaCO3 dust",
+  "leftover": "CO2",
+  "solid": "CaSO3.0.5H2O crystals",
+  "water_cap": [
+   1.0,
+   0.4153846153846154
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 840700000000.0,
+    "supply_ratio": 2.3789699060306887e-06,
+    "solid_g_m2_yr": 56.83645745599468,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 8407000000000.0,
+    "supply_ratio": 2.3789699060306887e-07,
+    "solid_g_m2_yr": 568.3645745599468,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "D magnesium sulfite from hydroxide/oxide dust": {
+  "cls": "storage",
+  "water_per_SO2": -1,
+  "coreactant": "Mg(OH)2 or MgO dust",
+  "leftover": "H2O",
+  "solid": "MgSO3 crystals",
+  "water_cap": [
+   "no limit",
+   "no limit"
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 840700000000.0,
+    "supply_ratio": 2.3789699060306887e-06,
+    "solid_g_m2_yr": 45.82164011956161,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 8407000000000.0,
+    "supply_ratio": 2.3789699060306887e-07,
+    "solid_g_m2_yr": 458.2164011956161,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "E polysulfone with alkenes": {
+  "cls": "storage",
+  "water_per_SO2": 0,
+  "coreactant": "alkene (C2H4 etc.)",
+  "leftover": "none",
+  "solid": "poly(alkene sulfone) solid",
+  "water_cap": [
+   "no limit",
+   "no limit"
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 840700000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 40.53452779807373,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 8407000000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 405.3452779807373,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "F aldehyde-bisulfite adducts (HMS type)": {
+  "cls": "storage",
+  "water_per_SO2": 1,
+  "coreactant": "carbonyl (HCHO, enals)",
+  "leftover": "none",
+  "solid": "sulfonic acids (dissolved)",
+  "water_cap": [
+   0.54,
+   0.2076923076923077
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 840700000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 49.34638166722019,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 8407000000000.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 493.4638166722019,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "G sulfur disproportionation (light or life driven)": {
+  "cls": "in-cloud",
+  "water_per_SO2": 0.6666666666666666,
+  "coreactant": "-",
+  "leftover": "elemental S",
+  "solid": "S8 / polymeric S",
+  "water_cap": [
+   0.8100000000000002,
+   0.3115384615384616
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 4.6996553968781125,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 46.99655396878113,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "H Claus/Wackenroder with H2S": {
+  "cls": "in-cloud",
+  "water_per_SO2": -2,
+  "coreactant": "H2S",
+  "leftover": "elemental S, polythionates",
+  "solid": "S8 + polythionic acids",
+  "water_cap": [
+   "no limit",
+   "no limit"
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 1681400000000.0,
+    "supply_ratio": 0.05947424765076722,
+    "solid_g_m2_yr": 42.29689857190302,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 16814000000000.0,
+    "supply_ratio": 0.005947424765076721,
+    "solid_g_m2_yr": 422.96898571903023,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "I S(IV) photoautotrophy or CO2 photoreduction": {
+  "cls": "in-cloud",
+  "water_per_SO2": 1.5,
+  "coreactant": "CO2 (abundant)",
+  "leftover": "organic C",
+  "solid": "organic matter (CH2O)n",
+  "water_cap": [
+   0.36,
+   0.13846153846153847
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 420350000000.0,
+    "supply_ratio": 2.378969906030689e+18,
+    "solid_g_m2_yr": 6.608890401859847,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 4203500000000.0,
+    "supply_ratio": 2.3789699060306886e+17,
+    "solid_g_m2_yr": 66.08890401859848,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "J water splitting coupled to S(IV)": {
+  "cls": "in-cloud",
+  "water_per_SO2": 2,
+  "coreactant": "H2O",
+  "leftover": "H2 gas",
+  "solid": "none",
+  "water_cap": [
+   0.27,
+   0.10384615384615385
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 0.0,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 0.0,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ },
+ "K nitrosylsulfuric acid (lead chamber)": {
+  "cls": "rate only",
+  "water_per_SO2": 0.5,
+  "coreactant": "NOx (catalytic, terminal O2)",
+  "leftover": "needs O2 anyway",
+  "solid": "NOHSO4 chamber crystals",
+  "water_cap": [
+   1.0,
+   0.4153846153846154
+  ],
+  "phi": {
+   "1000.0": {
+    "phi": 840700000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 55.95527206908004,
+    "solid_vs_H2SO4_sed": 1.4749122807017543
+   },
+   "10000.0": {
+    "phi": 8407000000000.0,
+    "coreactant_needed": 0.0,
+    "supply_ratio": null,
+    "solid_g_m2_yr": 559.5527206908004,
+    "solid_vs_H2SO4_sed": 14.749122807017544
+   }
+  }
+ }
+}

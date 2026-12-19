@@ -1,0 +1,34 @@
+{
+ "inj_fw5_d0.0001_v0": {
+  "sc1.ph": {
+   "n": 7950,
+   "flags_identical": true,
+   "max_abs_amp_ratio_minus_1": 1.5350513948853006e-07,
+   "median_amp_ratio_minus_1": 0.0,
+   "max_abs_phase_diff_deg": 5.515438724605693
+  },
+  "sc2.ap": {
+   "n": 15333,
+   "flags_identical": true,
+   "max_abs_amp_ratio_minus_1": 0.003447934270342845,
+   "median_amp_ratio_minus_1": -1.563339535604058e-07,
+   "max_abs_phase_diff_deg": 4.2660496048332766
+  }
+ },
+ "inj_fw10_d0.0001_v0": {
+  "sc1.ph": {
+   "n": 7950,
+   "flags_identical": true,
+   "max_abs_amp_ratio_minus_1": 1.5523986141019464e-07,
+   "median_amp_ratio_minus_1": -5.551115123125783e-17,
+   "max_abs_phase_diff_deg": 5.144907187726206
+  },
+  "sc2.ap": {
+   "n": 15333,
+   "flags_identical": true,
+   "max_abs_amp_ratio_minus_1": 0.0012244266735529363,
+   "median_amp_ratio_minus_1": -1.5364444384546871e-06,
+   "max_abs_phase_diff_deg": 3.9892355004678914
+  }
+ }
+}

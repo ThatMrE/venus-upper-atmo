@@ -1,0 +1,62 @@
+{
+ "n_cm3": 1.4712283860706087e+19,
+ "dXdz_per_cm": 5.7142857142857146e-11,
+ "phi_over_kzz": 840701934.8974907,
+ "phi": {
+  "Rimmer 2021 trap (min)": 84070193489.74907,
+  "Bierson & Zhang 2020 cloud case": 840701934897.4907,
+  "Krasnopolsky 2012 / Bains 2021": 8407019348974.907,
+  "radio scintillation 60 km": 33628077395899.63,
+  "Lefevre turbulence low": 840701934897490.8,
+  "Dai 2023 VeRa H2SO4 (max)": 4.2035096744874534e+17
+ },
+ "mechanisms": {
+  "meteoric Fe (stoichiometric, 1 SO2 per Fe)": {
+   "supply": 156000.0,
+   "kzz_max_allowed": 0.00018555922560000002,
+   "ratio_to_min_phi": 1.8555922560000001e-06,
+   "ratio_to_phi_kzz1e3": 1.8555922560000002e-07,
+   "verdict": "not capable"
+  },
+  "best Fe supply, Amendment 4": {
+   "supply": 3400000.0,
+   "kzz_max_allowed": 0.0040442395323076925,
+   "ratio_to_min_phi": 4.0442395323076923e-05,
+   "ratio_to_phi_kzz1e3": 4.044239532307692e-06,
+   "verdict": "not capable"
+  },
+  "exogenous hydroxide salts (Rimmer 2021 delivery)": {
+   "supply": 6022000.000000001,
+   "kzz_max_allowed": 0.007163061901046155,
+   "ratio_to_min_phi": 7.163061901046156e-05,
+   "ratio_to_phi_kzz1e3": 7.1630619010461555e-06,
+   "verdict": "not capable"
+  },
+  "photochemical O2 above 47 km, 2 SO2 per O2 (Krasnopolsky 2012)": {
+   "supply": 11600000000000.0,
+   "kzz_max_allowed": 13797.993698461538,
+   "ratio_to_min_phi": 137.9799369846154,
+   "ratio_to_phi_kzz1e3": 13.79799369846154,
+   "verdict": "capable"
+  },
+  "polysulfur aerosol flux (Krasnopolsky 2012)": {
+   "supply": 550000000.0,
+   "kzz_max_allowed": 0.6542152184615385,
+   "ratio_to_min_phi": 0.006542152184615385,
+   "ratio_to_phi_kzz1e3": 0.0006542152184615384,
+   "verdict": "not capable"
+  },
+  "NH3 (Bains 2021)": {
+   "verdict": "untestable",
+   "reason": "no independent supply bound"
+  },
+  "Fe/Mn catalysed autoxidation": {
+   "verdict": "untestable",
+   "reason": "catalytic, no rate law in 75 to 98 wt% acid"
+  },
+  "physical dissolution and rain-out": {
+   "verdict": "untestable",
+   "reason": "see notes: dissolved S(IV) 1e-5 to 1e-4 M vs about 1 to 40 M needed"
+  }
+ }
+}

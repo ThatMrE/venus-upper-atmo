@@ -1,0 +1,1164 @@
+{
+ "all baselines": {
+  "n_surrogates": 60,
+  "regions": {
+   "whole disc": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": -0.6083077551136252,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 1.7299604307464682,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": -1.0969071018631584,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.799025946961582,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": -2.131725282614467,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 3.2025224970997197,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 6.507676996651791,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 2.6406849690810974,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 10.168509098076688,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.3333333333333333,
+      "surrogate_sd": 4.442517590245138,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 16.32210831140471,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.16666666666666666,
+      "surrogate_sd": 5.966320510985042,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 2.5306541852991025,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.43333333333333335,
+      "surrogate_sd": 2.643116169028318,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 3.9435139441126963,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.5333333333333333,
+      "surrogate_sd": 4.383211379117425,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 7.014681028057251,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.5333333333333333,
+      "surrogate_sd": 5.27634055554817,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": -0.08873820512248401,
+      "p_surrogate": 0.48333333333333334,
+      "p_two_sided": 0.9666666666666667,
+      "surrogate_sd": 2.863698558869519,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": -0.9108880243294805,
+      "p_surrogate": 0.48333333333333334,
+      "p_two_sided": 0.9333333333333333,
+      "surrogate_sd": 5.278754601922515,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": -3.7714272977497614,
+      "p_surrogate": 0.5333333333333333,
+      "p_two_sided": 0.7666666666666667,
+      "surrogate_sd": 7.8406862945501405,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": 0.8167706319748216,
+      "p_surrogate": 0.4666666666666667,
+      "p_two_sided": 0.7833333333333333,
+      "surrogate_sd": 1.9518968203105835,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": 0.4901145666042695,
+      "p_surrogate": 0.5166666666666667,
+      "p_two_sided": 0.9,
+      "surrogate_sd": 3.7339273205322607,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": -8.101706062036724,
+      "p_surrogate": 1.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 3.587160684719577,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 16.32210831140471,
+    "p_global": 0.0,
+    "p_global_two_sided": 0.16666666666666666,
+    "surrogate_t_min": -20.61767447699087,
+    "surrogate_t_max": 9.312392995523062
+   },
+   "equatorial (|y|<0.26R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": 6.06560740192681,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 1.7226099997244488,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": 8.697286579672813,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 2.365498175385491,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": 9.963848798167287,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 2.8908098657844303,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 6.139798197416515,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 1.8971341445317182,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 9.721096321782502,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 2.7307984220927977,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 13.53241068218654,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 3.7218453354337084,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 2.787223625626002,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.2,
+      "surrogate_sd": 1.7729001301317988,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 4.821642181890836,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 2.7865248752933334,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 6.112594744355018,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.3,
+      "surrogate_sd": 3.49099256135448,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": 0.9673252405954486,
+      "p_surrogate": 0.36666666666666664,
+      "p_two_sided": 0.7666666666666667,
+      "surrogate_sd": 2.195214304119418,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": 1.809895074926123,
+      "p_surrogate": 0.31666666666666665,
+      "p_two_sided": 0.7833333333333333,
+      "surrogate_sd": 3.9248535832952776,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": -0.8082489265390583,
+      "p_surrogate": 0.4666666666666667,
+      "p_two_sided": 0.8833333333333333,
+      "surrogate_sd": 5.939769105678183,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": 1.1976251528139337,
+      "p_surrogate": 0.25,
+      "p_two_sided": 0.5333333333333333,
+      "surrogate_sd": 1.6765910158143622,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": 3.299504923815352,
+      "p_surrogate": 0.16666666666666666,
+      "p_two_sided": 0.36666666666666664,
+      "surrogate_sd": 3.5250906781744926,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": 0.41106463170134994,
+      "p_surrogate": 0.45,
+      "p_two_sided": 0.9666666666666667,
+      "surrogate_sd": 7.5940082503803135,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 13.53241068218654,
+    "p_global": 0.05,
+    "p_global_two_sided": 0.06666666666666667,
+    "surrogate_t_min": -14.590840078494864,
+    "surrogate_t_max": 17.643353691228874
+   },
+   "mid (0.26R<|y|<0.87R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": -1.846556104605468,
+      "p_surrogate": 0.03333333333333333,
+      "p_two_sided": 0.9666666666666667,
+      "surrogate_sd": 1.470860257297455,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": -2.655838478969999,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.097465108797252,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": -4.0123036743133,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.232061149154678,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 4.354318987841878,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.4166666666666667,
+      "surrogate_sd": 2.4073444841838607,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 6.62853074567811,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.4666666666666667,
+      "surrogate_sd": 3.647402193670094,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 10.028134387276797,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.35,
+      "surrogate_sd": 4.299514733720285,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 0.751226506002115,
+      "p_surrogate": 0.23333333333333334,
+      "p_two_sided": 0.7666666666666667,
+      "surrogate_sd": 2.125906928714807,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 1.4241316783421445,
+      "p_surrogate": 0.11666666666666667,
+      "p_two_sided": 0.7166666666666667,
+      "surrogate_sd": 3.224877197699093,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 2.9538813751647064,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.5666666666666667,
+      "surrogate_sd": 4.07535650368786,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": -0.7840938048939555,
+      "p_surrogate": 0.6,
+      "p_two_sided": 0.7666666666666667,
+      "surrogate_sd": 2.116560055117262,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": -1.4264335305819804,
+      "p_surrogate": 0.5833333333333334,
+      "p_two_sided": 0.7166666666666667,
+      "surrogate_sd": 3.523682913250731,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": -3.8946526695969013,
+      "p_surrogate": 0.6166666666666667,
+      "p_two_sided": 0.55,
+      "surrogate_sd": 5.282349959833159,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": -0.22187202013467158,
+      "p_surrogate": 0.5666666666666667,
+      "p_two_sided": 0.9333333333333333,
+      "surrogate_sd": 1.8636352737032775,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": -0.8754881144506149,
+      "p_surrogate": 0.6333333333333333,
+      "p_two_sided": 0.7833333333333333,
+      "surrogate_sd": 3.158825335396713,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": -9.509514403072544,
+      "p_surrogate": 0.9166666666666666,
+      "p_two_sided": 0.11666666666666667,
+      "surrogate_sd": 5.6702406451708045,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 10.028134387276797,
+    "p_global": 0.03333333333333333,
+    "p_global_two_sided": 0.65,
+    "surrogate_t_min": -16.59273606619507,
+    "surrogate_t_max": 12.724575639935805
+   },
+   "polar (|y|>0.87R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": -4.025098494745922,
+      "p_surrogate": 1.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 1.5758740838833543,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": -6.130818640206486,
+      "p_surrogate": 1.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 2.0021322498790814,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": -7.03326111159404,
+      "p_surrogate": 1.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 2.508081340478216,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": -2.2122530679880734,
+      "p_surrogate": 0.9166666666666666,
+      "p_two_sided": 0.25,
+      "surrogate_sd": 1.9069909687789837,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": -3.8602110938209564,
+      "p_surrogate": 0.9166666666666666,
+      "p_two_sided": 0.2,
+      "surrogate_sd": 2.5338319813036834,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": -3.2851784013267653,
+      "p_surrogate": 0.9,
+      "p_two_sided": 0.36666666666666664,
+      "surrogate_sd": 3.3808040645349684,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": -1.1452603703596889,
+      "p_surrogate": 0.8166666666666667,
+      "p_two_sided": 0.5,
+      "surrogate_sd": 1.8843998206617345,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": -3.0531414710150906,
+      "p_surrogate": 0.9,
+      "p_two_sided": 0.26666666666666666,
+      "surrogate_sd": 2.678515647945814,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": -1.585912187164178,
+      "p_surrogate": 0.85,
+      "p_two_sided": 0.5,
+      "surrogate_sd": 4.357184560723504,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": -0.0917371170330744,
+      "p_surrogate": 0.6166666666666667,
+      "p_two_sided": 0.95,
+      "surrogate_sd": 1.877042181217593,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": -1.6028864680807118,
+      "p_surrogate": 0.8166666666666667,
+      "p_two_sided": 0.43333333333333335,
+      "surrogate_sd": 2.3176017383307563,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": 2.710700839628315,
+      "p_surrogate": 0.21666666666666667,
+      "p_two_sided": 0.36666666666666664,
+      "surrogate_sd": 3.5718621963728747,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": -0.04604627994890916,
+      "p_surrogate": 0.6333333333333333,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.039750732660102,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": -2.6430866913058852,
+      "p_surrogate": 0.8166666666666667,
+      "p_two_sided": 0.48333333333333334,
+      "surrogate_sd": 3.603112055729765,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": 4.767525878446599,
+      "p_surrogate": 0.25,
+      "p_two_sided": 0.4,
+      "surrogate_sd": 4.720280824779958,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 4.767525878446599,
+    "p_global": 0.65,
+    "p_global_two_sided": 0.3333333333333333,
+    "surrogate_t_min": -10.151208134097056,
+    "surrogate_t_max": 12.643536381579551
+   }
+  }
+ },
+ "baselines > 33 m": {
+  "n_surrogates": 60,
+  "regions": {
+   "whole disc": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": 0.6183471051048641,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.9166666666666666,
+      "surrogate_sd": 2.071136569394976,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": 0.029914864191036696,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 3.4403764793549176,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": -0.5048782184368851,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.9833333333333333,
+      "surrogate_sd": 4.641231006046205,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 5.774988950902312,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.05,
+      "surrogate_sd": 1.7559214689361,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 7.4333007409851835,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.26666666666666666,
+      "surrogate_sd": 2.842154454003535,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 11.918489511499912,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.15,
+      "surrogate_sd": 3.688669393898848,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 2.5557997929547236,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 1.7402902657182862,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 2.225945230388788,
+      "p_surrogate": 0.08333333333333333,
+      "p_two_sided": 0.43333333333333335,
+      "surrogate_sd": 3.2053798247422374,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 5.614422876423985,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.31666666666666665,
+      "surrogate_sd": 5.252235136623673,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": 1.7509543333236945,
+      "p_surrogate": 0.05,
+      "p_two_sided": 0.18333333333333332,
+      "surrogate_sd": 1.2888028097377346,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": 0.5351784628044107,
+      "p_surrogate": 0.43333333333333335,
+      "p_two_sided": 0.8166666666666667,
+      "surrogate_sd": 2.2567799765869285,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": 3.1026566605730324,
+      "p_surrogate": 0.2,
+      "p_two_sided": 0.5333333333333333,
+      "surrogate_sd": 3.9666000467637157,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": 2.4811155460128917,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.016666666666666666,
+      "surrogate_sd": 1.1243148538071044,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": 1.5563702445055387,
+      "p_surrogate": 0.21666666666666667,
+      "p_two_sided": 0.35,
+      "surrogate_sd": 1.746676806070559,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": 8.965217910309496,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.0,
+      "surrogate_sd": 3.253794311698508,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 11.918489511499912,
+    "p_global": 0.0,
+    "p_global_two_sided": 0.21666666666666667,
+    "surrogate_t_min": -15.17273995010751,
+    "surrogate_t_max": 6.342127733256225
+   },
+   "equatorial (|y|<0.26R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": 0.34887341453787385,
+      "p_surrogate": 0.1,
+      "p_two_sided": 0.8,
+      "surrogate_sd": 1.5438702174517895,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": 0.9877938109694421,
+      "p_surrogate": 0.05,
+      "p_two_sided": 0.5333333333333333,
+      "surrogate_sd": 2.301570636405647,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": 0.5596909414348386,
+      "p_surrogate": 0.13333333333333333,
+      "p_two_sided": 0.6166666666666667,
+      "surrogate_sd": 2.9843443881267318,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 1.906984966776318,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.45,
+      "surrogate_sd": 1.0735160751003963,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 3.691889406454519,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.2833333333333333,
+      "surrogate_sd": 1.6254676294948085,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 4.7654980082757925,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 2.524893764617052,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 0.7647897191963755,
+      "p_surrogate": 0.05,
+      "p_two_sided": 0.5833333333333334,
+      "surrogate_sd": 1.0475487834955426,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 2.831289767701705,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.13333333333333333,
+      "surrogate_sd": 1.4084200008411576,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 5.491083484865307,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.08333333333333333,
+      "surrogate_sd": 2.3522841819041975,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": -0.11610945448520626,
+      "p_surrogate": 0.43333333333333335,
+      "p_two_sided": 0.9333333333333333,
+      "surrogate_sd": 1.2699197401109616,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": 1.6783457288107346,
+      "p_surrogate": 0.06666666666666667,
+      "p_two_sided": 0.31666666666666665,
+      "surrogate_sd": 1.6586128396069135,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": 4.3914239884987385,
+      "p_surrogate": 0.08333333333333333,
+      "p_two_sided": 0.1,
+      "surrogate_sd": 2.2529919605965323,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": -0.38354296362887547,
+      "p_surrogate": 0.45,
+      "p_two_sided": 0.8333333333333334,
+      "surrogate_sd": 1.4957313561288472,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": 2.211677576456675,
+      "p_surrogate": 0.16666666666666666,
+      "p_two_sided": 0.4166666666666667,
+      "surrogate_sd": 2.6010898184439246,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": 10.959624798684185,
+      "p_surrogate": 0.05,
+      "p_two_sided": 0.05,
+      "surrogate_sd": 4.638790567636398,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 10.959624798684185,
+    "p_global": 0.05,
+    "p_global_two_sided": 0.05,
+    "surrogate_t_min": -9.443731676402775,
+    "surrogate_t_max": 12.101785937759924
+   },
+   "mid (0.26R<|y|<0.87R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": 0.3928907247395607,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.95,
+      "surrogate_sd": 1.7144835914313958,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": -0.3370316311149584,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.359638230870719,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": -1.2483221923016021,
+      "p_surrogate": 0.0,
+      "p_two_sided": 1.0,
+      "surrogate_sd": 2.8930435200780575,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 4.773817600316409,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.016666666666666666,
+      "surrogate_sd": 1.78315389739958,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 5.813640205883755,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.25,
+      "surrogate_sd": 2.3632730197059812,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 8.025572624396155,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 2.9583469161829443,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 1.9298692217315223,
+      "p_surrogate": 0.13333333333333333,
+      "p_two_sided": 0.4,
+      "surrogate_sd": 1.6960136999738347,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": 1.3170846230590618,
+      "p_surrogate": 0.11666666666666667,
+      "p_two_sided": 0.5,
+      "surrogate_sd": 2.5944671190032014,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 1.3504495525913862,
+      "p_surrogate": 0.23333333333333334,
+      "p_two_sided": 0.75,
+      "surrogate_sd": 4.622086478027622,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": 1.6334144931833905,
+      "p_surrogate": 0.16666666666666666,
+      "p_two_sided": 0.23333333333333334,
+      "surrogate_sd": 1.2793425360976618,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": 0.48977538506197604,
+      "p_surrogate": 0.36666666666666664,
+      "p_two_sided": 0.7166666666666667,
+      "surrogate_sd": 1.4561247952134135,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": -0.8535906655010483,
+      "p_surrogate": 0.5666666666666667,
+      "p_two_sided": 0.7666666666666667,
+      "surrogate_sd": 3.108358081745348,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": 2.0021619952223872,
+      "p_surrogate": 0.13333333333333333,
+      "p_two_sided": 0.21666666666666667,
+      "surrogate_sd": 1.5632337228863147,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": 0.8073321875493119,
+      "p_surrogate": 0.3333333333333333,
+      "p_two_sided": 0.7,
+      "surrogate_sd": 2.2524163755633433,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": -3.125547129317073,
+      "p_surrogate": 0.7166666666666667,
+      "p_two_sided": 0.43333333333333335,
+      "surrogate_sd": 4.777420335210671,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 8.025572624396155,
+    "p_global": 0.05,
+    "p_global_two_sided": 0.4,
+    "surrogate_t_min": -12.466527367008561,
+    "surrogate_t_max": 9.541937094756843
+   },
+   "polar (|y|>0.87R)": {
+    "recipes": [
+     {
+      "order": 1,
+      "halfw": 2.5,
+      "snr_absorption": 0.5522563694704876,
+      "p_surrogate": 0.26666666666666666,
+      "p_two_sided": 0.7333333333333333,
+      "surrogate_sd": 1.3114209878987138,
+      "n_eff": 6.8
+     },
+     {
+      "order": 1,
+      "halfw": 5.0,
+      "snr_absorption": -0.21648651646152173,
+      "p_surrogate": 0.55,
+      "p_two_sided": 0.8166666666666667,
+      "surrogate_sd": 1.6491808584501622,
+      "n_eff": 3.4
+     },
+     {
+      "order": 1,
+      "halfw": 8.0,
+      "snr_absorption": 0.8955200053240941,
+      "p_surrogate": 0.31666666666666665,
+      "p_two_sided": 0.7833333333333333,
+      "surrogate_sd": 1.8953822919889822,
+      "n_eff": 2.1
+     },
+     {
+      "order": 3,
+      "halfw": 2.5,
+      "snr_absorption": 1.0477309128605112,
+      "p_surrogate": 0.016666666666666666,
+      "p_two_sided": 0.43333333333333335,
+      "surrogate_sd": 0.9488249383879922,
+      "n_eff": 6.8
+     },
+     {
+      "order": 3,
+      "halfw": 5.0,
+      "snr_absorption": 0.38385026073988066,
+      "p_surrogate": 0.1,
+      "p_two_sided": 0.8333333333333334,
+      "surrogate_sd": 1.0288952214398022,
+      "n_eff": 3.4
+     },
+     {
+      "order": 3,
+      "halfw": 8.0,
+      "snr_absorption": 2.3569181699835737,
+      "p_surrogate": 0.0,
+      "p_two_sided": 0.1,
+      "surrogate_sd": 0.8785334415499442,
+      "n_eff": 2.1
+     },
+     {
+      "order": 6,
+      "halfw": 2.5,
+      "snr_absorption": 0.13671556035989227,
+      "p_surrogate": 0.45,
+      "p_two_sided": 0.95,
+      "surrogate_sd": 1.2192412145743077,
+      "n_eff": 6.8
+     },
+     {
+      "order": 6,
+      "halfw": 5.0,
+      "snr_absorption": -1.5349963145268257,
+      "p_surrogate": 0.7333333333333333,
+      "p_two_sided": 0.45,
+      "surrogate_sd": 1.8285673119994008,
+      "n_eff": 3.4
+     },
+     {
+      "order": 6,
+      "halfw": 8.0,
+      "snr_absorption": 0.528589270666395,
+      "p_surrogate": 0.4166666666666667,
+      "p_two_sided": 0.9,
+      "surrogate_sd": 2.655649936651301,
+      "n_eff": 2.1
+     },
+     {
+      "order": 8,
+      "halfw": 2.5,
+      "snr_absorption": 0.3191382307865159,
+      "p_surrogate": 0.43333333333333335,
+      "p_two_sided": 0.8333333333333334,
+      "surrogate_sd": 1.1598654922220326,
+      "n_eff": 6.8
+     },
+     {
+      "order": 8,
+      "halfw": 5.0,
+      "snr_absorption": -1.6596742849422887,
+      "p_surrogate": 0.8833333333333333,
+      "p_two_sided": 0.2833333333333333,
+      "surrogate_sd": 1.4186071703906784,
+      "n_eff": 3.4
+     },
+     {
+      "order": 8,
+      "halfw": 8.0,
+      "snr_absorption": 1.0522106676488376,
+      "p_surrogate": 0.35,
+      "p_two_sided": 0.6666666666666666,
+      "surrogate_sd": 2.448356040363688,
+      "n_eff": 2.1
+     },
+     {
+      "order": 12,
+      "halfw": 2.5,
+      "snr_absorption": 1.0565627826021007,
+      "p_surrogate": 0.18333333333333332,
+      "p_two_sided": 0.38333333333333336,
+      "surrogate_sd": 1.34359645631601,
+      "n_eff": 6.8
+     },
+     {
+      "order": 12,
+      "halfw": 5.0,
+      "snr_absorption": -1.2374066563151906,
+      "p_surrogate": 0.6833333333333333,
+      "p_two_sided": 0.6833333333333333,
+      "surrogate_sd": 2.2681610133091428,
+      "n_eff": 3.4
+     },
+     {
+      "order": 12,
+      "halfw": 8.0,
+      "snr_absorption": 5.6317768017445795,
+      "p_surrogate": 0.03333333333333333,
+      "p_two_sided": 0.1,
+      "surrogate_sd": 3.737175148375098,
+      "n_eff": 2.1
+     }
+    ],
+    "best_snr_at_v0": 5.6317768017445795,
+    "p_global": 0.03333333333333333,
+    "p_global_two_sided": 0.11666666666666667,
+    "surrogate_t_min": -13.025650411392636,
+    "surrogate_t_max": 10.683075453897159
+   }
+  }
+ }
+}

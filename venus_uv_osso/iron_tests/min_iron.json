@@ -1,0 +1,149 @@
+{
+ "tau365_floor": 0.237890548323133,
+ "accepted": {
+  "FeCl3, 12.2 M HCl / upper": 0.8393346121508265,
+  "Perez-Hoyos 2018 absorber (MESSENGER-derived) / haze": 0.237890548323133,
+  "Perez-Hoyos 2018 absorber (MESSENGER-derived) / upper": 0.9171529999518723
+ },
+ "species": [
+  {
+   "species": "FeCl4- (ours, 12.2 M HCl)",
+   "sigma365": 1.8390816753396323e-17,
+   "eps_per_Fe": 4808.9230781134465,
+   "N_min": 1.2935290015284426e+16,
+   "basis": "measured at 365"
+  },
+  {
+   "species": "Fe(III) in 80.3 wt% H2SO4 (ours)",
+   "sigma365": 1.1371494320598815e-18,
+   "eps_per_Fe": 297.3475414617719,
+   "N_min": 2.091990213565932e+17,
+   "basis": "measured at 365"
+  },
+  {
+   "species": "Fe(III) in 73.1 wt% H2SO4 (ours)",
+   "sigma365": 1.076401560701046e-18,
+   "eps_per_Fe": 281.4628831325097,
+   "N_min": 2.2100539148995478e+17,
+   "basis": "measured at 365"
+  },
+  {
+   "species": "FeOH2+",
+   "sigma365": 7.591257057455994e-18,
+   "eps_per_Fe": 1985.0,
+   "N_min": 3.1337438124227564e+16,
+   "basis": "band max 297-300 nm (upper bound)"
+  },
+  {
+   "species": "FeSO4+",
+   "sigma365": 8.413483892394552e-18,
+   "eps_per_Fe": 2200.0,
+   "N_min": 2.827491576208714e+16,
+   "basis": "band max ~300 nm (upper bound)"
+  },
+  {
+   "species": "Fe(SO4)2-",
+   "sigma365": 1.1472932580538027e-17,
+   "eps_per_Fe": 3000.0,
+   "N_min": 2.073493822553057e+16,
+   "basis": "band max ~289 nm (upper bound)"
+  },
+  {
+   "species": "FeCl2+ (dichloro)",
+   "sigma365": 1.1472932580538027e-17,
+   "eps_per_Fe": 3000.0,
+   "N_min": 2.073493822553057e+16,
+   "basis": "figure, ~365 nm"
+  },
+  {
+   "species": "hematite, small particles in acid (Sokolik & Toon n,k)",
+   "sigma365": 6.1850325993214446e-18,
+   "eps_per_Fe": 1617.29337008744,
+   "N_min": 3.846229498438404e+16,
+   "basis": "n,k at 365, Rayleigh"
+  },
+  {
+   "species": "hematite, Querry ordinary ray",
+   "sigma365": 6.008330141080369e-18,
+   "eps_per_Fe": 1571.0883243415537,
+   "N_min": 3.959345487635895e+16,
+   "basis": "n,k at 365, Rayleigh"
+  },
+  {
+   "species": "limonite (goethite stand-in)",
+   "sigma365": 1.238885338549178e-19,
+   "eps_per_Fe": 32.39499569580178,
+   "N_min": 1.9201982695325105e+18,
+   "basis": "n,k at 365, Rayleigh"
+  },
+  {
+   "species": "[2Fe-2S] ferredoxin",
+   "sigma365": 1.9121554300896712e-17,
+   "eps_per_Fe": 5000.0,
+   "N_min": 1.244096293531834e+16,
+   "basis": "band max 420 nm (upper bound)"
+  },
+  {
+   "species": "[4Fe-4S] cluster",
+   "sigma365": 1.4341165725672532e-17,
+   "eps_per_Fe": 3750.0,
+   "N_min": 1.6587950580424456e+16,
+   "basis": "band max ~400 nm (upper bound)"
+  },
+  {
+   "species": "Fe(III)-enterobactin",
+   "sigma365": 2.1416140817004316e-17,
+   "eps_per_Fe": 5600.0,
+   "N_min": 1.1108002620819948e+16,
+   "basis": "band max 495 nm (upper bound)"
+  },
+  {
+   "species": "Fe-desferrioxamine B",
+   "sigma365": 8.795914978412487e-18,
+   "eps_per_Fe": 2300.0,
+   "N_min": 2.7045571598518132e+16,
+   "basis": "band max ~429 nm (upper bound)"
+  },
+  {
+   "species": "Prussian blue",
+   "sigma365": 3.441879774161408e-17,
+   "eps_per_Fe": 9000.0,
+   "N_min": 6911646075176856.0,
+   "basis": "band max ~700 nm, unit unclear (upper bound)"
+  },
+  {
+   "species": "oxyhemoglobin (heme)",
+   "sigma365": 8.528213218199934e-17,
+   "eps_per_Fe": 22300.0,
+   "N_min": 2789453572941332.0,
+   "basis": "measured at 364-366"
+  },
+  {
+   "species": "deoxyhemoglobin (heme)",
+   "sigma365": 1.3155629359016937e-16,
+   "eps_per_Fe": 34400.0,
+   "N_min": 1808279496412549.5,
+   "basis": "measured at 365"
+  },
+  {
+   "species": "heme Soret maximum (if it sat at 365 nm)",
+   "sigma365": 5.009847226834938e-16,
+   "eps_per_Fe": 131000.0,
+   "N_min": 474845913561768.75,
+   "basis": "band max 414 nm (upper bound)"
+  }
+ ],
+ "verdict": "dead for iron",
+ "under_1e15_with_upper_bounds": [
+  "heme Soret maximum (if it sat at 365 nm)"
+ ],
+ "missing": [
+  "Fe2(OH)2 4+",
+  "ferrihydrite / schwertmannite",
+  "jarosite",
+  "ferrioxalate",
+  "FeSCN2+",
+  "goethite proper"
+ ],
+ "eps_needed_per_Fe": 62204.81467659172
+}

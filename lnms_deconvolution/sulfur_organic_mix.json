@@ -1,0 +1,348 @@
+{
+ "ratios": {
+  "methanethiol": {
+   "48": 0.8998899889988999,
+   "62": 0.0,
+   "61": 0.0,
+   "35": 0.003000300030003,
+   "79": 0.0,
+   "94": 0.0,
+   "29": 0.0,
+   "34": 0.011001100110011002
+  },
+  "dimethyl sulfide": {
+   "48": 0.03550109959158027,
+   "62": 1.0471253534401508,
+   "61": 0.34967012252591895,
+   "35": 0.3381505916849932,
+   "79": 0.0,
+   "94": 0.0,
+   "29": 0.009425070688030161,
+   "34": 0.011414807833280973
+  },
+  "ethanethiol": {
+   "48": 0.02751492211384481,
+   "62": 1.4556704032610277,
+   "61": 0.2167710001455816,
+   "35": 0.15853836075120104,
+   "79": 0.0,
+   "94": 0.0,
+   "29": 1.371233076139176,
+   "34": 0.25171058378220995
+  },
+  "dimethyl disulfide": {
+   "48": 0.46632124352331605,
+   "62": 0.02590673575129534,
+   "61": 0.772020725388601,
+   "35": 0.015544041450777202,
+   "79": 2.958031088082902,
+   "94": 5.180829015544042,
+   "29": 0.0,
+   "34": 0.010362694300518135
+  }
+ },
+ "free": {
+  "nll": -63165.95591845944,
+  "f48": 0.5886359369716365
+ },
+ "forced": {
+  "best": {
+   "methanethiol": 0.65,
+   "dimethyl sulfide": 0.0,
+   "ethanethiol": 0.35,
+   "dimethyl disulfide": 0.0
+  },
+  "rho": 0.5758204510983116,
+  "2dlnL_vs_free": 0.0004017056489828974,
+  "profile95": {
+   "methanethiol": [
+    0.3,
+    1.0
+   ],
+   "dimethyl sulfide": [
+    0.0,
+    0.5
+   ],
+   "ethanethiol": [
+    0.0,
+    0.7
+   ],
+   "dimethyl disulfide": [
+    0.0,
+    0.0
+   ]
+  },
+  "channel_cost": {
+   "C2H6S+": 0.0,
+   "C2H5S+": 0.0,
+   "H3S+": 0.0,
+   "CH3S2+": 0.0,
+   "C2H6S2+": 0.0,
+   "C2H5+": 0.0,
+   "H2S+": 0.0
+  },
+  "f48": 0.5945587155891306,
+  "only_methanethiol": 1.734188079906744,
+  "only_dimethyl sulfide": 161.52990658274211,
+  "only_ethanethiol": 65.105998145169,
+  "only_dimethyl disulfide": 3607.56921545403
+ },
+ "with_none": {
+  "best": {
+   "methanethiol": 0.6,
+   "dimethyl sulfide": 0.4,
+   "ethanethiol": 0.0,
+   "dimethyl disulfide": 0.0,
+   "none": 0.0
+  },
+  "rho": 0.5796159446354481,
+  "2dlnL_vs_free": 0.025073690587305464,
+  "profile95": {
+   "methanethiol": [
+    0.2,
+    1.0
+   ],
+   "dimethyl sulfide": [
+    0.0,
+    0.5
+   ],
+   "ethanethiol": [
+    0.0,
+    0.7
+   ],
+   "dimethyl disulfide": [
+    0.0,
+    0.0
+   ],
+   "none": [
+    0.0,
+    0.8
+   ]
+  },
+  "channel_cost": {
+   "C2H6S+": 0.0,
+   "C2H5S+": 0.0,
+   "H3S+": 0.0,
+   "CH3S2+": 0.0,
+   "C2H6S2+": 0.0,
+   "C2H5+": 0.0,
+   "H2S+": 0.0
+  },
+  "f48": 0.554134433235972
+ },
+ "rho_fixed": {
+  "0.5": {
+   "f48": 1.35,
+   "2dlnL_f48_0": 420.9142188958067,
+   "2dlnL_MeSH_0.90": 36.73295173262886
+  },
+  "0.55": {
+   "f48": 0.8500000000000001,
+   "2dlnL_f48_0": 159.82181985216448,
+   "2dlnL_MeSH_0.90": 0.5583222798450151
+  },
+  "0.6": {
+   "f48": 0.35000000000000003,
+   "2dlnL_f48_0": 27.95140291849384,
+   "2dlnL_MeSH_0.90": 51.845939462742535
+  },
+  "0.65": {
+   "f48": 0.0,
+   "2dlnL_f48_0": 0.0,
+   "2dlnL_MeSH_0.90": 175.5829411387822
+  },
+  "0.69": {
+   "f48": 0.0,
+   "2dlnL_f48_0": 0.0,
+   "2dlnL_MeSH_0.90": 279.2487297409534
+  }
+ },
+ "toys": {
+  "n": 50,
+  "obs": 0.0004017056489828974,
+  "median": 0.09006384152598912,
+  "p": 0.9215686274509803
+ },
+ "22eV": {
+  "counts": 296.0,
+  "SO_at_70eV_ratio": 376.4938127251552,
+  "a47": 164.5792346742653,
+  "k_zero_room": 0.7853161371406301,
+  "cases": [
+   {
+    "k": 0.4,
+    "case": "best forced mixture, flat ratio",
+    "expected": 195.92861479868,
+    "p_low": 0.9999999999884178
+   },
+   {
+    "k": 0.4,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 223.82722375135646,
+    "p_low": 0.9999982199375136
+   },
+   {
+    "k": 0.4,
+    "case": "methanethiol alone",
+    "expected": 219.03688298886945,
+    "p_low": 0.999999672737494
+   },
+   {
+    "k": 0.4,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 261.2626182194634,
+    "p_low": 0.9839714719717233
+   },
+   {
+    "k": 0.4,
+    "case": "implied f48",
+    "value": 1.9168094019633948
+   },
+   {
+    "k": 0.5,
+    "case": "best forced mixture, flat ratio",
+    "expected": 233.5779960711955,
+    "p_low": 0.9999626478023415
+   },
+   {
+    "k": 0.5,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 261.47660502387197,
+    "p_low": 0.9834213140297497
+   },
+   {
+    "k": 0.5,
+    "case": "methanethiol alone",
+    "expected": 256.68626426138496,
+    "p_low": 0.9925493915946833
+   },
+   {
+    "k": 0.5,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 298.9119994919789,
+    "p_low": 0.4482668162586113
+   },
+   {
+    "k": 0.5,
+    "case": "implied f48",
+    "value": 1.4193453154115745
+   },
+   {
+    "k": 0.6,
+    "case": "best forced mixture, flat ratio",
+    "expected": 271.22737734371105,
+    "p_low": 0.9359429001510801
+   },
+   {
+    "k": 0.6,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 299.1259862963875,
+    "p_low": 0.4433815855107055
+   },
+   {
+    "k": 0.6,
+    "case": "methanethiol alone",
+    "expected": 294.33564553390045,
+    "p_low": 0.5539740348136977
+   },
+   {
+    "k": 0.6,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 336.5613807644944,
+    "p_low": 0.013207737905423345
+   },
+   {
+    "k": 0.6,
+    "case": "implied f48",
+    "value": 0.9218812288597541
+   },
+   {
+    "k": 0.67,
+    "case": "best forced mixture, flat ratio",
+    "expected": 297.5819442344719,
+    "p_low": 0.4788316247111495
+   },
+   {
+    "k": 0.67,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 325.48055318714836,
+    "p_low": 0.05242856717543418
+   },
+   {
+    "k": 0.67,
+    "case": "methanethiol alone",
+    "expected": 320.69021242466135,
+    "p_low": 0.0870850534067984
+   },
+   {
+    "k": 0.67,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 362.9159476552553,
+    "p_low": 0.0001636534007129717
+   },
+   {
+    "k": 0.67,
+    "case": "implied f48",
+    "value": 0.5736563682734797
+   },
+   {
+    "k": 0.8,
+    "case": "best forced mixture, flat ratio",
+    "expected": 346.5261398887421,
+    "p_low": 0.0030063812316777484
+   },
+   {
+    "k": 0.8,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 374.4247488414185,
+    "p_low": 1.5125351785640699e-05
+   },
+   {
+    "k": 0.8,
+    "case": "methanethiol alone",
+    "expected": 369.63440807893153,
+    "p_low": 4.211248248351851e-05
+   },
+   {
+    "k": 0.8,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 411.8601433095254,
+    "p_low": 1.1302076224432896e-09
+   },
+   {
+    "k": 0.8,
+    "case": "implied f48",
+    "value": 0
+   },
+   {
+    "k": 1.0,
+    "case": "best forced mixture, flat ratio",
+    "expected": 421.8249024337731,
+    "p_low": 5.950771097526482e-11
+   },
+   {
+    "k": 1.0,
+    "case": "best forced mixture, parent rises 1.6x vs CH3S+",
+    "expected": 449.72351138644956,
+    "p_low": 6.8297825804070915e-15
+   },
+   {
+    "k": 1.0,
+    "case": "methanethiol alone",
+    "expected": 444.9331706239625,
+    "p_low": 3.523346935857375e-14
+   },
+   {
+    "k": 1.0,
+    "case": "methanethiol alone, parent rises 1.6x",
+    "expected": 487.15890585455645,
+    "p_low": 6.2648314739439966e-21
+   },
+   {
+    "k": 1.0,
+    "case": "implied f48",
+    "value": 0
+   }
+  ]
+ }
+}
