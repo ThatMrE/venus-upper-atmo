@@ -636,3 +636,15 @@ Dead ends, kept for the record (scripts 05, 05b to 05e, 05g): they assumed a dis
 about 1170 px. The NIST ThAr list has almost no Ar I lines in this band, so the arc alone could not anchor the
 scale. Post hoc engineering choices (no effect on any registered decision rule): template PWV 1.5 mm, line
 prominence 0.05, tolerance 0.03 cm-1.
+
+#### Amendment 17 status after 17A (2026-12-19, later the same day)
+- Amendment 17A registered (commit b56c741) before any Venus fit: UCL-4000 replaces HITEMP (login wall), plus
+  line shape, atmosphere, telluric, window, scattered-light and error rules.
+- First telluric fit to HR4567 (06_telluric_fit.py) is not usable yet: FWHM went to 0.38 cm-1 (star lines are
+  about 0.16), CO2 hit its bound, residual rms 8.9%. Two causes seen in the plots: a one-layer template, and
+  local wavelength errors of 0.1 to 0.25 cm-1 that the global echelle polynomial did not capture.
+- Per-order linear correction (05j) from 400 px star segments: offsets -0.24 to +0.12 cm-1, smooth in order
+  number; segment scatter 0.03 to 0.1 cm-1. So the 0.015 cm-1 rms quoted above understates the true error.
+  Next: multi-layer telluric model, then iterate wavelength and telluric together until segment scatter is
+  below about 0.02 cm-1 (SO2 lines need that), then the Venus forward model and the registered stop rule.
+- Nothing has been fitted to the Venus spectrum. The stop rule has not been applied.
