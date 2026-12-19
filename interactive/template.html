@@ -101,6 +101,13 @@ html{scroll-padding-top:calc(var(--navh,64px) + 8px)}
 .bounty h3{font:600 20px/1.2 Spectral,Georgia,serif;margin:6px 0 8px}.bounty p{margin:0 0 8px}.bounty small{color:var(--muted);font-size:13px}
 .btag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--bg);color:var(--accent)}
 .b-lab .btag{color:var(--s3)}.b-craft .btag{color:var(--claim)}
+.whowrap{grid-column:1/-1;min-width:0}.who{margin-top:28px;max-width:70ch}.who h3{font:600 24px/1.2 Spectral,Georgia,serif;margin:0 0 8px}
+.mtab{min-width:720px}.mtab th,.mtab td{text-align:center;padding:5px 4px}.mtab th:first-child,.mtab td:first-child{text-align:left;white-space:nowrap;padding-right:10px}
+.mtab th:first-child,.mtab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1}.mtab tr.grp td:first-child{background:var(--band)}@media(max-width:600px){.mtab td:first-child{white-space:normal;min-width:120px}}.mtab td.s{color:var(--accent);font-weight:700}.mtab td.h{color:var(--muted)}.mtab tr.grp td{text-align:left;font-weight:600;color:var(--muted);background:var(--band)}
+.mcards{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mcard{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}.mcard h4{font:600 18px/1.2 Spectral,Georgia,serif;margin:6px 0 6px}
+.mcard p{margin:0 0 8px}.mcard .when{font-size:14px;color:var(--muted)}
 .dyefig{grid-column:1/-1;margin:8px 0 0}.dyefig img{display:block;width:100%;min-width:900px;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
 </style>
 </head>
@@ -520,6 +527,18 @@ const BOUNTIES = [
  ['craft', 'Spacecraft', 'Look at collected particles under a microscope', 'Whether mode 3 particles are solid, salt or cell-like', 'Sub-micron imaging with fluorescence or Raman, and mineral false-positive controls.', 'Down through the clouds'],
  ['craft', 'Spacecraft', 'Tell elemental sulfur from sulfate in falling particles', 'Whether the clouds store SO₂ as sulfur', 'A probe that separates the two in particles below the cloud base tests the storage idea directly.', 'Down through the clouds']];
 let bSel = 'all';
+// Who could claim which bounty. s = could settle, h = helps but does not settle. Status as reported by December 2026.
+const MISSIONS = [
+ ['scope', 'JCMT', 'Telescope, Hawaii', 'Operating now', 'Submillimetre spectra of the phosphine line at 267 GHz.', {8:'s'}, 'Settles bounty 8 one campaign at a time, with the test fixed in advance.'],
+ ['scope', 'ALMA', 'Telescope array, Chile', 'Operating now', 'Several phosphine and SO₂ lines in one setup.', {9:'s'}, 'The only facility that can see several lines at once with enough resolution.'],
+ ['scope', 'VLA', 'Radio array, New Mexico', 'Operating now', 'Centimetre radio emission that probes SO₂ and acid vapour at 30 to 45 km.', {10:'s'}, 'Settles bounty 10 if the data are calibrated and the model first recovers a known value. My own three attempts failed that check.'],
+ ['scope', 'IRTF (iSHELL, TEXES)', 'Infrared telescope, Hawaii', 'Operating now', 'Night-side infrared windows for SO₂ and water below the clouds; cloud-top SO₂.', {10:'h'}, 'Helps bounty 10, but each night needs the validation step that my reprocessing failed.'],
+ ['craft', 'Venus Orbiter Mission (ISRO)', 'Orbiter, India', 'Launch target 29 March 2028', 'Radar and plasma instruments; I could not confirm a cloud-chemistry payload.', {}, 'Worth watching. No bounty is mapped until its cloud instruments are published.'],
+ ['craft', 'Venus Life Finder (Rocket Lab, MIT)', 'Private probe', 'Built, waiting for the Neutron rocket; no launch date', 'One autofluorescing nephelometer: particle size, shape and organic fluorescence at 48 to 60 km, for about five minutes.', {15:'h'}, 'Can say whether mode 3 particles are round drops or solid grains, and whether particles hold fluorescing organics. It cannot name a compound.'],
+ ['craft', 'DAVINCI (NASA)', 'Descent probe and flyby carrier', 'Launch target late December 2030; descent reported for 2032', 'Mass spectrometer and tunable laser spectrometer (H₂O, SO₂, OCS, CO) from the clouds to the surface; UV-visible cloud-top spectra from the carrier.', {10:'s', 11:'h', 1:'h'}, 'Settles bounty 10 along its own descent path. Its quadrupole mass spectrometer cannot split mass 34 by mass alone, so it helps bounty 11 but does not settle it. Its published payload samples gas, not particles.'],
+ ['craft', 'EnVision (ESA)', 'Orbiter', 'ESA lists November 2031; reports say 2032, with NASA leaving the mission', 'VenSpec-H (gases below the clouds), VenSpec-U (cloud-top SO₂ and the UV absorber), dual-band radio occultation.', {10:'h', 1:'h', 15:'h'}, 'Maps the UV absorber and deep gases for years. Its two-band radio can test whether mode 3 is liquid, which my VeRa test could not decide.'],
+ ['craft', 'VERITAS (NASA)', 'Orbiter', 'Launch reported for November 2032', 'Radar, surface emissivity and gravity.', {}, 'Built for the surface and interior. It is not expected to settle any of these cloud bounties.'],
+ ['craft', 'Balloon and particle-sampling concepts', 'Proposed, not funded', 'No date', 'Long-lived aerial platforms and probes with particle inlets, acidity sensors, microscopes and oxygen sensors.', {12:'s', 13:'s', 14:'s', 15:'s', 16:'s'}, 'The only route to bounties 12 to 16 in full. None is funded today.']];
 function bounties(){
   const F = [['all', 'All'], ['lab', 'Lab bench'], ['scope', 'Telescope and radio'], ['craft', 'Spacecraft']];
   return `<section class="step bounties"><div class="text">
@@ -528,10 +547,18 @@ function bounties(){
    <p>The reanalyses rule claims out. They do not answer what the clouds hold. These are the open questions, each with the test that would settle it, cheapest first: lab bench, then telescopes, then spacecraft.</p>
    <p>Each card says what a win looks like, so anyone can tell when a bounty is claimed.</p>
    <div class="controls" role="group" aria-label="Filter bounties">${F.map(([k, t]) => `<button data-b="${k}" aria-pressed="${k === bSel}">${t}</button>`).join('')}</div></div>
-   <ol class="blist">${BOUNTIES.map(([k, kind, t, q, win, step], i) => `<li class="bounty b-${k}" data-k="${k}"${bSel === 'all' || bSel === k ? '' : ' hidden'}>
+   <ol class="blist">${BOUNTIES.map(([k, kind, t, q, win, step], i) => `<li class="bounty b-${k}" id="bounty-${i + 1}" data-k="${k}"${bSel === 'all' || bSel === k ? '' : ' hidden'}>
     <span class="btag">${kind} · bounty ${i + 1}</span><h3>${t}</h3>
     <p><b>Settles:</b> ${q}.</p><p><b>A win:</b> ${win}</p><small>Background: ${step}</small></li>`).join('')}</ol>
-   <p class="cap">Sources: section 8 of the findings summary and sections 6.3 and C.5 of the preprint. The instrument list is my synthesis of published frameworks and the Venus Life Finder studies, not a community-endorsed plan.</p></section>`;
+   <div class="whowrap"><div class="who"><h3>Who could claim which bounty</h3>
+    <p>Lab bounties 1 to 7 need no mission: any lab with the right acid and a mass spectrometer can claim them. The rest wait on telescopes that work today and on spacecraft that are still years away. Filled dots mark a facility that could settle a bounty; open dots mark one that would help without settling it.</p></div>
+    <div class="scroll" tabindex="0"><table class="mtab"><thead><tr><th scope="col">Facility</th>${BOUNTIES.map((b, i) => `<th scope="col" title="${b[2]}">${i + 1}</th>`).join('')}</tr></thead><tbody>
+    ${[['scope', 'Telescopes, now'], ['craft', 'Spacecraft and concepts']].map(([g, gt]) => `<tr class="grp"><td colspan="${BOUNTIES.length + 1}">${gt}</td></tr>` + MISSIONS.filter(m => m[0] === g).map(m => `<tr><td>${m[1]}</td>${BOUNTIES.map((b, i) => { const v = m[5][i + 1]; return v === 's' ? `<td class="s" aria-label="could settle bounty ${i + 1}">●</td>` : v === 'h' ? `<td class="h" aria-label="helps bounty ${i + 1}">○</td>` : '<td></td>'; }).join('')}</tr>`).join('')).join('')}
+    </tbody></table></div>
+    <p class="cap">Hover a column number to see the bounty title. On a phone, scroll the table sideways.</p>
+    <ul class="mcards">${MISSIONS.map(([g, n, type, when, carries, map, note]) => `<li class="mcard"><span class="btag">${type}</span><h4>${n}</h4><p class="when">${when}</p><p><b>Carries:</b> ${carries}</p><p>${note}</p><small>${Object.keys(map).length ? 'Bounties: ' + Object.entries(map).map(([k, v]) => `${k} (${v === 's' ? 'could settle' : 'helps'})`).join(', ') : 'No bounty mapped'}</small></li>`).join('')}</ul>
+    <p class="cap">Mission status as reported by December 2026: <a href="https://en.wikipedia.org/wiki/DAVINCI">DAVINCI</a>, <a href="https://science.nasa.gov/mission/davinci/davinci-science">DAVINCI science</a>, <a href="https://atlabyte.com/en/news/nasa-accelerates-davinci-launch-to-venus-by-54-weeks-liftoff-set-for-december-2030">DAVINCI moved to December 2030</a>, <a href="https://en.wikipedia.org/wiki/VERITAS_(spacecraft)">VERITAS</a>, <a href="https://en.wikipedia.org/wiki/EnVision">EnVision</a>, <a href="https://www.space.com/astronomy/venus/rocket-issues-delay-1st-ever-private-mission-to-venus-we-are-awaiting-neutron-readiness">Venus Life Finder</a>, <a href="https://www.theweek.in/news/sci-tech/2026/05/19/shukrayaan-mission-india-sweden-venus.amp.html">Venus Orbiter Mission</a>. Dates slip often; NASA's 2027 budget request left out DAVINCI, VERITAS and EnVision. The mapping is my judgement from each payload, not the mission teams' claims.</p></div>
+    <p class="cap">Sources: section 8 of the findings summary and sections 6.3 and C.5 of the preprint. The instrument list is my synthesis of published frameworks and the Venus Life Finder studies, not a community-endorsed plan.</p></section>`;
 }
 
 /* ---------- routing ---------- */
