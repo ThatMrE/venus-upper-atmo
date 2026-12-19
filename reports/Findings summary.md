@@ -7,7 +7,7 @@
 I reran the main claimed signs of life in the Venus clouds on public data. None of them holds up.
 
 - **Phosphine and glycine.** The telescope signals do not pass checks that I wrote down before I looked. Ammonia rests on a tentative, unpublished radio report and a tight upper limit at the cloud tops, so it stays unconfirmed. The phosphorus seen by the Pioneer Venus probe in 1978 is real, but it behaves more like phosphorus in cloud particles than like phosphine gas.
-- **Four puzzles stay open:** where the SO2 goes inside the clouds, what absorbs the ultraviolet light, what the large cloud particles are, and that phosphorus. None of them needs life.
+- **Four puzzles stay open:** where the SO2 goes inside the clouds, what absorbs the ultraviolet light, what the large cloud particles are, and that phosphorus. None of them needs life. Section 9 lists ten open questions in all.
 - **The ultraviolet absorber.** Iron chloride, the usual answer, fails on supply: the clouds need at least 100 times more iron than any known source can keep there. Dyes made from small organic molecules in the acid are now the strongest candidate, but not yet a likely one. Whether there is enough carbon for them depends on how much oxygen is at the cloud tops. I tried to measure that oxygen in archive telescope spectra, and the data were not good enough.
 - **SO2 below the clouds after 2019 is not measured.** I tried three routes: infrared spectra from iSHELL, Venus Express spectra from VIRTIS-H, and radio data from the Very Large Array (VLA). Each had to pass a check first, and each failed. For the VLA, NRAO does not calibrate the 2021 Venus data. I calibrated one night by hand, and the calibration failed its check, even after I removed the band that satellite TV signals disturb. So I stopped. My radio model does match the published VLA values, but that is a check of the model, not a new measurement.
 
@@ -110,6 +110,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 - **Phosphine:** telescope limits (about 1 to 20 parts per billion) are 1,000 to 20,000 times below the roughly 20 ppm needed.
 - **Best match (post hoc):** phosphorus in cloud particles at the level the Vega probes reported (1 to 5 mg per cubic metre), captured and broken into atoms by the hot filament. It fits the amount, the atom-like behaviour at low electron energy, and the blocked-inlet test.
 - **Problem:** Vega saw no phosphorus above 52 km, and the ion appears from 59.9 km. The amounts are upper estimates, because neighbouring channels move together.
+- **Phosphoric acid (Amendment 23, registered).** Intact phosphoric acid or its oxides cannot be the source: a fragment of them would fade at low electron energy, and the cloud ion does not (p 0.004 at 22 eV). No reference fragment pattern exists for these compounds, so that part was not testable. The same data put phosphorus above 52 km at about the same level per CO2 as at 51.3 km (p 6e-7), unlike the Vega profile. Particle phosphorus broken into atoms on the hot inlet, most likely phosphate, still fits, but it cannot name the compound.
 
 ## 5. Iron, "iron oxide" and benzene in the mass spectra
 
@@ -161,3 +162,28 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 6. **Lab scans of phosphorus compounds** on a hot-filament instrument, or the probe's filament settings from the NASA Ames final report.
 7. **A droplet test** on a copy of the 1978 inlet, recording masses 31 to 34 and 72 to 78.
 8. **Mission level:** a mass spectrometer with at least four times the 1978 resolution, a sensor for ammonia and water in the middle cloud, and a balloon that stays near 52 to 55 km for days.
+
+## 9. Open questions
+
+Ruling out the claims is not the same as explaining the clouds. These ten questions stay open. The interactive walkthrough shows each one with the bounty that would answer it: https://venus-cloud-evidence.netlify.app/#open
+
+**Chemistry nobody can explain yet**
+1. **What absorbs ultraviolet light at the cloud tops?** Iron chloride fails on supply. The acid-made dye ladder failed its registered computed-spectrum test, each band 50 to 70 nm too blue. No candidate fits both the spectrum and the supply. Next: lab spectra in cloud-strength acid (section 8, step 1).
+2. **Where does the SO2 go?** It falls from about 130 ppm below the clouds to under 1 ppm above them. Every supplied removal agent I tested falls short by 4 to 6 orders of magnitude. Only oxygen with slow mixing could work, so the answer is either that or an unknown base or oxidant. Next: the carbon monoxide to sulfur rate, and a probe that tells sulfur from sulfate (step 3).
+3. **What carries the cloud phosphorus?** Phosphine, P4, PCl3 and intact phosphoric acid are ruled out (section 4). Particle phosphorus broken into atoms on the inlet fits but cannot name the compound, and the Pioneer Venus and Vega height profiles disagree. Next: spray phosphate-bearing acid and phosphate dust onto a hot copy of the 1978 inlet.
+
+**Particles**
+
+4. **What are the large "mode 3" particles?** Big acid drops, sulfur-coated drops, phosphoric acid drops or salt slurries. My radio test could not tell liquid from solid at 51 to 54 km (Amendment 10D). Next: two-band radio occultation, particle shape from a nephelometer, or particles under a microscope.
+5. **What made the in-cloud mass-34 signal in 1978?** Not phosphine (at most 7 to 36% of it), and probably not hydrogen sulfide in the air. The best guess is sulfur gas made inside the hot inlet. Next: the droplet test on a copy of the inlet (step 7), and a mass spectrometer that splits mass 34.
+6. **Does the mass-47 ion point to sulfur organics?** Methanethiol is disfavoured. Next: one lab ion ratio for pure SO2 (step 5).
+
+**Measurements never made**
+
+7. **How much oxygen is at 60 to 70 km?** Never measured; the limit is 300 ppb. It decides whether formaldehyde can bring enough carbon into the droplets. Next: an in situ sensor.
+8. **How much SO2 and water sit at 30 to 45 km now?** No value after 2019. My three routes (iSHELL, VIRTIS-H, the VLA) each failed their own registered checks. Next: calibrated VLA data, new observations, or the DAVINCI descent profile.
+9. **Is there ammonia in the middle cloud?** It rests on one tentative report and a tight limit at the cloud tops. Next: a balloon with ammonia and water sensors at 52 to 55 km.
+
+**The life question**
+
+10. **Could any droplet be habitable?** Nothing found requires biology, and nothing rules it out. The droplets score 0.004 or less for water activity; the driest place Earth life grows scores 0.585. A habitable niche would need something unknown: less acidic pockets, a different solvent, or chemistry nobody has imagined. Next: acidity and water activity measured particle by particle inside the clouds. No such mission is funded.
