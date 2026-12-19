@@ -575,3 +575,30 @@ commit; every value used is listed in so2_budget/amendment15_data.json with its 
 - 15G: consistent if any NH3 measurement at 40 to 48 km allows 100 ppm or more; disfavoured if a limit regarded as
   reliable in the literature is under 100 ppm.
 - 15H: consistent if 4e3 cm2/s lies in the range of published cloud Kzz estimates at 45 to 60 km.
+
+## Amendment 16 (2026-12-19): below-cloud H2O and SO2 from 2011 on, and the identity of the falling solid
+Written and committed before any below-cloud data from 2011 on are gathered or downloaded. Purpose: test the one
+sink class that survived Amendment 15 (DRY, water-free storage) against new below-cloud data, and name its solid.
+Known before writing: the Amendment 15 data (deep SO2 130, 140, 126 ppm in 2006.7, 2009.2, 2010.9; 170 ppm, range
+120 to 220, in 2019 [S]; deep H2O 31 to 34 ppm 2006 to 2010); cloud-top SO2 series 2006 to 2025 (SPICAV, TEXES, UVI).
+Data rules: any public data set or published retrieval of SO2 or H2O at 30 to 45 km dated 2011 or later counts, from
+night-side near-infrared windows (1.74, 2.3 um) or from radio (cm and mm continuum or lines, including interferometers).
+A value I derive myself from raw data counts only if the same pipeline reproduces a published 2006 to 2010 value
+within its stated error first. Every value used goes into so2_budget/amendment16_data.json with source and tag.
+- 16A (repeats 15B with the new data): needs 6 or more years with both cloud-top SO2 and below-cloud H2O. Pearson r
+  of ln(top SO2) with below-cloud H2O at lags 0 to 8 years; LIGHT favoured if r <= -0.5 with Bonferroni p < 0.05.
+  DRY predicts no relation; DRY is disfavoured only if LIGHT is favoured.
+- 16B (repeats 15C): A = dln(top SO2)/dln(deep SO2) between dated deep epochs, using one cloud-top instrument per
+  pair (nearest yearly mean). Classes as 15C: under 1.5 PHOTO-like, 1.5 to 3 storage-like (DRY), over 3 LIGHT-like;
+  only pairs with |dln deep| >= 0.15 and deep errors below half that change are scored. DRY is supported if the
+  median scored A is 1.5 to 3, disfavoured if under 1.2 or over 4. Fewer than 2 scored pairs: "not testable".
+- 16C (deep SO2 trend): DRY with a constant reagent predicts deep SO2 that does not trend with cloud-top SO2 on
+  less than 3 year timescales. Pearson r of ln(deep SO2) with ln(top SO2) in the same year; |r| >= 0.7 with p < 0.05
+  disfavours a below-cloud driver being absent (reported, not a DRY verdict).
+- 16D (solid identity, literature and chemistry): each candidate solid is scored on four registered criteria:
+  (i) it forms from SO2 without using water (w <= 0); (ii) it survives 75 to 98 wt% H2SO4 at 330 to 370 K for at
+  least a settling time (about 1e6 s); (iii) its reagent has a known supply at 8.4e11 cm-2 s-1 or more; (iv) it
+  releases SO2 (or is destroyed) below 45 km so that deep SO2 stays at about 130 ppm. A candidate passing all four
+  is "viable"; failing (i) or (ii) is "excluded"; otherwise "open". Candidates at least: CaSO3, MgSO3, ammonium
+  pyrosulfite, polysulfones, elemental sulfur from SO2 + 2 CO, Claus products (S, polythionates), metal-SO2
+  complexes, SO2 clathrate or adsorbate.
