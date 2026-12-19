@@ -68,7 +68,7 @@ Table 1 lists each test and its result. An interactive version lets readers step
 | Glycine? | ALMA, 2019 | Signal 0.2 to 3.4 times the noise, in the wrong direction, against a claimed 16.7 | Not supported |
 | A sulfur-oxygen molecule (OSSO) as the ultraviolet absorber? | ALMA, MESSENGER | Fits only if its band sits near 316 nm, and then needs about 250 times the amount that chemistry predicts | Unlikely |
 | Iron chloride as the ultraviolet absorber? | MESSENGER with lab spectra | Fits well, but needs far more chloride and iron than the clouds can supply | Chemically doubtful |
-| Acid-made organic dyes as the ultraviolet absorber? | MESSENGER with lab band positions, registered | Fit as well as iron chloride plus SO2 | Open, needs lab band strengths |
+| Acid-made organic dyes as the ultraviolet absorber? | MESSENGER with lab band positions, registered | Fit as well as iron chloride plus SO2, but the modelled organic carbon is 1,000 to 4,600 times too low | Open, needs lab band strengths |
 | Organics in the upper haze? | Venus Express sunlight scans | No carbon-hydrogen band. Organics below about 1% of droplet volume | None found |
 | Acid vapour below the clouds? | Venus Express radio | 0 to 5 parts per million (ppm) in 2007, about three times more at the north pole by 2009 to 2012 | Ordinary chemistry, changing background |
 | SO2 and water below the clouds after 2010? | iSHELL 2019, VIRTIS-H 2006 to 2011, registered | Both infrared methods failed their own checks | No new value |
@@ -102,7 +102,7 @@ Something at the cloud tops absorbs ultraviolet light, and no one knows what it 
 - **Iron sulfate alone** does not fit. It absorbs too far into the ultraviolet.
 - **Iron chloride** fits well with SO2 (Figure 4). But it needs about 10 moles of chloride per litre of droplet, and chloride leaves acid droplets as hydrogen chloride gas within weeks to months ([Egan, James and Plane 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12376184/)). It also needs about 100 times more iron than any supply route I found.
 - **OSSO** fits only if its band sits near 316 nm, and even then it needs about 250 times the predicted amount. Cloud temperatures barely change its spectrum.
-- **Organic dyes made in acid** fit as well as iron chloride plus SO2, with no known supply problem (Section 5.4).
+- **Organic dyes made in acid** fit as well as iron chloride plus SO2. They have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little to make enough dye (Section 5.4).
 
 ![Figure 4. The ultraviolet absorber against MESSENGER: iron chloride, iron sulfate, OSSO and the absorber shape the data ask for, under two cloud models.](fecl3_uv_test.png)
 
@@ -160,7 +160,7 @@ My reading, which is post hoc: heated cloud material made it, either by baking t
 
 Small aldehydes in strong sulfuric acid join into coloured chains, the "red oil" known from industrial acid. I fitted MESSENGER spectra with bands at positions measured in the lab (270, 365 and 458 nm). These fit as well as iron chloride plus SO2, but not better (Figure 9a). Two other band sets did not fit. The 458 nm band comes out at about 2.5% of the 365 nm band, inside the limit from droplet measurements. That points to a young mixture (Figure 9b).
 
-This candidate fits the spectrum and has no known supply problem. It does need aldehydes in the upper cloud, which no one has measured. The next step is lab band strengths, not more Venus data.
+Iron chloride, the one candidate that fits equally well, needs at least 100 times more iron than any source can keep in the clouds (Section 4.4). That makes the dyes the strongest candidate still standing, but not yet the likely answer. They have a supply gap of their own: the one published model of organic carbon in the droplets gives about 1,000 to 4,600 times too little to make enough dye ([Spacek et al. 2025](https://arxiv.org/abs/2505.00880)). They also need aldehydes in the upper cloud, which no one has measured. Stronger bands would need less carbon, so lab band strengths test the gap too. The next step is lab band strengths, not more Venus data.
 
 ![Figure 9. Acid-made dye bands against MESSENGER. (a) Fit error for iron chloride, iron chloride plus SO2, and four band sets from lab spectra in strong acid. The dashed line is the registered limit. (b) The 458 nm to 365 nm band ratio for the two sets that fit, against the droplet limit.](fig09_aldol_uv.png)
 
@@ -179,7 +179,7 @@ The tests remove the claimed signs of life, but real puzzles remain.
 - **The phosphorus ion.** It is real and follows the incoming air, and it is too strong to be a piece of phosphine (Section 5.1).
 - **The mass-34 excess at 51.3 km.** It fits hydrogen sulfide, but it is about 20 times too large to come from the known inlet blockage.
 - **A small infrared shortfall in the upper haze.** The carbon-hydrogen region sits 2% to 3% below every acid model at all heights. Either the instrument or the haze causes it.
-- **The ultraviolet absorber.** No candidate both fits and is confirmed in the lab. Acid-made dyes are the best open candidate (Section 5.4).
+- **The ultraviolet absorber.** No candidate both fits and is confirmed in the lab. Acid-made dyes are the best open candidate, but they face a carbon supply gap (Section 5.4).
 - **SO2 disappearing in the clouds.** Gas chemistry alone cannot explain it ([Petkowski et al. 2024](https://arxiv.org/pdf/2401.04708)). Appendix B.12 narrows the options, and elemental sulfur is the only water-free store left (Section 5.5).
 
 ### 6.2 Why the claims failed

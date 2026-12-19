@@ -40,9 +40,10 @@ I fitted spectra from the MESSENGER flyby (310 to 690 nm) with a layered cloud m
 - **Iron chloride:** fits, but the chemistry rules it out. It needs about 10 moles of chloride per litre of droplet, and chloride escapes acid droplets as hydrogen chloride gas. It also needs about 100 times more iron than any supply route gives. The probe's "iron" signal at mass 72 follows an instrument effect (section 5). An earlier analysis in this project also found that this form of iron cannot last in the upper cloud.
 - **OSSO, a sulfur-oxygen molecule:** fits only if its band sits near 316 nm, and even then needs about 250 times the amount chemistry predicts. Unlikely.
 - **Broad organic absorbers** (such as soil-like humic material and smog-like haze): all fit worse once SO2 is included.
-- **Organic dyes made in acid** (small aldehydes that join into coloured chains in strong sulfuric acid): the leading candidate.
+- **Organic dyes made in acid** (small aldehydes that join into coloured chains in strong sulfuric acid): the strongest candidate still standing, but not yet the likely answer.
   - Bands measured in the lab (270, 365 and 458 nm) fit as well as iron chloride plus SO2, at 0.0335 to 0.0337 (**registered**).
   - The 458 nm band comes out at about 2.5% of the 365 nm band, inside the limit from droplet measurements. That points to a young mixture.
+  - **Supply gap:** the one published model of organic carbon in the droplets (Spacek and co-authors) gives about 1,000 to 4,600 times too little to make enough dye. That gap is at least as large as iron's. Carbon itself is plentiful as carbon monoxide; turning it into dye is the bottleneck.
   - Band positions from computer chemistry failed their registered test. Shifting them 15 nm bluer gives the best fit of any absorber (0.0273), but that is **post hoc**.
 - **What would settle it:** lab spectra of these dyes in 75 to 96% sulfuric acid at 250 to 300 K. The first number needed is the strength of the 365 and 458 nm bands. The protocol is written (`venus_uv_osso/enal_tddft/LAB_PROTOCOL.md`).
 
@@ -119,7 +120,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 | Iron chloride as the ultraviolet absorber | Ruled out on supply and chemistry |
 | OSSO as the ultraviolet absorber | Unlikely |
 | Broad organics as the ultraviolet absorber | Fit worse |
-| Organic dyes made in acid as the ultraviolet absorber | Open, leading; needs lab spectra |
+| Organic dyes made in acid as the ultraviolet absorber | Open, leading, but 1,000 to 4,600 times short of organic carbon in the one published model; needs lab spectra |
 | SO2 removed by iron, dust or salts that fall in | Ruled out (10,000 to 1,000,000 times short) |
 | SO2 removed by oxygen made by sunlight | At most 10 to 15% (carbon monoxide budget) |
 | SO2 removed by a sunlight-driven or living sulfur cycle | Disfavoured by cloud water |
