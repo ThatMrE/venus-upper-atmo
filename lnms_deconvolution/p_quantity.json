@@ -1,0 +1,42 @@
+{
+ "P_over_CO2": 7.872137404580152e-06,
+ "carriers": {
+  "free P atoms": {
+   "X_ppm": 5.70328322168562,
+   "note": "BEB; cannot exist in the gas at Venus conditions, only made inside the instrument"
+  },
+  "PH3": {
+   "X_ppm": 20.25078825091271,
+   "note": "NIST fraction 0.180"
+  },
+  "P4 vapour": {
+   "X_ppm": 16.767652671755723,
+   "note": "fraction from P+/P4+ 0.08 to 0.22 [S]; pattern test already excludes P4"
+  },
+  "PCl3": {
+   "X_ppm": 156.70703431547403,
+   "note": "NIST; pattern test already excludes PCl3"
+  },
+  "POCl3": {
+   "X_ppm": 81.08149261003733,
+   "note": "NIST"
+  },
+  "PF3": {
+   "X_ppm": 109.95182079839817,
+   "note": "NIST"
+  },
+  "trimethyl phosphate": {
+   "X_ppm": 72.77627027671755,
+   "note": "NIST"
+  },
+  "aerosol P, 1 mg/m3": {
+   "X_ppm": 0.9261939153729418,
+   "note": "if every particle is captured and fully atomized"
+  },
+  "aerosol P, 5 mg/m3": {
+   "X_ppm": 4.630969576864709,
+   "note": "if every particle is captured and fully atomized"
+  }
+ },
+ "remote_PH3_limits_ppb": "about 1 to 20 ppb claimed or allowed at 55 to 75 km (Greaves 2021; Encrenaz 2020 < 5 ppb; Cordiner 2022 < 0.8 ppb above 75 km)"
+}

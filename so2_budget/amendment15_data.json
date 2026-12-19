@@ -1,0 +1,1783 @@
+{
+ "timeseries": {
+  "top_so2": [
+   {
+    "year": 2006.68,
+    "ppb": 165,
+    "err": "148 to 183",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Nat Geo 6:25 Fig 3, 8-month avg, lat within 25 deg"
+   },
+   {
+    "year": 2007.34,
+    "ppb": 389,
+    "err": "356 to 421",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2008.0,
+    "ppb": 290,
+    "err": "232 to 347",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2008.69,
+    "ppb": 82,
+    "err": "63 to 101",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2009.35,
+    "ppb": 133,
+    "err": "102 to 163",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2010.01,
+    "ppb": 100,
+    "err": "64 to 136",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2010.7,
+    "ppb": 98,
+    "err": "77 to 118",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2011.36,
+    "ppb": 31,
+    "err": "19 to 43",
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 3"
+   },
+   {
+    "year": 2006.5,
+    "ppb": 8,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "Marcq et al. EPSC-DPS2019-253 Fig 1 red curve (SPICAV-UV equatorial, Marcq 2020 reanalysis)"
+   },
+   {
+    "year": 2007.0,
+    "ppb": 36,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2007.5,
+    "ppb": 65,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2008.0,
+    "ppb": 49,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2008.5,
+    "ppb": 21,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2009.0,
+    "ppb": 16,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2009.5,
+    "ppb": 53,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2010.0,
+    "ppb": 16,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2010.5,
+    "ppb": 7,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2011.0,
+    "ppb": 7,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2011.5,
+    "ppb": 16,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2012.0,
+    "ppb": 15,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2012.5,
+    "ppb": 20,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2013.0,
+    "ppb": 13,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2013.5,
+    "ppb": 10,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2014.0,
+    "ppb": 5,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2014.5,
+    "ppb": 9,
+    "err": null,
+    "alt_km": 70,
+    "tag": "F",
+    "src": "EPSC-DPS2019-253 Fig 1"
+   },
+   {
+    "year": 2007.5,
+    "ppb": 100,
+    "err": null,
+    "alt_km": 70,
+    "tag": "V",
+    "src": "Marcq et al. 2020 Icarus 335:113368 abstract, ~100 ppbv in 2007 and 2009, low lat"
+   },
+   {
+    "year": 2009.5,
+    "ppb": 100,
+    "err": null,
+    "alt_km": 70,
+    "tag": "V",
+    "src": "Marcq et al. 2020 abstract"
+   },
+   {
+    "year": 2014.5,
+    "ppb": 10,
+    "err": "upper bound (less than 10)",
+    "alt_km": 70,
+    "tag": "V",
+    "src": "Marcq et al. 2020 abstract"
+   },
+   {
+    "year": 2007.5,
+    "ppb": 80,
+    "err": "median",
+    "alt_km": 70,
+    "tag": "S",
+    "src": "Gillmann et al. 2024 arXiv:2404.07669 citing Marcq 2020, equator"
+   },
+   {
+    "year": 2014.5,
+    "ppb": 10,
+    "err": null,
+    "alt_km": 70,
+    "tag": "S",
+    "src": "Gillmann et al. 2024 citing Marcq 2020"
+   },
+   {
+    "year": 2009.45,
+    "ppb": 400,
+    "err": "200 to 600",
+    "alt_km": 72,
+    "tag": "S",
+    "src": "IRTF CSHELL June 2009 (Krasnopolsky 2010) via Vandaele 2017a Table 2"
+   },
+   {
+    "year": 2010.99,
+    "ppb": 78.0,
+    "err": 2.8,
+    "alt_km": 75,
+    "tag": "V",
+    "src": "Jessup et al. 2015 Icarus 258:309 Table IV, HST dayside avg 2010-12-28"
+   },
+   {
+    "year": 2011.06,
+    "ppb": 15.8,
+    "err": 0.4,
+    "alt_km": 75,
+    "tag": "V",
+    "src": "Jessup et al. 2015 Table IV, 2011-01-22"
+   },
+   {
+    "year": 2011.07,
+    "ppb": 7.9,
+    "err": 0.4,
+    "alt_km": 75,
+    "tag": "V",
+    "src": "Jessup et al. 2015 Table IV, 2011-01-27"
+   },
+   {
+    "year": 2011.0,
+    "ppb": 43,
+    "err": 37,
+    "alt_km": 75,
+    "tag": "V",
+    "src": "Jessup et al. 2015 text, HST Dec 2010 to Feb 2011 avg"
+   },
+   {
+    "year": 2012.0,
+    "ppb": 250,
+    "err": "200 to 300",
+    "alt_km": 64,
+    "tag": "V",
+    "src": "Encrenaz et al. 2020 A&A 639:A69 Sect 5.1, TEXES disk-integrated at start of campaign"
+   },
+   {
+    "year": 2014.15,
+    "ppb": 30,
+    "err": 5,
+    "alt_km": 64,
+    "tag": "V",
+    "src": "Encrenaz et al. 2016 A&A 595:A74 abstract, 2014-02-26"
+   },
+   {
+    "year": 2016.04,
+    "ppb": 300,
+    "err": 50,
+    "alt_km": 64,
+    "tag": "V",
+    "src": "Encrenaz et al. 2016 abstract, 2016-01-14"
+   },
+   {
+    "year": 2018.54,
+    "ppb": 600,
+    "err": null,
+    "alt_km": 64,
+    "tag": "V",
+    "src": "Encrenaz et al. 2020 Sect 6, July 2018 disk-integrated"
+   },
+   {
+    "year": 2024.3,
+    "ppb": 300,
+    "err": "100 to 500",
+    "alt_km": 62,
+    "tag": "V",
+    "src": "Encrenaz et al. EPSC-DPS2025-366, disk-integrated July 2023 to Feb 2025 range"
+   },
+   {
+    "year": 2012.04,
+    "ppb": 243,
+    "err": "198 to 288",
+    "alt_km": 62,
+    "tag": "F",
+    "src": "Encrenaz EGU24-4022 slide 5 campaign mean"
+   },
+   {
+    "year": 2012.77,
+    "ppb": 169,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2014.17,
+    "ppb": 31,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2014.5,
+    "ppb": 112,
+    "err": "92 to 131",
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2015.25,
+    "ppb": 78,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2016.06,
+    "ppb": 282,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2017.02,
+    "ppb": 325,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2017.54,
+    "ppb": 271,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2018.64,
+    "ppb": 345,
+    "err": "198 to 603",
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2019.18,
+    "ppb": 359,
+    "err": "210 to 579",
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2021.5,
+    "ppb": 158,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2021.9,
+    "ppb": 81,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2022.16,
+    "ppb": 103,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2022.51,
+    "ppb": 144,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2023.24,
+    "ppb": 98,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2023.53,
+    "ppb": 448,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2023.78,
+    "ppb": 444,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2023.97,
+    "ppb": 117,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2024.12,
+    "ppb": 173,
+    "err": null,
+    "alt_km": 62,
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "year": 2016.26,
+    "ppb": 101,
+    "err": 15,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka et al. EPSC-DPS2025-1141 Fig 2, Akatsuki UVI VY1 mean, 1 sigma spread"
+   },
+   {
+    "year": 2016.88,
+    "ppb": 113,
+    "err": 18,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY2"
+   },
+   {
+    "year": 2017.49,
+    "ppb": 127,
+    "err": 13,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY3"
+   },
+   {
+    "year": 2018.11,
+    "ppb": 152,
+    "err": 26,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY4"
+   },
+   {
+    "year": 2018.72,
+    "ppb": 149,
+    "err": 13,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY5"
+   },
+   {
+    "year": 2019.34,
+    "ppb": 208,
+    "err": 22,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY6"
+   },
+   {
+    "year": 2019.95,
+    "ppb": 169,
+    "err": 25,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY7"
+   },
+   {
+    "year": 2020.57,
+    "ppb": 169,
+    "err": 15,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY8"
+   },
+   {
+    "year": 2021.18,
+    "ppb": 198,
+    "err": 17,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY9"
+   },
+   {
+    "year": 2021.8,
+    "ppb": 153,
+    "err": 16,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY10"
+   },
+   {
+    "year": 2022.41,
+    "ppb": 140,
+    "err": 11,
+    "alt_km": null,
+    "tag": "F",
+    "src": "Iwanaka EPSC-DPS2025-1141 Fig 2 VY11"
+   }
+  ],
+  "top_h2o_60_70": [
+   {
+    "alt_km": 61.9,
+    "ppm": 6.1,
+    "err": 1.2,
+    "year": "2006 to 2014",
+    "lat": "20S to 20N",
+    "tag": "V",
+    "src": "Fedorova et al. 2016 Icarus 275:143 abstract (SPICAV-IR)"
+   },
+   {
+    "alt_km": 62.1,
+    "ppm": 5.4,
+    "err": 1.0,
+    "year": "2006 to 2014",
+    "lat": "30 to 50 deg",
+    "tag": "V",
+    "src": "Fedorova et al. 2016 abstract"
+   },
+   {
+    "alt_km": 60.6,
+    "ppm": 7.2,
+    "err": 1.4,
+    "year": "2006 to 2014",
+    "lat": "high latitudes",
+    "tag": "V",
+    "src": "Fedorova et al. 2016 abstract"
+   },
+   {
+    "alt_km": 69.5,
+    "ppm": 3.0,
+    "err": 1.0,
+    "year": "2006 to 2008",
+    "lat": "within 40 deg",
+    "tag": "S",
+    "src": "Ignatiev et al. EPSC2012-914 citing Cottini et al. 2012 (VIRTIS-H)"
+   },
+   {
+    "alt_km": 64,
+    "ppm": 5.0,
+    "err": "scatter 1 to 15",
+    "year": "2006 to 2008",
+    "lat": "80 deg",
+    "tag": "S",
+    "src": "Ignatiev et al. EPSC2012-914 citing Cottini et al. 2012"
+   },
+   {
+    "alt_km": 69,
+    "ppm": 3.0,
+    "err": 1.0,
+    "year": "2006 to 2011",
+    "lat": "low lat",
+    "tag": "S",
+    "src": "Shao et al. 2020 arXiv:2006.09522 citing Cottini et al. 2015"
+   },
+   {
+    "alt_km": 62.5,
+    "ppm": 10,
+    "err": 2.5,
+    "year": 1983,
+    "lat": "below 50 deg",
+    "tag": "S",
+    "src": "Shao et al. 2020 citing Ignatiev et al. 1999 (Venera 15 FTS)"
+   },
+   {
+    "alt_km": 60,
+    "ppm": 20,
+    "err": 10,
+    "year": 1983,
+    "lat": null,
+    "tag": "S",
+    "src": "Koukouli 2002 thesis citing Moroz et al. 1990 (58 to 62 km)"
+   },
+   {
+    "alt_km": null,
+    "ppm": 12,
+    "err": 5,
+    "year": 1983,
+    "lat": "10S to 50N",
+    "tag": "V",
+    "src": "Koukouli 2002 DPhil thesis, Venera 15 FTS retrieval, cloud-top region"
+   },
+   {
+    "alt_km": 64,
+    "ppm": 1.5,
+    "err": 0.5,
+    "year": 2014.15,
+    "lat": "disk",
+    "tag": "V",
+    "src": "Encrenaz et al. 2016 A&A 595:A74, TEXES (D/H = 200 VSMOW)"
+   },
+   {
+    "alt_km": 64,
+    "ppm": 1.0,
+    "err": 0.5,
+    "year": 2016.04,
+    "lat": "disk",
+    "tag": "V",
+    "src": "Encrenaz et al. 2016"
+   },
+   {
+    "alt_km": 64,
+    "ppm": 0.6,
+    "err": null,
+    "year": 2018.54,
+    "lat": "disk",
+    "tag": "V",
+    "src": "Encrenaz et al. 2020 A&A 639:A69 Sect 6"
+   },
+   {
+    "alt_km": 64,
+    "ppm": 0.5,
+    "err": null,
+    "year": 2019.2,
+    "lat": "disk",
+    "tag": "V",
+    "src": "Encrenaz et al. 2020 Sect 3"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.75,
+    "err": null,
+    "year": "2021 to 2025",
+    "lat": "disk",
+    "tag": "V",
+    "src": "Encrenaz et al. EPSC-DPS2025-366"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.44,
+    "err": null,
+    "year": 2012.04,
+    "lat": "disk",
+    "tag": "F",
+    "src": "Encrenaz EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.17,
+    "err": null,
+    "year": 2012.78,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.5,
+    "err": null,
+    "year": 2014.16,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.1,
+    "err": null,
+    "year": 2014.52,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.54,
+    "err": null,
+    "year": 2015.25,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 1.15,
+    "err": null,
+    "year": 2016.08,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.85,
+    "err": null,
+    "year": 2017.02,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.98,
+    "err": null,
+    "year": 2017.54,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.61,
+    "err": null,
+    "year": 2018.63,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.58,
+    "err": null,
+    "year": 2019.17,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.51,
+    "err": null,
+    "year": 2021.51,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.52,
+    "err": null,
+    "year": 2021.88,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.71,
+    "err": null,
+    "year": 2022.16,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.76,
+    "err": null,
+    "year": 2022.5,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.65,
+    "err": null,
+    "year": 2023.23,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.72,
+    "err": null,
+    "year": 2023.54,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.65,
+    "err": null,
+    "year": 2023.78,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.93,
+    "err": null,
+    "year": 2023.97,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   },
+   {
+    "alt_km": 62,
+    "ppm": 0.78,
+    "err": null,
+    "year": 2024.12,
+    "lat": "disk",
+    "tag": "F",
+    "src": "EGU24-4022 slide 5"
+   }
+  ],
+  "deep_so2": [
+   {
+    "year": 1990,
+    "ppm": 130,
+    "err": 40,
+    "alt_km": "35 to 45",
+    "tag": "S",
+    "src": "Bezard et al. 1993 via Vandaele 2017a Table 1 (obs 1989 and 1991)"
+   },
+   {
+    "year": 1990,
+    "ppm": 180,
+    "err": 70,
+    "alt_km": 42,
+    "tag": "S",
+    "src": "Pollack et al. 1993 via Vandaele 2017a Table 1 (obs 1989 and 1991); Arney 2016 thesis labels it 70 km"
+   },
+   {
+    "year": 2006.7,
+    "ppm": 130,
+    "err": 50,
+    "alt_km": "30 to 40 (35)",
+    "tag": "V",
+    "src": "Marcq et al. 2008 JGR 113:E00B07, VIRTIS-H, 27 Apr 2006 to 13 Feb 2007"
+   },
+   {
+    "year": 2009.17,
+    "ppm": 140,
+    "err": 37,
+    "alt_km": "30 to 45",
+    "tag": "V",
+    "src": "Arney et al. 2014 JGR Planets 119:1860 abstract, APO TripleSpec, 1 to 3 Mar 2009"
+   },
+   {
+    "year": 2010.91,
+    "ppm": 126,
+    "err": 32,
+    "alt_km": "30 to 45",
+    "tag": "V",
+    "src": "Arney et al. 2014 abstract, 25 Nov to 4 Dec 2010"
+   },
+   {
+    "year": 2019.0,
+    "ppm": 170,
+    "err": "range 120 to 220",
+    "alt_km": "30 to 40",
+    "tag": "S",
+    "src": "Gillmann et al. 2024 citing Marcq et al. 2021 A&A 648:L8 (IRTF iSHELL, Jan 2019, possibly also Aug 2020)"
+   },
+   {
+    "year": 2010.0,
+    "ppm": 90,
+    "err": "equator; poles 150 to 160, midlat about 50",
+    "alt_km": "about 51 to 54 (cloud base)",
+    "tag": "S",
+    "src": "VeRa radio occultation 2006 to 2014, Oschlisniok dissertation / Icarus 362:114405, via project note so2_depletion.md"
+   }
+  ],
+  "deep_h2o": [
+   {
+    "year": 2006.7,
+    "ppm": 31,
+    "err": 2,
+    "alt_km": "30 to 40",
+    "tag": "V",
+    "src": "Marcq et al. 2008 JGR 113:E00B07 (VIRTIS-H)"
+   },
+   {
+    "year": 2009.17,
+    "ppm": 34,
+    "err": 2,
+    "alt_km": "30 to 45",
+    "tag": "V",
+    "src": "Arney et al. 2014 abstract (2.4 um)"
+   },
+   {
+    "year": 2010.91,
+    "ppm": 33,
+    "err": 3,
+    "alt_km": "30 to 45",
+    "tag": "V",
+    "src": "Arney et al. 2014 abstract (2.4 um)"
+   },
+   {
+    "year": 2009.17,
+    "ppm": 33,
+    "err": 2,
+    "alt_km": "15 to 30",
+    "tag": "V",
+    "src": "Arney et al. 2014 abstract (1.74 um)"
+   },
+   {
+    "year": 2010.91,
+    "ppm": 32,
+    "err": 2,
+    "alt_km": "15 to 30",
+    "tag": "V",
+    "src": "Arney et al. 2014 abstract (1.74 um)"
+   },
+   {
+    "year": null,
+    "ppm": 30,
+    "err": 10,
+    "alt_km": "30 to 40",
+    "tag": "S",
+    "src": "de Bergh et al. 1995 (CFHT) via Marcq 2008"
+   },
+   {
+    "year": null,
+    "ppm": 30,
+    "err": 6,
+    "alt_km": 33,
+    "tag": "S",
+    "src": "Pollack et al. 1993 via Arney 2016 thesis table"
+   },
+   {
+    "year": null,
+    "ppm": 26,
+    "err": 4,
+    "alt_km": "30 to 40",
+    "tag": "S",
+    "src": "Marcq et al. 2006 (IRTF SpeX) via Marcq 2008 and Arney 2016 thesis"
+   },
+   {
+    "year": null,
+    "ppm": 28.5,
+    "err": "22 to 35, each +/-4",
+    "alt_km": "2.3 um window",
+    "tag": "S",
+    "src": "Tsang et al. 2010 (VIRTIS-M) via Arney 2016 thesis"
+   },
+   {
+    "year": null,
+    "ppm": 37.5,
+    "err": "about 30 to 45",
+    "alt_km": 35,
+    "tag": "S",
+    "src": "Barstow et al. 2012 (VIRTIS-M) via Arney 2016 thesis"
+   }
+  ],
+  "lat_so2": [
+   {
+    "alt_km": 70,
+    "ratio_high_over_eq": 0.3,
+    "range": "0.2 to 0.4",
+    "period": "2006 to 2014",
+    "tag": "S",
+    "src": "Gillmann et al. 2024 citing Marcq 2020: 2 to 20 ppbv poleward of 60 vs 5 to 100 ppbv equator (ratio OWN)"
+   },
+   {
+    "alt_km": 70,
+    "ratio_high_over_eq": 0.22,
+    "range": null,
+    "period": "2006 to 2007",
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 2, median 60 to 75N vs 10S to 10N (ratio OWN)"
+   },
+   {
+    "alt_km": 70,
+    "ratio_high_over_eq": 0.27,
+    "range": null,
+    "period": "2008 to 2009",
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 2, n = 4 high-lat points"
+   },
+   {
+    "alt_km": 70,
+    "ratio_high_over_eq": 0.18,
+    "range": null,
+    "period": "2010 to 2011",
+    "tag": "F",
+    "src": "Marcq et al. 2013 Fig 2, n = 3 high-lat points"
+   },
+   {
+    "alt_km": null,
+    "ratio_high_over_eq": 0.76,
+    "range": "0.72 (60 to 70N) to 0.80 (60 to 70S)",
+    "period": "2016 to 2022 composite",
+    "tag": "F",
+    "src": "Iwanaka et al. EPSC2024-680 Fig 2, Akatsuki UVI, local-time mean (ratio OWN)"
+   },
+   {
+    "alt_km": 69,
+    "ratio_high_over_eq": 5,
+    "range": "about 3 to 10 (poles 100 to 200 ppb vs few tens ppb); cold collar 1 to 10 ppb",
+    "period": "1983",
+    "tag": "V",
+    "src": "Vandaele 2017a citing Zasova et al. 1993 Venera 15 FTS (ratio OWN; Vandaele Table 1 gives 0.1 to 1 ppb below 45 deg, inconsistent with text)"
+   },
+   {
+    "alt_km": 62,
+    "ratio_high_over_eq": 3.75,
+    "range": "2 to 6.7",
+    "period": "1983",
+    "tag": "V",
+    "src": "Vandaele 2017a citing Zasova et al. 1993 Venera 15 FTS: 1 to 2 ppm polar vs 0.3 to 0.5 ppm below 45 deg (ratio OWN)"
+   },
+   {
+    "alt_km": 52,
+    "ratio_high_over_eq": 1.7,
+    "range": "150 to 160 vs about 90 ppm",
+    "period": "2006 to 2014",
+    "tag": "S",
+    "src": "VeRa (Oschlisniok) via project note so2_depletion.md (ratio OWN)"
+   },
+   {
+    "alt_km": 35,
+    "ratio_high_over_eq": 1.3,
+    "range": "minimum near 15S to above 35N only",
+    "period": "2019 (2020?)",
+    "tag": "V",
+    "src": "Marcq et al. 2021 A&A 648:L8 abstract (+30 percent)"
+   },
+   {
+    "alt_km": 37,
+    "ratio_high_over_eq": 1.3,
+    "range": "north minus south about 34 ppm on 126 ppm mean; hemispheric, not 60 to 75 vs equator",
+    "period": "2010",
+    "tag": "V",
+    "src": "Arney 2016 PhD thesis Ch 4 and Fig 4.24 (ratio OWN)"
+   },
+   {
+    "alt_km": 35,
+    "ratio_high_over_eq": 1.0,
+    "range": "no latitudinal variation detected within errors",
+    "period": "2006 to 2007",
+    "tag": "V",
+    "src": "Marcq et al. 2008 Sect 3.2.4"
+   }
+  ]
+ },
+ "insitu": {
+  "vega_so2": [
+   {
+    "probe": "ISAV1",
+    "alt_km": 51.5,
+    "ppm": 150,
+    "tag": "V",
+    "src": "Bertaux 1996 abstract, doi:10.1029/96JE00466"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 45.6,
+    "ppm": 30,
+    "tag": "V",
+    "src": "Bertaux 1996 abstract"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 42.5,
+    "ppm": 125,
+    "tag": "V",
+    "src": "Bertaux 1996 abstract"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 10,
+    "ppm": 25,
+    "err_ppm": 2,
+    "tag": "V",
+    "src": "Bertaux 1996 abstract"
+   },
+   {
+    "probe": "ISAV2",
+    "alt_km": 43,
+    "ppm": 210,
+    "tag": "S",
+    "src": "Vandaele 2017 Icarus 295 text"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 52,
+    "ppm": 150,
+    "err_ppm": 70,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1; Rimmer 2021 Table 4"
+   },
+   {
+    "probe": "ISAV2",
+    "alt_km": 52,
+    "ppm": 65,
+    "err_ppm": 30,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1; Rimmer 2021 Table 4"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 42,
+    "ppm": 125,
+    "err_ppm": 50,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1; Rimmer 2021 Table 4"
+   },
+   {
+    "probe": "ISAV2",
+    "alt_km": 42,
+    "ppm": 140,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1 (Rimmer 2021 Table 4 lists 200 +/- 100)"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 22,
+    "ppm": 38,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1"
+   },
+   {
+    "probe": "ISAV2",
+    "alt_km": 22,
+    "ppm": 38,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 12,
+    "ppm": 25,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1"
+   },
+   {
+    "probe": "ISAV2",
+    "alt_km": 12,
+    "ppm": 20,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1"
+   },
+   {
+    "probe": "ISAV1+2 avg",
+    "alt_km": 52,
+    "ppm": 108,
+    "err_ppm": 60,
+    "tag": "S",
+    "src": "Mogul 2025 JGR Planets Table 5"
+   },
+   {
+    "probe": "ISAV1+2 avg",
+    "alt_km": 42,
+    "ppm": 133,
+    "err_ppm": 11,
+    "tag": "S",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "ISAV1+2 avg",
+    "alt_km": 22,
+    "ppm": 38,
+    "err_ppm": 0,
+    "tag": "S",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "ISAV1+2 avg",
+    "alt_km": 12,
+    "ppm": 23,
+    "err_ppm": 4,
+    "tag": "S",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 60.8,
+    "ppm": 12,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3 replot of Bertaux 1996, 100% = 150 ppm assumed"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 56.5,
+    "ppm": 66,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 55.0,
+    "ppm": 93,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 53.1,
+    "ppm": 140,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 51.9,
+    "ppm": 150,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 49.5,
+    "ppm": 110,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 47.1,
+    "ppm": 66,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 44.3,
+    "ppm": 40,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3 (trough; abstract gives 30 ppm at 45.6 km)"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 42.2,
+    "ppm": 121,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 41.0,
+    "ppm": 128,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 39.8,
+    "ppm": 118,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 32.5,
+    "ppm": 66,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 27.6,
+    "ppm": 51,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 21.6,
+    "ppm": 39,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 10.0,
+    "ppm": 27,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "ISAV1",
+    "alt_km": 7.3,
+    "ppm": 25,
+    "tag": "F",
+    "src": "Mogul 2025 Fig 3"
+   },
+   {
+    "probe": "PV_LGC",
+    "alt_km": 21.6,
+    "ppm": 185,
+    "err_ppm": 43,
+    "tag": "S",
+    "src": "Oyama 1980 via Mogul 2025 Table 5 and Vandaele 2017"
+   },
+   {
+    "probe": "PV_LGC",
+    "alt_km": 41.7,
+    "ppm": 176,
+    "note": "+296/-0 (1 sigma); Vandaele calls it a lower limit, Rimmer an upper limit",
+    "tag": "S",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "PV_LGC",
+    "alt_km": 51.6,
+    "ppm_upper_limit": 600,
+    "tag": "S",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "PV_LNMS_reanalysis",
+    "alt_km": 51.3,
+    "ppm": 3,
+    "err_ppm": 1,
+    "tag": "V",
+    "src": "Mogul 2025 Table 5"
+   },
+   {
+    "probe": "PV_LNMS_reanalysis",
+    "alt_km": 55.4,
+    "ppm": 4,
+    "err_ppm": 1,
+    "tag": "V",
+    "src": "Mogul 2025 text"
+   },
+   {
+    "probe": "PV_LNMS_original",
+    "alt_km": 52,
+    "ppm_upper_limit": 10,
+    "tag": "S",
+    "src": "Hoffman 1980 via Rimmer 2021 Table 4 (project notes)"
+   },
+   {
+    "probe": "Venera12_GC",
+    "alt_km_range": [
+     0,
+     42
+    ],
+    "ppm": 130,
+    "err_ppm": 35,
+    "tag": "S",
+    "src": "Gel'man 1980 via Mogul 2025 Table 5"
+   },
+   {
+    "probe": "Venera11_12_GC",
+    "alt_km_range": [
+     0,
+     42
+    ],
+    "ppm": 130,
+    "err_ppm": 60,
+    "tag": "S",
+    "src": "Vandaele 2017 Table 1"
+   },
+   {
+    "probe": "Venera14_photometer",
+    "alt_km": 57,
+    "ppm": 10,
+    "tag": "S",
+    "src": "Krasnopolsky 2012 citing Krasnopolsky 1986"
+   },
+   {
+    "probe": "Venera14_photometer",
+    "alt_km": 50,
+    "ppm": 50,
+    "tag": "S",
+    "src": "Krasnopolsky 2012 citing Krasnopolsky 1986"
+   }
+  ],
+  "nh3": [
+   {
+    "alt_km_lo": 45,
+    "alt_km_hi": 45,
+    "value_ppm": 100,
+    "kind": "detection",
+    "reliability_note": "Venera 8 bromophenol blue indicator; tentative; possible false positive from H2SO4 (Young 1977); dismissed by Goettel and Lewis 1974",
+    "src": "Surkov et al. 1973 via Petkowski 2024 Table 3 [S]"
+   },
+   {
+    "alt_km_lo": 32,
+    "alt_km_hi": 32,
+    "value_ppm": 1000,
+    "kind": "detection",
+    "reliability_note": "same Venera 8 measurement, tentative",
+    "src": "Surkov et al. 1973 via Petkowski 2024 Table 3 [S]"
+   },
+   {
+    "alt_km_lo": 32,
+    "alt_km_hi": 44,
+    "value_ppm": [
+     100,
+     1000
+    ],
+    "kind": "detection",
+    "reliability_note": "Bains 2021 SI: cannot separate pH colour change from indicator breakdown",
+    "src": "Bains et al. 2021 PNAS SI 6 [S-notes]"
+   },
+   {
+    "alt_km_lo": 37,
+    "alt_km_hi": 45,
+    "limit_ppm": 500,
+    "kind": "upper_limit",
+    "reliability_note": "Venera 9/10 mass spectrometers; described as consistent with Venera 8",
+    "src": "Surkov 1977 via Petkowski 2024 footnote 3 [S]"
+   },
+   {
+    "alt_km_lo": 51.3,
+    "alt_km_hi": 51.3,
+    "value_ppm": null,
+    "kind": "detection",
+    "reliability_note": "PV LNMS reanalysis, m/z 17.026, 244 counts; tentative, isobaric 13CH4+ dominant; no abundance given",
+    "src": "Mogul et al. 2021 GRL 48 e2020GL091327 [V abstract; S Petkowski]"
+   },
+   {
+    "alt_km_lo": 62,
+    "alt_km_hi": 70,
+    "limit_ppm": 0.006,
+    "kind": "upper_limit",
+    "reliability_note": "ground-based IR, cloud top",
+    "src": "Krasnopolsky 2012b Icarus 219 244 via Marcq 2018 Table 5 [V]"
+   },
+   {
+    "alt_km_lo": 62,
+    "alt_km_hi": 62,
+    "limit_ppm": 0.0003,
+    "kind": "upper_limit",
+    "reliability_note": "TEXES archival, 3 sigma, constant mixing ratio, disk integrated",
+    "src": "Encrenaz et al. 2024 A&A 690 A304 [S abstract snippet]"
+   },
+   {
+    "alt_km_lo": 65,
+    "alt_km_hi": 65,
+    "limit_ppm": 0.0002,
+    "kind": "upper_limit",
+    "reliability_note": "SOIR; Petkowski quotes 28.4 ppt for the lower mesosphere from the same team, unreconciled",
+    "src": "Mahieux et al. 2024 Icarus 409 115862 via Encrenaz 2024 [S]"
+   }
+  ],
+  "kzz": [
+   {
+    "alt_km": 60,
+    "kzz_cm2s": 40000.0,
+    "method": "PV radio occultation scintillation (orbit 18), wind-shear turbulence",
+    "src": "Woo and Ishimaru 1981 Nature 289 383 [V NTRS abstract]"
+   },
+   {
+    "alt_km": 45,
+    "kzz_cm2s": 2000.0,
+    "method": "PV radio scintillation",
+    "src": "Woo et al. 1982 Icarus 52 335 via Lefevre 2022 Table 1 [S]"
+   },
+   {
+    "alt_km": 54,
+    "kzz_cm2s": 10000000.0,
+    "method": "Vega balloon vertical winds about 1 m/s",
+    "src": "Blamont et al. 1986 via Lefevre 2022 Table 1 [S]"
+   },
+   {
+    "alt_km": [
+     50,
+     56
+    ],
+    "kzz_cm2s": [
+     10000.0,
+     1000000.0
+    ],
+    "method": "microphysical model",
+    "src": "Imamura and Hashimoto 2001 via Lefevre 2022 Table 1 [S]"
+   },
+   {
+    "alt_km": [
+     50,
+     57
+    ],
+    "kzz_cm2s": [
+     10000.0,
+     10000000.0
+    ],
+    "method": "model from static stability",
+    "src": "McGouldrick and Toon 2007 via Lefevre 2022 Table 1 [S]"
+   },
+   {
+    "alt_km": [
+     47,
+     60
+    ],
+    "kzz_cm2s": 10000.0,
+    "method": "1D photochemical model, constant below breakpoint 60 km (55, 65 tested)",
+    "src": "Krasnopolsky 2012 Icarus 218 230 [V]"
+   },
+   {
+    "alt_km": 66,
+    "kzz_cm2s": 30000.0,
+    "method": "1D photochemical model",
+    "src": "Krasnopolsky 2012 [V]"
+   },
+   {
+    "alt_km": 40,
+    "kzz_cm2s": 2800,
+    "method": "1D model, exponential drop below 54 km",
+    "src": "Krasnopolsky 2015 via Dai et al. 2022 arXiv 2207.10238 [V]"
+   },
+   {
+    "alt_km": [
+     0,
+     60
+    ],
+    "kzz_cm2s": [
+     1000.0,
+     20000.0
+    ],
+    "method": "1D model scenarios fit to SO2",
+    "src": "Bierson and Zhang 2020 via Lefevre 2022 [S]"
+   },
+   {
+    "alt_km": [
+     45,
+     65
+    ],
+    "kzz_cm2s": 1000.0,
+    "method": "1D model Cloudkzz case",
+    "src": "Bierson and Zhang 2020 [S-notes]"
+   },
+   {
+    "alt_km": [
+     45,
+     65
+    ],
+    "kzz_cm2s": [
+     100.0,
+     10000.0
+    ],
+    "method": "1D model tests",
+    "src": "Rimmer et al. 2021 via Lefevre 2022 [S]"
+   },
+   {
+    "alt_km": [
+     45,
+     65
+    ],
+    "kzz_cm2s": 700,
+    "method": "1D model, maximum in-cloud Kzz matching NO limits",
+    "src": "Constantinou et al. 2025 arXiv 2510.00973 [V]"
+   },
+   {
+    "alt_km": 45,
+    "kzz_cm2s": [
+     1000.0,
+     10000.0
+    ],
+    "method": "LES, SO2 tracer",
+    "src": "Lefevre et al. 2022 Icarus 386 115148 Table 1 [V]"
+   },
+   {
+    "alt_km": 54,
+    "kzz_cm2s": [
+     500000.0,
+     40000000.0
+    ],
+    "method": "LES, SO2 tracer",
+    "src": "Lefevre 2022 Table 1 [V]"
+   },
+   {
+    "alt_km": [
+     50,
+     56
+    ],
+    "kzz_cm2s": [
+     200000.0,
+     100000000.0
+    ],
+    "method": "LES, SO2 tracer",
+    "src": "Lefevre 2022 Table 1 [V]"
+   },
+   {
+    "alt_km": 60,
+    "kzz_cm2s": [
+     1000.0,
+     200000.0
+    ],
+    "method": "LES, SO2 tracer",
+    "src": "Lefevre 2022 Table 1 [V]"
+   },
+   {
+    "alt_km": [
+     48,
+     55
+    ],
+    "kzz_cm2s": [
+     1000000.0,
+     100000000.0
+    ],
+    "method": "LES coupled to chemistry",
+    "src": "Lefevre et al. 2024 GRL doi:10.1029/2024GL108771 [V abstract]"
+   },
+   {
+    "alt_km": [
+     48,
+     57
+    ],
+    "kzz_cm2s": 100000.0,
+    "method": "IPSL Venus GCM, lower bound (> 10 m2/s)",
+    "src": "Lebonnois and Schubert 2017 via Lefevre 2022 [S]"
+   },
+   {
+    "alt_km": "lower clouds (below 54)",
+    "kzz_cm2s": 500000000.0,
+    "method": "VeRa H2SO4 vapour, condensation plus diffusion, global mean",
+    "src": "Dai et al. 2023 A&A 679 A155 [V abstract]"
+   },
+   {
+    "alt_km": [
+     45,
+     55
+    ],
+    "kzz_cm2s": 1000000.0,
+    "method": "LES summary (centre of range); 1e4 below 45 and above 55",
+    "src": "Karyu et al. 2026 arXiv 2612.16500 summarizing Lefevre 2022, 2024 [V]"
+   }
+  ],
+  "settling": [
+   {
+    "quantity": "mode 3 column mass",
+    "value": 0.016,
+    "unit": "g cm-2",
+    "alt_km": "cloud",
+    "tag": "V",
+    "src": "Knollenberg and Hunten 1980 JGR 85 8039"
+   },
+   {
+    "quantity": "mode 1 and mode 2 column mass",
+    "value": [
+     0.00015,
+     0.00187
+    ],
+    "unit": "g cm-2",
+    "alt_km": "cloud",
+    "tag": "V",
+    "src": "Knollenberg and Hunten 1980"
+   },
+   {
+    "quantity": "mode 3 mass flux",
+    "value": null,
+    "note": "qualitative only (latent heat about half of solar net radiation, citing KH 1976b)",
+    "tag": "V",
+    "src": "Knollenberg and Hunten 1980"
+   },
+   {
+    "quantity": "droplet sedimentation velocity, model",
+    "value": 0.01,
+    "unit": "cm s-1",
+    "alt_km": "cloud base (about 48)",
+    "tag": "V",
+    "src": "Dai et al. 2022 arXiv 2207.10238 (agrees with mode 2 estimate of McGouldrick and Tsang 2017)"
+   },
+   {
+    "quantity": "droplet sedimentation velocity, model",
+    "value": 0.6,
+    "unit": "cm s-1",
+    "alt_km": 80,
+    "tag": "V",
+    "src": "Dai et al. 2022"
+   },
+   {
+    "quantity": "H2SO4 downward particle flux (diffusion plus sedimentation)",
+    "value": 4500000000000.0,
+    "unit": "molecules cm-2 s-1",
+    "alt_km": "cloud base",
+    "tag": "V",
+    "src": "Dai et al. 2022"
+   },
+   {
+    "quantity": "net H2SO4 flux",
+    "value": 570000000000.0,
+    "unit": "molecules cm-2 s-1",
+    "alt_km": "column",
+    "tag": "V",
+    "src": "Dai et al. 2022"
+   },
+   {
+    "quantity": "4 um particle sedimentation timescale (scale height / w)",
+    "value": [
+     1000000.0,
+     2000000.0
+    ],
+    "unit": "s",
+    "alt_km": [
+     45,
+     57
+    ],
+    "tag": "F",
+    "src": "Karyu et al. 2026 arXiv 2612.16500 Fig 8d"
+   },
+   {
+    "quantity": "mode 3 lower cloud mass loading (LCPS claim)",
+    "value": 20,
+    "unit": "mg m-3",
+    "alt_km": "lower cloud",
+    "tag": "S",
+    "src": "via Mogul 2025 summary, project note mode3_particles.md"
+   }
+  ]
+ },
+ "f107": {
+  "1998": 117.9,
+  "1999": 153.7,
+  "2000": 179.8,
+  "2001": 181.3,
+  "2002": 181.6,
+  "2003": 128.5,
+  "2004": 106.5,
+  "2005": 91.7,
+  "2006": 80.0,
+  "2007": 73.1,
+  "2008": 69.0,
+  "2009": 70.5,
+  "2010": 80.0,
+  "2011": 113.3,
+  "2012": 119.8,
+  "2013": 122.6,
+  "2014": 146.3,
+  "2015": 117.8,
+  "2016": 88.7,
+  "2017": 77.2,
+  "2018": 69.9,
+  "2019": 69.7,
+  "2020": 73.8,
+  "2021": 81.8,
+  "2022": 124.6,
+  "2023": 159.9,
+  "2024": 190.7,
+  "2025": 154.6
+ }
+}

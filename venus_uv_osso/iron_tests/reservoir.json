@@ -1,0 +1,14 @@
+{
+ "predicted_mg_m3": {
+  "48-51 km": 0.00022534330350658396,
+  "lower haze 31-47 km": 0.000379675594330449,
+  "upper cloud 57-70 km": 3.150922423829478e-05
+ },
+ "mogul_mg_m3": [
+  0.8,
+  0.5
+ ],
+ "ratio_measured_to_predicted": 3550.138777372748,
+ "verdict": "supported (Fe reported above the prediction)",
+ "mogul_column": 2.5877887197851387e+18
+}

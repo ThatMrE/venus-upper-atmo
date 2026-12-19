@@ -1,0 +1,650 @@
+{
+ "15A": {
+  "n_retrievals": 30,
+  "n_ge_1ppm": 14,
+  "values": [
+   [
+    61.9,
+    6.1,
+    "2006 to 2014",
+    "V",
+    "Fedorova et al. 2016 Icarus 275:143 abstract (SPICAV-IR)"
+   ],
+   [
+    62.1,
+    5.4,
+    "2006 to 2014",
+    "V",
+    "Fedorova et al. 2016 abstract"
+   ],
+   [
+    60.6,
+    7.2,
+    "2006 to 2014",
+    "V",
+    "Fedorova et al. 2016 abstract"
+   ],
+   [
+    64,
+    5.0,
+    "2006 to 2008",
+    "S",
+    "Ignatiev et al. EPSC2012-914 citing Cottini et al. 2012"
+   ],
+   [
+    62.5,
+    10,
+    1983,
+    "S",
+    "Shao et al. 2020 citing Ignatiev et al. 1999 (Venera 15 FTS)"
+   ],
+   [
+    60,
+    20,
+    1983,
+    "S",
+    "Koukouli 2002 thesis citing Moroz et al. 1990 (58 to 62 km)"
+   ],
+   [
+    64,
+    1.5,
+    2014.15,
+    "V",
+    "Encrenaz et al. 2016 A&A 595:A74, TEXES (D/H = 200 VSMOW)"
+   ],
+   [
+    64,
+    1.0,
+    2016.04,
+    "V",
+    "Encrenaz et al. 2016"
+   ],
+   [
+    64,
+    0.6,
+    2018.54,
+    "V",
+    "Encrenaz et al. 2020 A&A 639:A69 Sect 6"
+   ],
+   [
+    64,
+    0.5,
+    2019.2,
+    "V",
+    "Encrenaz et al. 2020 Sect 3"
+   ],
+   [
+    62,
+    0.75,
+    "2021 to 2025",
+    "V",
+    "Encrenaz et al. EPSC-DPS2025-366"
+   ],
+   [
+    62,
+    1.44,
+    2012.04,
+    "F",
+    "Encrenaz EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    1.17,
+    2012.78,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    1.5,
+    2014.16,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    1.1,
+    2014.52,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    1.54,
+    2015.25,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    1.15,
+    2016.08,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.85,
+    2017.02,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.98,
+    2017.54,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.61,
+    2018.63,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.58,
+    2019.17,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.51,
+    2021.51,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.52,
+    2021.88,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.71,
+    2022.16,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.76,
+    2022.5,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.65,
+    2023.23,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.72,
+    2023.54,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.65,
+    2023.78,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.93,
+    2023.97,
+    "F",
+    "EGU24-4022 slide 5"
+   ],
+   [
+    62,
+    0.78,
+    2024.12,
+    "F",
+    "EGU24-4022 slide 5"
+   ]
+  ],
+  "verdict": "LIGHT and STORE disfavoured as the main sink"
+ },
+ "15B": {
+  "deep_h2o_years": [
+   2006,
+   2009,
+   2010
+  ],
+  "years_with_both": [
+   2006,
+   2009,
+   2010
+  ],
+  "verdict": "not testable"
+ },
+ "15C": {
+  "deep_epochs": [
+   [
+    2006.7,
+    130,
+    50
+   ],
+   [
+    2009.17,
+    140,
+    37
+   ],
+   [
+    2010.91,
+    126,
+    32
+   ],
+   [
+    2019.0,
+    170,
+    "range 120 to 220"
+   ]
+  ],
+  "pairs": [
+   {
+    "y0": 2006.7,
+    "y1": 2009.17,
+    "deep": [
+     130,
+     140
+    ],
+    "dln_deep": 0.074,
+    "marcq2013": {
+     "top_pair": [
+      165,
+      133
+     ],
+     "dln_top": -0.216,
+     "A_nominal": -2.9,
+     "top_max_over_min_in_window": 4.7
+    },
+    "marcq2020": {
+     "top_pair": [
+      8,
+      16
+     ],
+     "dln_top": 0.693,
+     "A_nominal": 9.4,
+     "top_max_over_min_in_window": 8.1
+    }
+   },
+   {
+    "y0": 2006.7,
+    "y1": 2010.91,
+    "deep": [
+     130,
+     126
+    ],
+    "dln_deep": -0.031,
+    "marcq2013": {
+     "top_pair": [
+      165,
+      98
+     ],
+     "dln_top": -0.521,
+     "A_nominal": 16.7,
+     "top_max_over_min_in_window": 4.7
+    },
+    "marcq2020": {
+     "top_pair": [
+      8,
+      7
+     ],
+     "dln_top": -0.134,
+     "A_nominal": 4.3,
+     "top_max_over_min_in_window": 9.3
+    }
+   },
+   {
+    "y0": 2006.7,
+    "y1": 2019.0,
+    "deep": [
+     130,
+     170
+    ],
+    "dln_deep": 0.268
+   },
+   {
+    "y0": 2009.17,
+    "y1": 2010.91,
+    "deep": [
+     140,
+     126
+    ],
+    "dln_deep": -0.105,
+    "marcq2013": {
+     "top_pair": [
+      133,
+      98
+     ],
+     "dln_top": -0.305,
+     "A_nominal": 2.9,
+     "top_max_over_min_in_window": 1.4
+    },
+    "marcq2020": {
+     "top_pair": [
+      16,
+      7
+     ],
+     "dln_top": -0.827,
+     "A_nominal": 7.8,
+     "top_max_over_min_in_window": 7.6
+    }
+   },
+   {
+    "y0": 2009.17,
+    "y1": 2019.0,
+    "deep": [
+     140,
+     170
+    ],
+    "dln_deep": 0.194
+   },
+   {
+    "y0": 2010.91,
+    "y1": 2019.0,
+    "deep": [
+     126,
+     170
+    ],
+    "dln_deep": 0.3
+   }
+  ],
+  "top_change_gt3_at_epoch_pairs": false,
+  "top_change_gt3_within_flat_deep_window": true,
+  "verdict": "deep SO2 forcing excluded as the driver of the top variation; A unbounded, no class assigned",
+  "note": "Strict epoch matching and the within-window reading are both reported; the rule text says \"while the top changes by more than 3 times\"."
+ },
+ "15D_lat": {
+  "used": {
+   "alt_km": 62,
+   "ratio_high_over_eq": 3.75,
+   "range": "2 to 6.7",
+   "period": "1983",
+   "tag": "V",
+   "src": "Vandaele 2017a citing Zasova et al. 1993 Venera 15 FTS: 1 to 2 ppm polar vs 0.3 to 0.5 ppm below 45 deg (ratio OWN)"
+  },
+  "all": [
+   [
+    70,
+    0.3,
+    "2006 to 2014"
+   ],
+   [
+    70,
+    0.22,
+    "2006 to 2007"
+   ],
+   [
+    70,
+    0.27,
+    "2008 to 2009"
+   ],
+   [
+    70,
+    0.18,
+    "2010 to 2011"
+   ],
+   [
+    69,
+    5,
+    "1983"
+   ],
+   [
+    62,
+    3.75,
+    "1983"
+   ],
+   [
+    52,
+    1.7,
+    "2006 to 2014"
+   ],
+   [
+    35,
+    1.3,
+    "2019 (2020?)"
+   ],
+   [
+    37,
+    1.3,
+    "2010"
+   ],
+   [
+    35,
+    1.0,
+    "2006 to 2007"
+   ]
+  ],
+  "verdict": "LIGHT consistent"
+ },
+ "15D_solar": {
+  "correlations": {
+   "SPICAV Marcq2013": {
+    "3": {
+     "n": 6,
+     "r": 0.665,
+     "p": 0.1494,
+     "p_bonf": 0.4483
+    },
+    "4": {
+     "n": 6,
+     "r": 0.587,
+     "p": 0.2206,
+     "p_bonf": 0.6619
+    },
+    "5": {
+     "n": 6,
+     "r": 0.819,
+     "p": 0.046,
+     "p_bonf": 0.1381
+    }
+   },
+   "SPICAV Marcq2020": {
+    "3": {
+     "n": 9,
+     "r": -0.137,
+     "p": 0.7259,
+     "p_bonf": 1
+    },
+    "4": {
+     "n": 9,
+     "r": 0.09,
+     "p": 0.817,
+     "p_bonf": 1
+    },
+    "5": {
+     "n": 9,
+     "r": 0.425,
+     "p": 0.2536,
+     "p_bonf": 0.7608
+    }
+   },
+   "TEXES EGU24": {
+    "3": {
+     "n": 11,
+     "r": 0.14,
+     "p": 0.6818,
+     "p_bonf": 1
+    },
+    "4": {
+     "n": 11,
+     "r": 0.51,
+     "p": 0.1088,
+     "p_bonf": 0.3264
+    },
+    "5": {
+     "n": 11,
+     "r": 0.713,
+     "p": 0.0138,
+     "p_bonf": 0.0415
+    }
+   },
+   "Akatsuki UVI": {
+    "3": {
+     "n": 7,
+     "r": -0.648,
+     "p": 0.1158,
+     "p_bonf": 0.3475
+    },
+    "4": {
+     "n": 7,
+     "r": -0.259,
+     "p": 0.5748,
+     "p_bonf": 1
+    },
+    "5": {
+     "n": 7,
+     "r": 0.207,
+     "p": 0.6562,
+     "p_bonf": 1
+    }
+   },
+   "pooled anomalies": {
+    "3": {
+     "n": 19,
+     "r": -0.086,
+     "p": 0.7251,
+     "p_bonf": 1
+    },
+    "4": {
+     "n": 19,
+     "r": 0.138,
+     "p": 0.5735,
+     "p_bonf": 1
+    },
+    "5": {
+     "n": 19,
+     "r": 0.468,
+     "p": 0.0435,
+     "p_bonf": 0.1306
+    }
+   }
+  },
+  "primary": "pooled anomalies",
+  "passing": [],
+  "verdict": "no evidence for LIGHT from the solar cycle"
+ },
+ "15E": {
+  "profiles": {
+   "ISAV1": {
+    "at_50_52": [
+     150,
+     150,
+     150
+    ],
+    "at_42_45": [
+     125,
+     125,
+     40,
+     121
+    ],
+    "ratio_range": [
+     1.2,
+     3.75
+    ]
+   },
+   "ISAV2": {
+    "at_50_52": [
+     65
+    ],
+    "at_42_45": [
+     210,
+     140
+    ],
+    "ratio_range": [
+     0.31,
+     0.46
+    ]
+   }
+  },
+  "supporting": [
+   "ISAV2"
+  ],
+  "verdict": "cloud-base sink supported",
+  "caveats": [
+   "ISAV1 does not show the drop (ratio above 1)",
+   "ISAV2 values are secondary (Vandaele 2017 Table 1)",
+   "Mogul 2025 proposes ISAV inlet clogging from about 52 km",
+   "PV LNMS reanalysis: 3 ppm at 51.3 km (also a clogged inlet)"
+  ]
+ },
+ "15F": {
+  "mu_Pa_s": 1.729225368708545e-05,
+  "v_cm_s": 0.301,
+  "v_mass_weighted_cm_s": 0.505,
+  "Cc": 1.018,
+  "flux_kg_m2_yr": {
+   "6.7 mg/m3": {
+    "stokes_median": 0.64,
+    "mass_weighted": 1.07
+   },
+   "15 mg/m3": {
+    "stokes_median": 1.42,
+    "mass_weighted": 2.39
+   },
+   "20 mg/m3": {
+    "stokes_median": 1.9,
+    "mass_weighted": 3.19
+   }
+  },
+  "model": [
+   0.7,
+   2.1
+  ],
+  "window": [
+   0.23,
+   6.3
+  ],
+  "verdict": "consistent"
+ },
+ "15G": {
+  "in_range": [
+   [
+    45,
+    45,
+    100,
+    "detection",
+    "Surkov et al. 1973 via Petkowski 2024 Table 3 [S]"
+   ],
+   [
+    32,
+    44,
+    [
+     100,
+     1000
+    ],
+    "detection",
+    "Bains et al. 2021 PNAS SI 6 [S-notes]"
+   ],
+   [
+    37,
+    45,
+    500,
+    "upper_limit",
+    "Surkov 1977 via Petkowski 2024 footnote 3 [S]"
+   ]
+  ],
+  "verdict": "consistent",
+  "note": "The allowing values are a tentative Venera 8 indicator result and a 500 ppm mass-spectrometer limit: no real constraint."
+ },
+ "15H": {
+  "n": 17,
+  "min": 100.0,
+  "max": 100000000.0,
+  "verdict": "consistent",
+  "note": "LES estimates at 50 to 56 km (2e5 to 1e8) are far above 4e3; 4e3 is inside the range only via the 45 km and 60 km values and 1D model choices."
+ }
+}

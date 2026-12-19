@@ -1,0 +1,152 @@
+{
+ "fecl3": 0.0501465263016112,
+ "fecl3_so2": 0.030484360537271524,
+ "cands": {
+  "1 protonated dienal/dienone 372/60": {
+   "layer": "upper",
+   "rms": 0.12459005944885858,
+   "verdict": "disfavoured",
+   "amounts": [
+    7.9548254298679755
+   ],
+   "rms_so2": 0.04582003832353438,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    2.278214414842717,
+    403.42879349273477
+   ]
+  },
+  "1 narrow end 362/50": {
+   "layer": "upper",
+   "rms": 0.08944180478568411,
+   "verdict": "disfavoured",
+   "amounts": [
+    27.52853844699712
+   ],
+   "rms_so2": 0.05312855920294264,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    3.2430346985393594,
+    105.21652764800346
+   ]
+  },
+  "1 wide end 388/70": {
+   "layer": "haze",
+   "rms": 0.16286198204652305,
+   "verdict": "disfavoured",
+   "amounts": [
+    0.06999590617171267
+   ],
+   "rms_so2": 0.0696277197990442,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    0.31864601789135893,
+    403.42879349273477
+   ]
+  },
+  "1 + 300/45 wing (free)": {
+   "layer": "upper",
+   "rms": 0.03962672488104699,
+   "verdict": "favoured",
+   "amounts": [
+    0.7177474240063147,
+    1.8179322513340013
+   ],
+   "rms_so2": 0.03951991001166655,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    0.8666609624226516,
+    2.170462378215253,
+    0.4574565138137886
+   ]
+  },
+  "1 + 300/45 + 455/70 next oligomer (free)": {
+   "layer": "upper",
+   "rms": 0.030350121894306917,
+   "verdict": "favoured",
+   "amounts": [
+    1.1429527622324083,
+    3.0931882425100956,
+    0.06809769333263731
+   ],
+   "rms_so2": 0.030349738187976597,
+   "verdict_so2": "comparable",
+   "amounts_so2": [
+    1.1792471866604823,
+    3.196640801472407,
+    0.07020624666569665,
+    0.04008667173188953
+   ]
+  },
+  "2 polymethylbenzenium/naphthalenium 380/65": {
+   "layer": "upper",
+   "rms": 0.14957408433980288,
+   "verdict": "disfavoured",
+   "amounts": [
+    0.5678243662553901
+   ],
+   "rms_so2": 0.05679278852355489,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    0.5361207842480372,
+    403.42879349273477
+   ]
+  },
+  "3 dienyl cation 396/60": {
+   "layer": "haze",
+   "rms": 0.1715416832085338,
+   "verdict": "disfavoured",
+   "amounts": [
+    0.04198447259650704
+   ],
+   "rms_so2": 0.07961991020367654,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    0.2433053084018515,
+    403.42879349273477
+   ]
+  },
+  "4 triphenylpyrylium 356/50 + 0.8 x 404/55": {
+   "layer": "upper",
+   "rms": 0.1471233685088565,
+   "verdict": "disfavoured",
+   "amounts": [
+    0.25191474290930327
+   ],
+   "rms_so2": 0.062400093849340976,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    0.3426809294546396,
+    403.42879349273477
+   ]
+  },
+  "5 quinine-like 348/45": {
+   "layer": "upper",
+   "rms": 0.07162088056198704,
+   "verdict": "disfavoured",
+   "amounts": [
+    129.6154457847385
+   ],
+   "rms_so2": 0.07002833120561947,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    106.04314344455504,
+    403.42879349273477
+   ]
+  },
+  "Perez-Hoyos 340/140 (reference shape)": {
+   "layer": "haze",
+   "rms": 0.0625977174061652,
+   "verdict": "disfavoured",
+   "amounts": [
+    0.26987027045351625
+   ],
+   "rms_so2": 0.049355128110934884,
+   "verdict_so2": "disfavoured",
+   "amounts_so2": [
+    1.076988471040031,
+    1.3962861806800235
+   ]
+  }
+ }
+}

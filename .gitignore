@@ -1,0 +1,14 @@
+*.npz
+*.npy
+*.pyc
+__pycache__/
+*.fits
+*.TAB
+*.IMG
+*.tar
+*.tar.gz
+*.zip
+done
+*.log
+!**/run_*.log
+sbi-logs/

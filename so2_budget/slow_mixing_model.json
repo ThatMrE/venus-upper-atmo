@@ -1,0 +1,135 @@
+{
+ "setup": "Post hoc 1D steady-state model: SO2 removed in the cloud droplets by O2 (SO2 + 1/2 O2 + H2O -> H2SO4), with O2 made\nphotochemically above the clouds and mixed down slowly. Not pre-registered: it illustrates the one mechanism the\nAmendment 10A budget left standing. Optimistic by construction: every O2 molecule ends up oxidizing SO2 (zero O2 flux at\nthe bottom), and the droplet reaction is given whatever rate constant best fits the data.\n\nUnknowns X (SO2 vmr), Y (O2 vmr) and their upward fluxes F = -K n dX/dz, 40 to 80 km.\n  dF_X/dz = -k c(z) n X Y          (droplet oxidation; c = cloud liquid shape, 1 at 48 to 70 km)\n  dF_Y/dz = P_O2(z) - 0.5 k c n X Y\nBCs: X(40) = 130 ppm; F_Y(40) = 0; F_X(80) = upward SO2 flux lost to cloud-top photochemistry (7e11, H2SO4 production);\nF_Y(80) = 0. P_O2: Gaussian at 72 km, sigma 6 km, column 5.8e12 cm-2 s-1 (Krasnopolsky 2012, total above 47 km).\nK: 1e4 below 47 km, K_cloud at 50 to 60 km, 4e4 above 64 km, smooth (log) transitions. K_cloud scanned 1e2 to 1e6.\nObservations (research_notes/so2_depletion.md): Vega 2 65 ppm at 52 km, Venera 14 10 ppm at 57 km, Venera 15 0.3 to 0.5 ppm\nat 62 km, cloud top 0.02 to 0.4 ppm near 70 km; O2 above the clouds under 3 ppm.\n",
+ "obs": [
+  [
+   52,
+   65
+  ],
+  [
+   57,
+   10
+  ],
+  [
+   62,
+   0.4
+  ],
+  [
+   70,
+   0.15
+  ]
+ ],
+ "results": {
+  "100.0": {
+   "converged": true,
+   "log10k": -4.888632750328029,
+   "misfit_dex": 4.593293522310769,
+   "so2_ppm": {
+    "52": 4.065448784326907,
+    "57": 0.00010547017017238991,
+    "62": 1e-09,
+    "70": 1e-09
+   },
+   "so2_flux_47km": 9399423416517.027,
+   "o2_ppm_70": 5964.034079047781,
+   "o2_ppm_55": 3017.8353863305506,
+   "o2_col_above65": 8.855996793319483e+21,
+   "o2_ok": false
+  },
+  "1000.0": {
+   "converged": true,
+   "log10k": -6.486844382503575,
+   "misfit_dex": 3.8141478586685293,
+   "so2_ppm": {
+    "52": 48.90739321181546,
+    "57": 9.435487944880446,
+    "62": 1e-09,
+    "70": 1e-09
+   },
+   "so2_flux_47km": 10284393587521.783,
+   "o2_ppm_70": 34547.376176130725,
+   "o2_ppm_55": 34168.063660142776,
+   "o2_col_above65": 5.131600686448794e+22,
+   "o2_ok": false
+  },
+  "3000.0": {
+   "converged": true,
+   "log10k": -4.034441853748634,
+   "misfit_dex": 0.7035753874908052,
+   "so2_ppm": {
+    "52": 71.02149310537585,
+    "57": 31.194183139098065,
+    "62": 8.22913241192579,
+    "70": 0.11950482079386325
+   },
+   "so2_flux_47km": 10852175767769.266,
+   "o2_ppm_70": 263.91991700432646,
+   "o2_ppm_55": 109.55992509277316,
+   "o2_col_above65": 3.8883694398043193e+20,
+   "o2_ok": false
+  },
+  "10000.0": {
+   "converged": true,
+   "log10k": -2.0835032460805776,
+   "misfit_dex": 0.8298468753574103,
+   "so2_ppm": {
+    "52": 87.10658008356262,
+    "57": 48.88896402068823,
+    "62": 12.738900482530779,
+    "70": 0.1292465570682008
+   },
+   "so2_flux_47km": 11177551268315.291,
+   "o2_ppm_70": 54.134120794078534,
+   "o2_ppm_55": 0.7129643491840288,
+   "o2_col_above65": 7.751536971206546e+19,
+   "o2_ok": false
+  },
+  "30000.0": {
+   "converged": true,
+   "log10k": 1.4638359515452226,
+   "misfit_dex": 1.2042028606535369,
+   "so2_ppm": {
+    "52": 101.97697268363135,
+    "57": 88.52879951360107,
+    "62": 64.2357307813119,
+    "70": 0.1490323354944342
+   },
+   "so2_flux_47km": 10541993734839.91,
+   "o2_ppm_70": 5.110977748009304,
+   "o2_ppm_55": 3.9872771015646616e-06,
+   "o2_col_above65": 1.5755831830181075e+19,
+   "o2_ok": false
+  },
+  "100000.0": {
+   "converged": true,
+   "log10k": 0.3131352011734393,
+   "misfit_dex": 1.6794530073054257,
+   "so2_ppm": {
+    "52": 107.07060145870345,
+    "57": 102.78895556148568,
+    "62": 93.35168988384,
+    "70": 20.97349836036256
+   },
+   "so2_flux_47km": 11098780402408.438,
+   "o2_ppm_70": 0.9585624412988176,
+   "o2_ppm_55": 5.243684246031018e-05,
+   "o2_col_above65": 1.0386381538764702e+19,
+   "o2_ok": false
+  },
+  "1000000.0": {
+   "converged": true,
+   "log10k": 0.39634233713424816,
+   "misfit_dex": 1.807533638450399,
+   "so2_ppm": {
+    "52": 111.7925849086705,
+    "57": 111.35374140187606,
+    "62": 109.79204215468809,
+    "70": 41.66014254230425
+   },
+   "so2_flux_47km": 11208346098048.572,
+   "o2_ppm_70": 0.22373830364058986,
+   "o2_ppm_55": 4.7651097932540354e-05,
+   "o2_col_above65": 7.590333955876852e+18,
+   "o2_ok": false
+  }
+ }
+}

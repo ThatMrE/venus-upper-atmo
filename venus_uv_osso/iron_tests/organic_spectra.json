@@ -1,0 +1,22 @@
+{
+ "fecl3": 0.0501465263016112,
+ "fecl3_so2": 0.030484360537271524,
+ "srfa": {
+  "layer": "upper",
+  "rms": 0.06313043456398962,
+  "verdict": "disfavoured",
+  "rms_so2": 0.045972715941939815,
+  "verdict_so2": "disfavoured",
+  "mac365_m2_per_g": 0.9352,
+  "column_g_m2": 0.25449101796407186
+ },
+ "tholin": {
+  "layer": "haze",
+  "rms": 0.06413141837215654,
+  "verdict": "disfavoured",
+  "rms_so2": 0.10419128229692888,
+  "verdict_so2": "disfavoured",
+  "mac365_m2_per_g": 2.5433656024938145,
+  "column_g_m2": 0.09357679437302951
+ }
+}
