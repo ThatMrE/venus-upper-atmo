@@ -828,3 +828,17 @@ Caveats:
 Net: removing NO helps only if the cloud layer is almost free of O2 (below about 1 to 20 ppb for mid-range H2S). In
 that case the formaldehyde route could supply enough carbon for the dyes, by a flux budget, if the carbon is kept as
 glycolic acid. The first number to measure is O2 at 60 to 70 km; the second is the cold-acid rate HCHO + CO.
+
+## Dye absorption strength and cold glycolic acid timing (2026-12-19, POST HOC estimates, not lab results)
+Script formaldehyde/glycolic_cold.py; output formaldehyde/out/dye_eps_glycolic_cold.json. Lab steps and registered
+predictions: venus_uv_osso/enal_tddft/LAB_PROTOCOL.md, "Update (2026-12-19)".
+- No measured absorption strength for protonated dienals or trienals was found. Two 1960s and 1970s theses that may
+  hold them could not be read (McMaster bot block; Caltech HTTP 503).
+- Anchored estimate: measured protonated crotonaldehyde 20,400 per M per cm, scaled by computed oscillator strengths:
+  n=2 about 34,500, n=3 about 48,600. Band-width conversion of the computed strengths: 39,000 to 74,000.
+- Carbon needed in the droplets: 0.14 to 0.22 M, 1,000 to 1,600 times the 0.14 mM inventory. The lab value can shift
+  the inventory gap by about 2 times at most; it cannot close it.
+- Glycolic acid colour timing (Arrhenius through "weeks at room temperature, hours at 100 C", Ea 24 to 72 kJ/mol), at lab
+  concentration: 45 days to 20 years at 250 K; 26 days to 3.7 years at 263 K; 13 days to 6 months at 280 K. Droplet
+  residence 30 days to 1 year. Route A may be too slow at cloud-top temperatures in the dark; a second-order step at
+  sub-mM would be slower still. Two loosely stated time points; treat as order of magnitude.

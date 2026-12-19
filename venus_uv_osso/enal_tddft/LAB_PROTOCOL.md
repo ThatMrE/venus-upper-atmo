@@ -86,3 +86,53 @@ the 458 nm band at 2 to 3% of the 365 nm band. Revised priorities: (1) measure m
 458 nm products (no source gives them); (2) identify which chain length makes the 365 nm band (Woodward assignment vs
 protonated trienal); (3) measure how the 458/365 ratio grows with time, acid strength and temperature, since Venus
 needs it under about 0.04; (4) steps 6 and 7 (SO2 and light) unchanged.
+
+## Update (2026-12-19): two experiments to run first, with registered predictions
+
+Estimates behind these predictions: formaldehyde/glycolic_cold.py, formaldehyde/out/dye_eps_glycolic_cold.json
+(post hoc estimates, not results).
+
+### Experiment 1: how strongly the dye absorbs
+Before measuring: the only measured anchor is protonated crotonaldehyde in H2SO4, 20,400 per M per cm at 256 nm.
+Scaled by the computed oscillator strengths (n=1 0.64, n=2 1.08, n=3 1.52), the protonated dienal (n=2) should give
+about 35,000 and the trienal (n=3) about 49,000; band-width conversion of the computed strengths gives 39,000 to
+74,000. At these values the droplets need 0.017 to 0.037 M of dye, or 0.14 to 0.22 M of carbon: 1,000 to 1,600
+times the 0.14 mM modelled inventory. So the measurement can move the inventory gap by a factor of about 2 at most.
+It matters more for the spectral fit (P1 to P7) and for the flux budget (Amendment 21).
+Procedure: steps 1 to 3 above, with trans,trans-2,4-hexadienal and 2,4,6-octatrienal in 75, 85 and 96 wt% H2SO4 at
+250, 270 and 300 K, 1e-5 to 1e-4 M, 10 mm path, three concentrations, spectra within 60 s of mixing (before aldol
+growth). Report peak position, peak strength and band width (cm-1).
+Registered predictions:
+- E1a: peak strength of the n=2 cation between 20,000 and 70,000 per M per cm.
+- E1b: peak strength of the n=3 cation between 30,000 and 100,000.
+- E1c: the ratio n=3 / n=2 between 1.1 and 1.8 (computed 1.41).
+Fails if outside. A value under 20,000 for the band at 365 nm raises the carbon need above 0.3 M and makes the dye
+reading harder; a value over 100,000 would need a structure other than these cations.
+
+### Experiment 2: glycolic acid in cold acid (route A)
+Question: does formaldehyde plus CO, through glycolic acid, ever give a sharp band near 365 nm, or only tar?
+Timing estimate: Spacek et al. report colour after weeks at room temperature and hours at 100 C (10 to 100 mM,
+85 wt%). An Arrhenius line through those points (activation energy 24 to 72 kJ/mol) gives 45 days to 20 years at
+250 K, 26 days to 3.7 years at 263 K, and 13 days to 6 months at 280 K. Upper-cloud droplets last about 30 days to
+1 year. So at cloud-top temperatures colour may form too slowly, and at the sub-millimolar levels expected on Venus a
+second-order step would be 10 to 1,000 times slower still.
+Procedure:
+1. 0.1, 1 and 10 mM glycolic acid (13C-2 labelled for one set) in 75, 85 and 96 wt% H2SO4, sealed under 100 ppm CO
+   in CO2, at 250, 270 and 300 K, dark and under a Venus-like UV-blue lamp. 120 days.
+2. Parallel run: 1 mM paraformaldehyde under 1 bar CO (the full route A).
+3. Spectra 200 to 800 nm, 10 mm and 50 mm paths, at 1, 3, 7, 14, 30, 60 and 120 days. Fluorescence with 365 and
+   440 nm excitation. 13C NMR at 30 and 120 days to see which carbon becomes the chromophore.
+4. Score each spectrum: (a) a resolved band peaking at 340 to 390 nm with half width under 80 nm; (b) the absorbance
+   ratio at 455 nm to 375 nm (Venus needs under 0.042); (c) the share of carbon converted (from NMR), and from it the
+   strength per carbon atom.
+Registered predictions:
+- E2a: at 300 K and 10 mM, colour appears within 60 days (from the timing estimate). Fails if no absorbance above
+  0.01 per cm at 375 nm by day 60.
+- E2b: at 250 K, colour formation is at least 10 times slower than at 300 K.
+- E2c (the main question): the products show a resolved 340 to 390 nm band with 455/375 under 0.042 at some time
+  point. My expectation is that this fails (the hot runs gave broad tar), but low conversion at low temperature has not
+  been looked at.
+- E2d: light speeds colour formation at 250 K by at least 3 times. If it does, the timing estimate above is not the
+  limit on Venus.
+Decision: route A stays a candidate only if E2c passes. If E2c fails and E2a passes, route A makes a tar that does
+not match Venus. If E2a fails too, route A is too slow at cloud temperatures, unless E2d passes.
