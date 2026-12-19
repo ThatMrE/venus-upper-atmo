@@ -900,3 +900,22 @@ Decision rules (on the combined fit at v_ven, after validation passes):
   dye carbon. An upper limit above 80 ppb does not constrain the dye route.
 
 Prediction: a non-detection with a 2-sigma limit between 0.3 and 3 ppm (the spectra total about 2.5 minutes).
+
+### Amendment 18B (2026-12-19): deviations for the delivered 21A-260 data (written before any Venus Tb is seen)
+- The NRAO delivery (request 341136917) holds four 21A-260 execution blocks as raw measurement sets: the processing
+  ran import and online flagging only (casa_commands.log), with no calibration. Bands: X+Ku (2021-08-17, 48 GB),
+  K (2021-08-22, 57 GB), Ka (2021-08-31, excluded by 16F) and Ku 12 to 18 GHz (2021-09-10, 14 GB).
+- Calibration (deviation from "VLA pipeline or archive calibrated products"): standard VLA continuum steps in CASA
+  6.7 without the pipeline package (so2_budget/13_vla_calibrate.py): channel average 16 and 10 s time average, flags
+  (autocorrelations, shadowing, 10 s quack, zeros, tfcrop on calibrators), gain curve and opacity (gencal), 3C286
+  Perley-Butler 2017 with the band model image, delay, bandpass and amplitude-phase gains, fluxscale to the phase
+  calibrator, linear interpolation to Venus.
+- Measurement as 16F (so2_budget/11_vla_disk_tb.py): Horizons angular diameter (VLA site), uniform limb-darkened
+  disk, baselines inside the first null, Stokes I from RR and LL, 10% channel edges dropped, CMB occultation added.
+- Retrieval as 16F/16F-1 (so2_budget/12_vla_so2_epoch.py, which reproduces the 16F validation on the published points:
+  best 90 to 145 ppm against 85 to 140). Per-window error floor 1% of Tb (window-to-window calibration). Flux scale
+  prior 3% for X and Ku, 5% for K, as registered.
+- Order: 2021-09-10 first (it fits on the disk). The 48 and 57 GB blocks do not fit in this session's disk; they stay
+  pending unless a smaller (Venus-only, averaged) product can be obtained.
+- Sanity check before any Venus Tb is used: the phase calibrator's transferred flux must have a smooth spectrum
+  (no spectral window more than 10% from a power-law fit). If it fails, the epoch is reported as not calibrated.
