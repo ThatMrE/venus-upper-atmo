@@ -126,7 +126,7 @@ I reran several claims on public data. The main files are `lnms_deconvolution/NO
   3. Post hoc check: I dropped the groups with an average below zero. 2006 and 2007 still disagree far beyond the noise. Even the CO band pair, which should not change, moves by up to 0.3 between 2006 and 2007. For water, a shift of 0.2 would mean a factor of 13.
 
   So calibration errors and changing observing conditions swamp the band pairs. A usable result needs those errors removed and a full fit of each spectrum, as in published VIRTIS-H work [34].
-- **Amendment 18A (waiting).** VLA archive data from 2011 on are registered. The archive needs a login, so the download request is still waiting on me. No result yet.
+- **Amendments 18A to 18C (stopped, not measured).** NRAO delivered one VLA epoch (2021-09-10) as raw data. The archive marks all four 2021 Venus blocks "Do Not Calibrate", so no calibrated copy exists. I calibrated the epoch by hand. Its calibrator source failed the registered smoothness check (four windows more than 10% off; three still fail with the satellite TV band removed, post hoc). The epoch counts as not calibrated. I stopped here: deep SO2 after 2019 is not measured from public VLA data.
 
 ### 4.4 Chemistry that might be new
 
@@ -170,7 +170,7 @@ I think data from telescopes and orbiters have reached their limit for this ques
 
 1. Watch the phosphine and SO2 lines at the same time with JCMT and ALMA. Use pipelines that hide the answer until the end, and compare with sky positions where no line is expected.
 2. Measure SO2 and water below the clouds with detailed infrared spectra from iSHELL and similar instruments. This needs a model of carbon dioxide absorption that recovers a known SO2 value. My three attempts did not (Section 4.3).
-3. Use VLA radio brightness at several frequencies from 2011 on to track deep SO2 over time.
+3. Use VLA radio brightness at several frequencies to track deep SO2 over time. Public 2021 VLA data are not calibrated by NRAO and my hand calibration failed its check, so this needs a team with VLA calibration experience or new observations.
 
 ### 5.3 Lab work in concentrated sulfuric acid
 
@@ -185,7 +185,7 @@ I think data from telescopes and orbiters have reached their limit for this ques
 ### 5.4 This project's queue
 
 1. Amendment 18: VIRTIS-H 2011 band pairs. Closed, because the first check did not pass (Section 4.3). A new attempt needs a full fit of each spectrum.
-2. Amendment 18A: VLA data from 2011 on, after the archive delivers them.
+2. VLA deep SO2: stopped (Amendments 18B and 18C failed the calibration check). Reopen only with a calibrated product.
 3. iSHELL: closed. The scattering code exists, but no model passed its check on 3 January 2019 (Section 4.3). A new attempt needs a carbon dioxide model that is checked on a different night first.
 4. The lab plan for the dye bands (`venus_uv_osso/enal_tddft/LAB_PROTOCOL.md`).
 

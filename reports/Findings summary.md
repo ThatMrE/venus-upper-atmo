@@ -132,6 +132,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
 | SO2 stored as elemental sulfur | Open; rate not measured |
 | Water below the clouds from the 22 GHz line | Cannot work |
 | SO2 below the clouds from iSHELL or VIRTIS-H | Not measured; checks failed |
+| SO2 below the clouds from 2021 Very Large Array data | Not measured. NRAO does not calibrate these blocks, and my own calibration failed its check. Stopped. |
 | Phosphine as the source of the phosphorus ion | Ruled out by the amount needed |
 | Phosphorus in cloud particles as the source | Open, post hoc lead |
 | Iron oxide at mass 72 | Follows an inlet effect |
@@ -144,7 +145,7 @@ The mass-31 channel holds a real phosphorus ion that rises and falls with the ai
    Also run glycolic acid with formaldehyde in cold acid for weeks, to see whether this route ever gives a sharp 365 nm band instead of tar. An oxygen measurement at 60 to 70 km would decide the carbon supply. It needs a probe: a ground search of archive spectra cannot reach the levels that matter (Amendment 22).
 2. **Run the frozen JCMT phosphine test** on each new campaign, and extend it to the broad edges of the line.
 3. **Measure how fast carbon monoxide turns SO2 into elemental sulfur in strong acid** at 330 to 370 K. A probe that can tell elemental sulfur from sulfate in falling particles would test the storage idea directly.
-4. **SO2 below the clouds after 2010, by radio.** Send the archive request and run the registered Very Large Array test. The infrared routes would each need a new model that first recovers a known value.
+4. **SO2 below the clouds after 2010, by radio.** Stopped. The 2021 Very Large Array data arrive uncalibrated, and my calibration failed its check. This needs radio astronomers who calibrate the VLA, or new observations. The infrared routes would each need a new model that first recovers a known value.
 5. **One lab ratio for pure SO2** (ions at mass 48 per SO2 ion, at three electron energies) on a copy of the probe's ion source. It decides the mass-47 lead.
 6. **Lab scans of phosphorus compounds** on a hot-filament instrument, or the probe's filament settings from the NASA Ames final report.
 7. **A droplet test** on a copy of the 1978 inlet, recording masses 31 to 34 and 72 to 78.
