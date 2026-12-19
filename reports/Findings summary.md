@@ -8,6 +8,20 @@ None of the claimed signs of life in or above Venus's clouds holds up when you r
 
 Labels used below: **registered** means the test and its decision rule were committed to the repository before I looked at the data. **Post hoc** means the analysis came after seeing the data; treat those results as leads, not tests.
 
+## Chemistry that might be new
+
+The reruns turned up five patterns worth a closer look. None is a detection and none needs biology. Each has a cheap lab test. Full write-up with figures: preprint Section 5.
+
+| Lead | Status | What the data show | Cheapest test |
+|---|---|---|---|
+| Phosphorus ion in the 1978 mass spectra (section 4) | Post hoc | Follows the incoming air. In the cloud it behaves like free phosphorus atoms, not phosphine. Fits phosphorus in cloud particles broken up on the hot filament | Lab scans of phosphorus compounds on a hot-filament ion source |
+| Mass-47 ion below the clouds | Post hoc | An excess that follows water and hydrogen sulfide. If it is sulfur organics, about two thirds methanethiol and one third ethanethiol. A mix with none also fits | One lab ratio: mass-48 ions per SO2 ion for pure SO2 (the methanethiol reading needs under 0.62) |
+| Material made in the hot inlet (section 5) | Registered: not benzene. Reading post hoc | Mass 78 appears only once the inlet passes about 253 °C and matches benzene in 2 of 5 checks. The "FeO" signal follows it | Heat acid droplets with candidate organics in a copy of the inlet |
+| Acid-made organic dyes as the UV absorber (section 2) | Registered: fits, not preferred | Lab band positions fit as well as iron chloride plus SO2, as a young mixture | Lab band strengths in 75 to 96% acid at cloud temperatures |
+| Elemental sulfur as a water-free SO2 store (section 3) | Registered: open | Every other named solid fails the four criteria | A lab rate for carbon monoxide turning SO2 into sulfur in acid |
+
+Rerun check (December 2026): every failed, negative or untestable registered test was rerun with unchanged code and reproduced (`research_notes/failed_tests_rerun.md`).
+
 ## 1. The claimed biosignatures do not survive
 
 | Claim | Data | Result |
@@ -117,13 +131,16 @@ The 30.973 amu channel holds a real phosphorus ion that follows the incoming gas
 | Phosphine as the P+ carrier | Excluded by quantity |
 | Aerosol phosphorus as the P+ carrier | Open, post hoc lead |
 | FeO at mass 72 | Follows an inlet artifact |
+| Sulfur organics (methanethiol) at mass 47 below the clouds | Open, post hoc lead; hinges on one lab ratio |
+| Mass-78 material made from cloud material in the hot inlet | Open, post hoc reading of a registered test |
 
 ## 8. Next steps, cheapest first
 
 1. **Lab UV spectra** of aldehyde products in 75 to 96% sulfuric acid at 250 to 300 K, with band strengths. This decides the absorber.
 2. **Run the frozen JCMT phosphine test** on each new campaign, and extend it to the broad line wings.
-3. **Find a water-free SO2 storage chemistry** and look for its solid in mode 3 particles. A measurement that tells sulfite or sulfone from sulfate in falling particles would test the storage idea directly.
+3. **Measure how fast carbon monoxide turns SO2 into elemental sulfur in strong acid** at 330 to 370 K. Elemental sulfur is the only water-free store left (16D). A probe that can tell elemental sulfur from sulfate in falling particles would test the storage idea directly.
 4. **Below-cloud SO2 from 2011 on, by radio.** Submit the NRAO request and run the VLA series (18A). The infrared routes failed validation: iSHELL needs a CO2 far-wing model that recovers a known SO2 value, and VIRTIS-H needs offset removal and a full retrieval per spectrum. These unlock tests 15B and 15C.
-5. **Lab scans of phosphorus compounds** on a hot-filament ion source, or the probe's filament settings from the NASA Ames final report.
-6. **A droplet-release test** on a copy of the 1978 inlet (masses 31 to 34 and 72 to 78).
-7. **Mission level:** a mass spectrometer with resolving power above 3,500, an in situ ammonia and water sensor in the middle cloud, and a long-lived balloon near 52 to 55 km.
+5. **One lab ratio for pure SO2** (mass-48 ions per SO2 ion at 70, 30 and 22 eV) on a copy of the ion source. It decides the mass-47 lead.
+6. **Lab scans of phosphorus compounds** on a hot-filament ion source, or the probe's filament settings from the NASA Ames final report.
+7. **A droplet-release test** on a copy of the 1978 inlet (masses 31 to 34 and 72 to 78).
+8. **Mission level:** a mass spectrometer with resolving power above 3,500, an in situ ammonia and water sensor in the middle cloud, and a long-lived balloon near 52 to 55 km.
