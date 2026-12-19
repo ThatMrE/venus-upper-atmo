@@ -919,3 +919,18 @@ Prediction: a non-detection with a 2-sigma limit between 0.3 and 3 ppm (the spec
   pending unless a smaller (Venus-only, averaged) product can be obtained.
 - Sanity check before any Venus Tb is used: the phase calibrator's transferred flux must have a smooth spectrum
   (no spectral window more than 10% from a power-law fit). If it fails, the epoch is reported as not calibrated.
+
+### Amendment 18C (2026-12-19, POST HOC): 2021-09-10 rerun without the satellite TV downlink windows
+
+Written after the 18B sanity check failed on this epoch (four windows more than 10% off: spw 40, 44, 34, 10).
+This is post hoc: the cause was guessed after seeing which windows failed. Any result from it is labelled post hoc
+and cannot stand alone as evidence; it needs another epoch analysed under 18B to count.
+- Exclusion, fixed by frequency alone: drop every Ku window whose 128 MHz band overlaps the 12.2 to 12.7 GHz
+  direct-broadcast satellite downlink, a documented VLA Ku band interference source. That is spw 39, 40, 41, 42, 43.
+  Spw 38 (12.01 to 12.14 GHz) and spw 44 (12.78 to 12.91 GHz) do not overlap and stay in. No other window is dropped,
+  and spw 10 and 34 are not dropped, though they failed.
+- Same calibration tables as 18B; the exclusion applies to the phase calibrator check and to the Venus windows alike.
+- Sanity check rerun on the remaining windows: refit the power law; no window more than 10% off. If any window still
+  fails, the epoch stays not calibrated, and no further window is dropped for this epoch.
+- If it passes: Venus Tb (11_vla_disk_tb.py) and SO2 retrieval (12_vla_so2_epoch.py, 1% floor, 3% flux prior) on the
+  remaining windows only, reported as post hoc.
