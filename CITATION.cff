@@ -3,7 +3,10 @@ message: "If you use this code, these results or the registered test rules, plea
 title: "Venus cloud evidence: reanalyses of public data on claimed signs of life in the Venus clouds"
 type: software
 authors:
-  - name: "{Author name}"
+  - family-names: "Roth"
+    given-names: "Elliot"
+    affiliation: "Independent researcher; Biopunk Lab; Haus Fund"
+    email: "elliot@haus.fund"
 repository-code: "https://github.com/ThatMrE/venus-upper-atmo"
 url: "https://venus-cloud-evidence.netlify.app"
 abstract: >-

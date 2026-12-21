@@ -5,14 +5,13 @@ arXiv is public and permanent, so the author submits it, from the author's own a
 
 ## Steps
 
-1. **Put in the author line and build the PDF again.** The committed PDF still shows the placeholders.
+1. **Author line: done.** The preprint, `CITATION.cff` and the committed PDF carry it. After any edit to the
+   preprint, build the PDF again:
 
    ```
    python3 -m pip install -r requirements.txt playwright   # pandoc must be installed too
-   python3 -I reports/arxiv/build_pdf.py --author "Your Name" --affiliation "Independent researcher" --email "you@example.org"
+   python3 -I reports/arxiv/build_pdf.py
    ```
-
-   To make everything match, also replace `{Author name}` in `CITATION.cff` and in the preprint Markdown.
 2. **Read the PDF once, start to end.** Check the author line, the figures and the tables.
 3. **Log in at https://arxiv.org/submit.** A first post to astro-ph usually needs an endorsement from an arXiv
    author in that field. arXiv tells you when you submit. It also gives you a code to send to an endorser.
@@ -25,7 +24,7 @@ arXiv is public and permanent, so the author submits it, from the author's own a
 
 **Title:** Venus's clouds show anomalies, not life: a reanalysis of public data
 
-**Authors:** {Author name} ({affiliation})
+**Authors:** Elliot Roth (Independent researcher; Biopunk Lab; General Partner, Haus Fund)
 
 **Primary category:** astro-ph.EP (Earth and Planetary Astrophysics)
 
@@ -51,4 +50,4 @@ Three reports raised the idea of life in Venus's clouds: phosphine gas seen by r
 |---|---|
 | `build_pdf.py` | Makes the PDF from the Markdown preprint (pandoc, then Chromium) |
 | `paper.css` | Print layout: US Letter, serif text, numbered pages |
-| `venus_clouds_preprint.pdf` | Current build, with the author placeholders |
+| `venus_clouds_preprint.pdf` | Current build |

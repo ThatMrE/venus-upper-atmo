@@ -1,6 +1,6 @@
 # Venus cloud reanalysis: summary of findings
 
-{Author name}. December 2026. Not peer reviewed. Full detail: `reports/Venus clouds preprint.md`, `lnms_deconvolution/NOTES.md`, and the registered test rules in `organics_lines/PREREGISTRATION.md`. Numbers in brackets such as (Amendment 15) point to those files.
+Elliot Roth. December 2026. Not peer reviewed. Full detail: `reports/Venus clouds preprint.md`, `lnms_deconvolution/NOTES.md`, and the registered test rules in `organics_lines/PREREGISTRATION.md`. Numbers in brackets such as (Amendment 15) point to those files.
 
 ## Summary in plain language
 

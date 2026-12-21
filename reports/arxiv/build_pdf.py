@@ -1,7 +1,7 @@
 """Build the arXiv PDF of the preprint from reports/Venus clouds preprint.md.
 
 Usage: python3 -I reports/arxiv/build_pdf.py --author "Name" --affiliation "Affiliation" --email "contact" [--out PATH]
-Leave out an argument to keep its placeholder. Needs pandoc and Playwright with Chromium.
+The author line is filled in the Markdown; the arguments only apply while it still holds the placeholder. Needs pandoc and Playwright with Chromium.
 Steps: fill the author line, pandoc Markdown to a self-contained HTML file (figures embedded), Chromium prints it
 to a Letter-size PDF with page numbers. arXiv accepts PDF files that were not made from TeX.
 """
@@ -20,9 +20,10 @@ ap.add_argument('--out', default=os.path.join(HERE, 'venus_clouds_preprint.pdf')
 a = ap.parse_args()
 
 text = open(SRC, encoding='utf-8').read()
-if PLACEHOLDER not in text:
-    sys.exit('author placeholder line not found in the preprint; update PLACEHOLDER in this script')
-text = text.replace(PLACEHOLDER, f'{a.author}, {a.affiliation}, {a.email}')
+if PLACEHOLDER in text:
+    text = text.replace(PLACEHOLDER, f'{a.author}, {a.affiliation}, {a.email}')
+elif any(v != ap.get_default(k) for k, v in vars(a).items() if k != 'out'):
+    sys.exit('the preprint already has its author line; edit it in the Markdown instead of passing --author etc.')
 
 with tempfile.TemporaryDirectory() as tmp:
     md = os.path.join(tmp, 'paper.md')

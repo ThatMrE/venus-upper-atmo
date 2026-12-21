@@ -1,6 +1,6 @@
 # Venus's clouds show anomalies, not life: a reanalysis of public data
 
-{Author name}, {affiliation or "Independent researcher"}, {contact email}
+Elliot Roth (Independent researcher; Biopunk Lab; General Partner, Haus Fund). Contact: elliot@haus.fund
 
 Version 1, December 2026. Not peer reviewed.
 
