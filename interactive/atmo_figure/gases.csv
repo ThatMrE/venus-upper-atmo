@@ -1,0 +1,28 @@
+layer,gas,low_ppm,high_ppm,kind,note
+haze-up,SO₂,0.02,1.0,m,"varies with time, from tens of ppb to about 1 ppm"
+haze-up,H₂O,1.0,3.0,m,about 1 to 3 ppm
+haze-up,CO,30.0,60.0,m,"about 30 to 60 ppm, rising with height"
+haze-up,HCl,0.1,0.4,m,about 0.1 to 0.4 ppm
+haze-up,PH₃,0.001,0.02,c,"claimed 1 to 20 ppb (ALMA, JCMT)"
+haze-up,Benzene,0.0005,0.003,u,telescope limit about 1.5 to 3 ppb (60 to 80 km); the 1978 mass-78 signal was an inlet artifact
+cloud-up,SO₂,1.0,50.0,m,falls from tens of ppm to under 1 ppm through the cloud
+cloud-up,H₂O,1.0,20.0,m,1 to 20 ppm at 60 to 65 km
+cloud-up,CO,30.0,45.0,m,about 30 to 45 ppm
+cloud-up,O₂,0.001,0.3,u,"never measured, limit 300 ppb"
+cloud-up,Benzene,0.0005,0.003,u,limit about 1.5 to 3 ppb; no benzene gas in the 1978 data
+cloud-mid,SO₂,16.0,96.0,m,radio occultation at 51 to 54 km: median 30 to 49 ppm (weak constraint)
+cloud-mid,H₂S,3.0,14.0,c,extra ~8 ppm in my 1978 refit at 51.3 km
+cloud-mid,PH₃,0.1,10.0,c,"1978 mass 34 read as phosphine, 1% to 85% of that signal"
+cloud-mid,NH₃,0.1,10.0,c,"tentative, unpublished"
+cloud-low,SO₂,100.0,150.0,m,"about 130 ppm, the value just below the clouds"
+cloud-low,H₂O,20.0,40.0,m,about 30 ppm below the clouds
+cloud-low,H₂S,0.1,5.0,u,remote limits near 5 ppm
+cloud-low,CO,20.0,60.0,u,"about 20 to 30 ppm below, limit near 60"
+haze-low,SO₂,130.0,180.0,m,"160 ppm (IRTF, 2019), 130 to 180 ppm"
+haze-low,H₂SO₄,4.0,40.0,m,vapor peak about 23 ppm at low latitudes (my radio occultation)
+haze-low,H₂O,25.0,35.0,m,about 30 ppm
+haze-low,CO,20.0,30.0,m,27.7 ppm on the 2019 night
+haze-low,OCS,1.0,5.0,m,"a few ppm near 33 km, more lower down"
+surface,SO₂,100.0,180.0,m,about 130 to 180 ppm
+surface,OCS,1.0,20.0,m,rises toward the surface
+surface,H₂O,25.0,35.0,m,about 30 ppm
