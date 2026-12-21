@@ -33,7 +33,7 @@ arXiv is public and permanent, so the author submits it, from the author's own a
 
 **License:** CC BY 4.0 (matches `LICENSE-CONTENT.md`)
 
-**Comments:** 78 pages, 30 figures. Not peer reviewed. Code, data identifiers and test registrations: https://github.com/ThatMrE/venus-upper-atmo. Interactive walkthrough: https://venus-cloud-evidence.netlify.app
+**Comments:** 79 pages, 31 figures. Not peer reviewed. Code, data identifiers and test registrations: https://github.com/ThatMrE/venus-upper-atmo. Interactive walkthrough: https://venus-cloud-evidence.netlify.app
 
 **Abstract.** Copy it as it is from the preprint. It has 1474 characters, and arXiv allows 1,920.
 

@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from pypubfigs import theme_simple
 
+# --print: preprint version. No headline or credit line (the caption carries them), key moved up.
+PRINT = "--print" in sys.argv
 LEDGER, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -49,9 +51,9 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesi
 
 MM = 1 / 25.4
 # Web figure: drawn for about 1,100 CSS pixels wide on the walkthrough page.
-fig = plt.figure(figsize=(11.5, 6.6), facecolor="white")
+fig = plt.figure(figsize=(11.5, 6.1 if PRINT else 6.6), facecolor="white")
 gs = fig.add_gridspec(1, 5, width_ratios=[1.15, 0.9, 1, 1, 1.5], wspace=0.10,
-                      left=0.05, right=0.985, top=0.85, bottom=0.13)
+                      left=0.05, right=0.985, top=0.88 if PRINT else 0.85, bottom=0.09 if PRINT else 0.13)
 axs = [fig.add_subplot(gs[0, i]) for i in range(5)]
 ZMAX = 90
 
@@ -190,9 +192,10 @@ for a in axs[1:]:
     a.set_yticks(range(0, 91, 10))
 
 # ---- shared key and headline ----
-fig.text(0.05, 0.975, "Down through the clouds of Venus: the measured gases change with height, and every life-linked claim is unconfirmed",
+if not PRINT:
+    fig.text(0.05, 0.975, "Down through the clouds of Venus: the measured gases change with height, and every life-linked claim is unconfirmed",
          fontsize=10.5, weight="bold", color=INK, va="top")
-kx, ky = 0.05, 0.925
+kx, ky = 0.05, (0.965 if PRINT else 0.925)
 def key(x, kind, color, label):
     kax = fig.add_axes([x, ky - 0.012, 0.022, 0.022]); kax.set_xlim(1e-3, 1); kax.set_xscale("log"); kax.set_ylim(0, 1); kax.axis("off")
     draw_bar(kax, 0.05 if kind != "u" else 1e-3, 0.9, 0.1, 0.9, kind, color)
@@ -200,9 +203,14 @@ def key(x, kind, color, label):
 key(kx, "m", INK, "measured range")
 key(kx + 0.13, "u", INK, "upper limit only: anywhere up to the solid edge")
 key(kx + 0.42, "c", CLAIM, "claimed or fitted, not confirmed")
-fig.text(0.05, 0.012, "Particles in a are schematic, not to scale. Bars span each layer's height; values are layer ranges, not profiles. "
+if not PRINT:
+    fig.text(0.05, 0.012, "Particles in a are schematic, not to scale. Bars span each layer's height; values are layer ranges, not profiles. "
          "Figure: matplotlib + pypubfigs (Steenwyk & Rokas 2021), Iris workflow.", fontsize=6.6, color=MUTED, ha="left")
 
+if PRINT:
+    fig.savefig(OUT / "atmo_breakdown_print.pdf")
+    fig.savefig(OUT / "atmo_breakdown_print.png", dpi=200)
+    print("wrote print version"); sys.exit(0)
 for ext in ("svg", "pdf"):
     fig.savefig(OUT / f"atmo_breakdown.{ext}")
 fig.savefig(OUT / "atmo_breakdown.png", dpi=200)

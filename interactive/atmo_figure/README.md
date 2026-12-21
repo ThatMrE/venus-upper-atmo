@@ -21,6 +21,14 @@ python3 -I interactive/atmo_figure/figure.py interactive/atmo_figure interactive
 cp interactive/atmo_figure/out/atmo_breakdown.webp interactive/
 ```
 
+The preprint uses a print version (no headline or footer, since the caption carries
+them). It is Figure 1 of `reports/Venus clouds preprint.md`:
+
+```sh
+python3 -I interactive/atmo_figure/figure.py interactive/atmo_figure interactive/atmo_figure/out --print
+cp interactive/atmo_figure/out/atmo_breakdown_print.png reports/fig01_column.png
+```
+
 Check that the ledgers still match the page after any edit to `template.html`:
 
 ```sh
