@@ -1,0 +1,7 @@
+id,name,top,bot,color_var,drop_modes_um
+haze-up,Upper haze,90.0,70.0,--l1,0.15:40
+cloud-up,Upper cloud,70.0,57.0,--l2,0.2:26;1:10
+cloud-mid,Middle cloud,57.0,50.5,--l3,0.2:18;1:10;4:4
+cloud-low,Lower cloud,50.5,47.5,--l4,1:8;4:9
+haze-low,Lower haze,47.5,31.0,--l5,0.3:14
+surface,Below to the surface,31.0,0.0,--l6,

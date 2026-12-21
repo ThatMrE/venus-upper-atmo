@@ -230,8 +230,9 @@ Helpers: `extract_lib.py` (spectrum extraction and baseline recipes), `inject_li
 **Scripts, in run order.**
 1. `python3 -I interactive/build_evidence.py <path to gas_samples.csv> interactive/evidence.json` (run from the repository root)
 2. `interactive/deploy/prepare_site.sh <empty output dir>`
+3. Column figure (optional, after any edit to the layer data in `template.html`): see `interactive/atmo_figure/README.md`. It extracts the layer ledgers from the page and redraws `atmo_breakdown.webp`. It needs matplotlib, pypubfigs and Pillow.
 
-**Outputs.** Committed: `evidence.json`, `index.html`, `template.html`, `dyes.webp`, and the deploy files in `interactive/deploy/`.
+**Outputs.** Committed: `evidence.json`, `index.html`, `template.html`, `dyes.webp`, `atmo_breakdown.webp`, the figure ledgers and SVG and PDF in `interactive/atmo_figure/`, and the deploy files in `interactive/deploy/`.
 
 **Registration.** Not applicable.
 

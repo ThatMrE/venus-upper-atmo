@@ -122,7 +122,8 @@ html{scroll-padding-top:calc(var(--navh,64px) + 8px)}
 @media(min-width:760px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mcard{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}.mcard h4{font:600 18px/1.2 Spectral,Georgia,serif;margin:6px 0 6px}
 .mcard p{margin:0 0 8px}.mcard .when{font-size:14px;color:var(--muted)}
-.dyefig{grid-column:1/-1;margin:8px 0 0}.dyefig img{display:block;width:100%;min-width:900px;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
+.dyefig{grid-column:1/-1;margin:8px 0 0}
+.atmofig{margin:4px 0 28px}.atmofig figcaption{max-width:760px;margin-top:8px}.dyefig img{display:block;width:100%;min-width:900px;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
 </style>
 </head>
 <body>
@@ -468,6 +469,8 @@ function descent(){
    <h2>Down through the clouds, layer by layer</h2>
    <p>Scroll to descend from the haze at 90 km to the surface. The gauge tracks your height, pressure and temperature. The lens zooms in as you move through each layer: first the layer, then a droplet, then what is inside it. Every layer is about 96.5% CO₂ and 3.5% N₂. The cards list the rest.</p>
    <p class="cap">Bars sit on a log scale from 1 ppb to 1000 ppm. Solid: measured. Hollow: upper limit only, so anywhere along the bar or lower. Striped: claimed or fitted, not confirmed. Conditions at 59.9, 55.4, 51.3 and 48.4 km are the 1978 Pioneer Venus probe values; the others are rounded reference values.</p></div>
+   <figure class="dyefig atmofig"><div class="scroll" tabindex="0" aria-label="Column figure, scroll sideways on small screens"><a href="atmo_breakdown.webp"><img src="atmo_breakdown.webp" width="2300" height="1320" loading="lazy" decoding="async" alt="Five panels share one height axis from the surface to 90 km. a: the six layers, upper haze 90 to 70 km, upper cloud 70 to 57, middle cloud 57 to 50.5, lower cloud 50.5 to 47.5, lower haze 47.5 to 31, and gas only below 31 km, with schematic droplet sizes and ticks at the four 1978 probe readings. b: temperature rises from about minus 100 degrees C at 90 km to 22 degrees C and 0.47 bar at 55.4 km and 465 degrees C and 92 bar at the surface. c: measured SO2 falls from 100 to 180 ppm below the clouds to under 1 ppm above them. d: measured water vapour is about 30 ppm below the clouds and 1 to 20 ppm above them, with no value listed for the middle cloud. e: claims and limits. Phosphine at 1 to 20 ppb above the clouds is claimed but not detected in the public data; phosphine, ammonia and hydrogen sulfide in the middle cloud come from the 1978 probe and are unconfirmed; benzene is limited to 3 ppb, oxygen to 0.3 ppm and hydrogen sulfide in the lower cloud to 5 ppm."></a></div>
+   <figcaption class="cap">The whole column in one view, drawn from the same numbers as the cards below. Each bar spans a layer's height, so it shows a layer range, not a measured profile. Droplet sizes in panel a are schematic. Made with the <a href="https://github.com/JLSteenwyk/iris">Iris</a> figure workflow and pypubfigs (Steenwyk and Rokas 2021); source and an editable SVG are in <a href="https://github.com/ThatMrE/venus-upper-atmo/tree/main/interactive/atmo_figure">interactive/atmo_figure</a>.</figcaption></figure>
    <div class="dgrid"><div class="dpanel" aria-hidden="true">
     <svg id="d-col" class="dcol"></svg>
     <div class="dside"><div class="read"><div><small>Height</small><span class="k" id="r-alt">90 km</span></div><div><small>Pressure</small><b id="r-p"></b></div><div><small>Temperature</small><b id="r-t"></b></div><div><small>Layer</small><b id="r-l"></b></div></div>
