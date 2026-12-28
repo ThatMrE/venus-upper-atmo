@@ -12,3 +12,6 @@ done
 *.log
 !**/run_*.log
 sbi-logs/
+
+.claude/skills/harness/
+.claude/skills/other-models/
