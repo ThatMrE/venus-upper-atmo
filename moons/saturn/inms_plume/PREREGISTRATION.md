@@ -154,3 +154,56 @@ validated and S5b is not interpreted.
 standard scenario, "the reanalysed ratios favour the methanogen model, as the paper found"; if it is below 0.5,
 "the reanalysed ratios no longer favour methanogens". In both cases the note states that this is a model
 comparison under the authors' assumptions, not a detection of life.
+
+### Amendment 7 (2027-01-02): S6, per-flyby Bayesian posteriors and the E14 propene hint. Written before any S6 fit was run.
+
+**Why.** S3 found propene (C3H6) "needed" on E14 only (delta BIC 16.0, 4.2 sigma). The same fits give delta BIC
+9.7 (E17), 13.4 (E18) and 11.1 (E21 closed source) with mixing ratios of 5.7e-5 to 3.5e-4, just under the rules.
+But the base fits are poor (chi-square 636 to 2,074 for 57 masses), so the per-mass errors used by delta BIC are
+too small, and a misfit from imperfect cracking patterns could look like an extra species. S6 asks whether propene,
+or any other S3 species, survives a posterior that includes a model-error term and is calibrated against simulated
+spectra made with deliberately wrong patterns.
+What I had seen before writing this: every number in `results/*_csn.json` (including the delta BIC values above) and
+a timing run of the sampler on made-up data. No S6 fit, simulation or injection has been run.
+
+**Data.** The window-minus-background spectra and per-mass errors of Section 3 (with Amendments 1 to 5), built by
+the same code as `01_fit.py`, for E14, E17, E18, E21 (closed source) and Titan T5. The script first checks that it
+reproduces `chi2_base` in `results/*_csn.json` to 0.1%; if not, S6 stops.
+
+**Model.** y(m) = sum over species j of A_j P_j(m), with the Section 3 patterns P_j. Likelihood: Gaussian,
+variance sigma_stat(m)^2 + (f mu(m))^2, where mu is the model and f is a free fractional model error (pattern and
+calibration mismatch). Parameters: log10 A_ref (uniform over the NNLS value +/- 1 dex; ref = H2O, or N2 for Titan),
+mixing ratios r_j = (A_j / s_j) / (A_ref / s_ref), each uniform on [0, R_j], and log10 f uniform on [-3, 0].
+R_j: H2 0.2; CO2, CO 0.05; CH4, NH3, N2 0.02; HCN, C2H2, C2H4, C2H6 0.01. Titan: CH4 0.1, H2 0.05, Ar and the
+hydrocarbons and HCN 0.01. Extra species (CH3OH, H2CO, C3H6, H2S, O2, PH3, CH3SH, DMS, CH3COOH): 0.01 (primary);
+0.001 (sensitivity run only, since the Bayes factor depends on this width).
+**Evidence.** Nested sampling (dynesty 3.2.0, static, 400 live points, dlogz 0.1, seed 20270102 plus run index)
+for the base model and for base plus each extra species, one at a time. Bayes factor BF = Z(base + X) / Z(base).
+P(present) is reported for prior odds 1 (one species alone) and 1/9 (look-elsewhere over nine species).
+
+**Null simulations (false-alarm rate).** For each Enceladus flyby, 40 simulated spectra: truth = the base-model
+posterior median of that flyby; every base pattern entry multiplied by exp(N(0, 0.2^2)) and renormalised (a new
+draw per simulation), plus Gaussian noise sigma_stat; no extra species. Each is fitted with the nominal patterns,
+base and base + C3H6. False-alarm probability at the observed BF = (1 + number of nulls with BF >= observed) / 41.
+If the real-data f exceeds twice the median f of the nulls, the nulls are rerun once with 0.2 replaced by
+0.2 x (real f / null median f), and both sets are reported. Any other extra species with BF > 20 on real data
+gets 40 nulls of its own on that flyby.
+
+**Injection.** For each Enceladus flyby, 20 further simulations as above, plus C3H6 at the E14 posterior median
+mixing ratio (base + C3H6 model), with its pattern perturbed the same way. Recovered if BF > 20.
+
+**Controls (must pass before the verdict is read).**
+- C1 Titan: posterior median CH4/N2 in 1 to 4% and H2/N2 in 0.1 to 1% (the S0 rule).
+- C2 Coverage: across all null simulations, the base-model 68% interval for CH4/H2O contains the truth in at
+  least 60% of cases. If not, the posteriors are overconfident and the verdict is reported as not calibrated.
+- C3 Sensitivity: a flyby where injected propene is recovered in fewer than 10 of 20 simulations is "blind at the
+  E14 level"; its non-detection is not evidence against propene.
+
+**Verdict rules for propene.**
+- Per flyby: "supported" if BF > 20 and false-alarm probability < 0.05.
+- Joint: sum of ln BF over the four Enceladus spectra, compared with the 40 sums of the null simulations (null i
+  of each flyby summed). "Jointly supported" if the observed sum exceeds all 40 (p < 0.025).
+- Wording fixed in advance: supported on any flyby and jointly: "propene is supported in the INMS plume spectra";
+  jointly only: "a weak shared propene-like signal, not detected on any single flyby"; neither: "the E14 propene
+  hint does not survive a posterior with a pattern-error term". Even if supported, the note says INMS at unit mass
+  resolution cannot tell propene from other C3 species with the same main fragments (masses 39 to 42).
