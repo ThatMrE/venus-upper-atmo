@@ -1,0 +1,37 @@
+{
+ "Europa": {
+  "ang_diam_arcsec": 0.976209,
+  "r_h_au": 4.952729221535,
+  "delta_au": 4.41402649321262,
+  "delta_rate_kms": 10.8108418,
+  "phase": 10.2874
+ },
+ "Enceladus": {
+  "ang_diam_arcsec": 0.07235,
+  "r_h_au": 9.848209722053,
+  "delta_au": 9.78016238003532,
+  "delta_rate_kms": 41.2125023,
+  "phase": 5.82
+ },
+ "Io": {
+  "ang_diam_arcsec": 1.171045,
+  "r_h_au": 4.955083794245,
+  "delta_au": 4.30789347231088,
+  "delta_rate_kms": 18.5344063,
+  "phase": 9.4245
+ },
+ "Ganymede": {
+  "ang_diam_arcsec": 1.689396,
+  "r_h_au": 4.960391947614,
+  "delta_au": 4.29489107499374,
+  "delta_rate_kms": -31.8180434,
+  "phase": 9.686
+ },
+ "Callisto": {
+  "ang_diam_arcsec": 1.49918,
+  "r_h_au": 4.944149886086,
+  "delta_au": 4.43350426708362,
+  "delta_rate_kms": 19.5424571,
+  "phase": 10.4849
+ }
+}

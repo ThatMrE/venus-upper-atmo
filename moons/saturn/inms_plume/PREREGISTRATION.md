@@ -92,3 +92,10 @@ Changes:
    +/- 60 s window, with the CS calibration rows, and on the E14, E17 and E18 CSN spectra.
 3. S2 (wall-made H2) gains a same-flyby comparison: H2/H2O from E21 CSN divided by H2/H2O from E21 OSNB.
 4. TIME_CA windows are applied after converting milliseconds to seconds.
+
+### Amendment 3 (2027-01-02, after the E21 fits, before any other flyby was fitted)
+
+1. Version-05 L1A files (T5, E14, E17, E18) have no rate columns. Rate = counts / 0.0311 s, the integration time
+   given by every row of the version-06 E21 file (counts divided by rate is 0.0311 s in all 2,045 rows checked).
+2. Scans are ordered by TIME_CA, not SCLK (SCLK is a text field in version 06). The E21 fits were rerun with this
+   fix; the rerun replaces the first run.

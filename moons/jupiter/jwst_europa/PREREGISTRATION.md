@@ -57,3 +57,20 @@ For a feature at centre l0 (microns) in a spectrum:
 ## 4. Changes
 
 Any change after this commit is added as a dated amendment below, with the reason, before the affected step runs.
+
+### Amendment 1 (2027-01-02, before any test was run)
+
+What was seen first: the cube dimensions, wavelength ranges and the peak and size of each cube's median image, to
+check the downloads. No spectrum was extracted or viewed.
+
+1. Disk definition. "On-disk" means spaxels within the target's angular radius (JPL Horizons, as seen from JWST at
+   the observation time, saved in `horizons.json`) of the centroid of the median image (pixels above 10% of the
+   maximum). Reason: Io o016 was observed in eclipse, so its median image is one hot spot and the "50% of the median
+   disk flux" rule in Section 3 cannot define a disk. J1 still drops on-disk spaxels below 50% of the on-disk median.
+2. J2 template. The rule in Section 3 (template = the Enceladus residual spectrum itself) is circular: fitting a
+   spectrum with a template built from its own noise gives a high SNR even with no signal. The stated fallback is
+   used instead for both J2a and J2b: a PSG H2O fluorescence model (coma structure, 1e28 molecules/s, 50 K,
+   resolving power 2700, 3 arcsec beam), generated at each target's own geometry. Configs and outputs are saved as
+   `psg_config_*.txt` and `psg_h2o_*.txt`.
+3. J2b 3-sigma limit. F_Eur = max(a, 0) + 3 x (standard error of a) x max(1, standard deviation of the surrogate
+   SNRs), so that the limit widens if the surrogates show more scatter than the formal error.
