@@ -216,3 +216,23 @@ projected 4 hours left. No S6 output had been written or printed. Change: `sampl
 likelihood (same model). Nothing else changes. Timing runs of the new settings printed only the run time, log
 evidence and f for Titan and E14 base: Titan log10 f = -0.06 (f about 0.9, at the top of the prior) and E14
 log10 f = -0.39 (f about 0.4). Those numbers are now known; they change no rule.
+
+### Amendment 9 (2027-01-02): S6b, isotopologues added. Written after the S6 Titan control (C1) failed, before any S6b fit.
+
+**What had been seen.** The S6 real-data fits: Titan C1 failed (CH4/N2 0.99%, H2/N2 1.4%, f about 0.9), and
+propene ln BF of 3.5 (E14), 1.4 (E17), 4.1 (E18) and 3.0 (E21). A diagnostic of the Titan least-squares fit showed
+that masses 17 and 29 give most of its chi-square (mass 29: data 9.7e5, model 3.6e3 counts/s). `01_fit.py` skips
+every isotopologue row of the calibration table, so 14N15N (mass 29) and 13CH4 (mass 17) cannot be fitted.
+The S6 null and injection simulations were still running and had not been looked at. S6 is reported as registered;
+S6b is a second attempt, written after a failure, and is labelled that way everywhere.
+
+**Change.** For each base species that has an isotopologue row in the flight calibration table (closed source,
+70 eV, primary filament), add that row as a free species, with pattern and sensitivity built exactly as for the
+parent rows: N2(ISO) and CH4(ISO) and Ar(iso) for Titan; N2(ISO), CH4(ISO) and CO(iso) for Enceladus. Prior
+mixing ratio uniform on [0, 0.05] for N2(ISO) and [0, 0.01] for the others. Nothing else changes (same model-error
+term, sampler and priors). No per-mass error floor is added.
+
+**Order and rules.** Titan runs first, with the unchanged C1 rule. The implied 14N/15N = 2 x N2 / N2(ISO) is
+reported as a diagnostic (no pass rule). If C1 fails, S6b stops and no Enceladus fit is rerun. If C1 passes, the
+Enceladus real-data fits, null simulations and injections of Amendment 7 are rerun with the isotopologues, and
+every Amendment 7 rule applies unchanged.
