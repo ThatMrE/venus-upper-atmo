@@ -261,3 +261,34 @@ from it by more than 30% in the same direction. Otherwise "inconclusive".
 If k is "off", the Titan S6b gate (Amendment 9 model) is rerun once with mass 28 rescaled by K3 / k, labelled as a
 third attempt written after two failures; the C1 rule is unchanged. The Enceladus spectra are not changed (no mass
 switches to C2 there, Amendments 4 and 5).
+
+### Amendment 11 (2027-01-02): S7, propene against a base model with a catch-all heavy component
+
+Written after seeing all S6 results (Amendments 7 to 10): propene ln BF 3.53, 1.40, 4.08, 2.96 (E14, E17, E18,
+E21); CH3SH ln BF 111 to 311 and DMS 37 to 308 on every flyby; no null ln BF above 0; Titan C1 and coverage C2 failed.
+No S7 number has been computed.
+
+**Why.** The S6 nulls came from the base model, which misses structure at the heavy masses. So the S6 false-alarm
+p compared propene with a perfect base model. S7 asks whether propene still helps when the base model is allowed to
+fit that heavy structure.
+
+**Catch-all (HEAVY), primary.** For each spectrum (real or simulated): fit the Amendment 7 base species by
+non-negative least squares, weighted by 1/sigma. Take the residual at masses 43 to 60, set negative values to 0, and
+normalise it to sum 1. This is the HEAVY pattern, with the sensitivity of the reference species (H2O). Its prior is
+uniform on [0, R_H], where R_H = 10 x (residual sum / the NNLS water amplitude). HEAVY has no peaks below mass 43, so
+it cannot take up propene's main fragments (masses 39 to 42). The same procedure runs on every simulated spectrum.
+
+**Fits.** The same as Amendment 7 (dynesty rslice, nlive 400, dlogz 0.1, pattern-error term f), with base + HEAVY
+as the new base. Propene ln BF = ln Z(base + HEAVY + C3H6, R 0.01) - ln Z(base + HEAVY).
+
+**Simulations.** Per Enceladus flyby: 40 nulls and 20 injections (C3H6 at the S6 E14 median, 5.86e-5 of water),
+drawn from the base + HEAVY median fit with patterns perturbed by lognormal sd s. To save about 3 hours, only one
+simulation set runs: s = 0.2 x max(1, f_real / f_null,S6), with f_real from the S7 real fit and f_null,S6 the S6
+null median f at sd 0.2. This stands in for the Amendment 7 conditional rerun.
+
+**Sensitivity (real data only).** Base + CH3SH + DMS (each R 0.01) in place of HEAVY, with and without C3H6.
+
+**Rules.** Unchanged from Amendment 7: a flyby is supported at ln BF > 3.0 and p < 0.05. Joint: observed ln BF sum
+above all 40 null sums. C2 is reported again. C1 (Titan) is not rerun: it failed, so the S7 verdict is also reported
+as not calibrated. The result that S7 can still give: whether the propene preference survives a heavy catch-all (at
+least one flyby with ln BF > 3.0), or is taken up by it (no flyby above 3.0).
