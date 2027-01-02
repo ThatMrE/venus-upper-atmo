@@ -105,7 +105,7 @@ d['m'] = np.round(d.MASS_PER_CHARGE).astype(int)
 ok = (d.C1COUNTS > 1e3) & (d.C1COUNTS < 5e4) & (d.C2COUNTS > 0)
 k = float(np.median(d.C1COUNTS[ok] / d.C2COUNTS[ok])) if ok.sum() > 20 else np.nan
 d['rate'] = d.C1RATE
-sat = d.C1COUNTS > 5e5
+sat = (d.C1COUNTS > 5e5) | ((d.C1COUNTS == 0) & (d.C2COUNTS >= 50))   # Amendments 4 and 5
 if sat.any():
     d.loc[sat, 'rate'] = d.loc[sat, 'C2RATE'] * k
 

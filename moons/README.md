@@ -1,11 +1,25 @@
 # Moons of Jupiter and Saturn: plume and upper-atmosphere method
 
-This folder extends the Venus method to the plumes and thin atmospheres of the moons of Jupiter and Saturn. It is a plan: no moon test has been run yet.
+This folder extends the Venus method to the plumes and thin atmospheres of the moons of Jupiter and Saturn. The first tests ran on 2027-01-02: see the results table below.
 
 | Folder | Moons | Start with |
 |---|---|---|
 | [`jupiter/`](jupiter/PLAN.md) | Europa, Io, Ganymede, Callisto | Io as a control, then organics at Europa's Tara Regio in JWST data |
 | [`saturn/`](saturn/PLAN.md) | Enceladus, Titan, Dione, Rhea | Titan and the JWST Enceladus plume as controls, then the Enceladus H2, CO2 and CH4 budget in Cassini INMS data |
+
+## First results (2027-01-02)
+
+| Test | Result |
+|---|---|
+| Titan INMS control | Pass: CH4/N2 2.5% |
+| Enceladus plume H2, CO2, CH4 (Cassini INMS, E21) | 1.34%, 0.26%, 0.33% of H2O: all overlap Waite et al. 2017 |
+| Instrument-made H2 | Closed source reads about 6 times the open-source H2 in the same pass |
+| Methanogenesis affinity | 47 to 126 kJ/mol: energy for life, not evidence of it |
+| Enceladus plume water (JWST control) | Pass: SNR 19 |
+| Europa plume water (JWST, 23 Nov 2022) | Not seen: below about 130 kg/s |
+| Europa surface organics (JWST bands) | No result: the band test failed its CO2 and SO2 controls |
+
+Details: [`saturn/inms_plume/NOTES.md`](saturn/inms_plume/NOTES.md) and [`jupiter/jwst_europa/NOTES.md`](jupiter/jwst_europa/NOTES.md).
 
 Each test gets its own subfolder inside the planet folder, with a `PREREGISTRATION.md` committed before any data are downloaded.
 

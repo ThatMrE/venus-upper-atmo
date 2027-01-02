@@ -1,0 +1,300 @@
+{
+ "flyby": "E14",
+ "mode": "csn",
+ "n_rows": 3475,
+ "n_scans": 570,
+ "masses_sampled": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60
+ ],
+ "c2_scale": 3163.5,
+ "n_saturated": 0,
+ "alt_range_km": [
+  98.898,
+  314.119
+ ],
+ "masses_without_background": [],
+ "base": {
+  "H2O": {
+   "mixing_ratio": 1.0,
+   "p16_p84": [
+    1.0,
+    1.0
+   ],
+   "sd": 0.0,
+   "source": "NIST pattern, BEB cross-section scaling"
+  },
+  "CO2": {
+   "mixing_ratio": 0.009190614535358419,
+   "p16_p84": [
+    0.008305873646787022,
+    0.010438644947734428
+   ],
+   "sd": 0.001058339272893177,
+   "source": "flight calibration (1998-0729_1053-CO2Cal.csv)"
+  },
+  "CH4": {
+   "mixing_ratio": 0.0017126198319321248,
+   "p16_p84": [
+    0.0013624503095454865,
+    0.002055118904362862
+   ],
+   "sd": 0.0003614343952948632,
+   "source": "flight calibration (0202ch4pri_r3.csv)"
+  },
+  "NH3": {
+   "mixing_ratio": 0.004632718381262952,
+   "p16_p84": [
+    0.0024653404157671736,
+    0.007370811570575863
+   ],
+   "sd": 0.002461304958338745,
+   "source": "NIST pattern, BEB cross-section scaling"
+  },
+  "H2": {
+   "mixing_ratio": 0.024708996301050817,
+   "p16_p84": [
+    0.020303700672244403,
+    0.0308331138063855
+   ],
+   "sd": 0.005404653576268434,
+   "source": "flight calibration (0204h2pri_r3.csv)"
+  },
+  "CO": {
+   "mixing_ratio": 0.00742708329022372,
+   "p16_p84": [
+    0.0057126744900849475,
+    0.009488274611535967
+   ],
+   "sd": 0.0018661927973295431,
+   "source": "flight calibration (1998-0925_1158-ThermalCO.csv)"
+  },
+  "N2": {
+   "mixing_ratio": 0.0,
+   "p16_p84": [
+    0.0,
+    0.0
+   ],
+   "sd": 2.8494752155490986e-05,
+   "source": "flight calibration (0130n2pri_r3.csv)"
+  },
+  "HCN": {
+   "mixing_ratio": 0.00037989955728677283,
+   "p16_p84": [
+    8.897755917622248e-05,
+    0.0007724500997805288
+   ],
+   "sd": 0.00029492621343859583,
+   "source": "flight calibration (NIST)"
+  },
+  "C2H2": {
+   "mixing_ratio": 0.00013033501840092163,
+   "p16_p84": [
+    0.0,
+    0.0003342290635562628
+   ],
+   "sd": 0.00014850626941006903,
+   "source": "flight calibration (0213c2h2pri_r3.csv)"
+  },
+  "C2H4": {
+   "mixing_ratio": 0.0007457379539466045,
+   "p16_p84": [
+    0.0,
+    0.0012708003054076242
+   ],
+   "sd": 0.0005322767740041179,
+   "source": "flight calibration (0213c2h4pri_r3.csv)"
+  },
+  "C2H6": {
+   "mixing_ratio": 0.00035324338079257997,
+   "p16_p84": [
+    0.0002919205034881845,
+    0.0004389829761188789
+   ],
+   "sd": 7.928604410063506e-05,
+   "source": "flight calibration (1998-0723_0854-EthaneCal.csv)"
+  }
+ },
+ "chi2_base": 636.1882822100972,
+ "n_masses": 57,
+ "extra": {
+  "CH3OH": {
+   "dBIC": 1.2800573884500182,
+   "amp": 50.83803429035022,
+   "amp_sd": 22.97928301101301,
+   "amp_over_sd": 2.212342058974846,
+   "mixing_ratio": 0.00010580838781366534,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  },
+  "H2CO": {
+   "dBIC": 0.9441042617216908,
+   "amp": 144.47760211870457,
+   "amp_sd": 31.317351011500733,
+   "amp_over_sd": 4.6133404471421535,
+   "mixing_ratio": 0.0003025470051863162,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  },
+  "C3H6": {
+   "dBIC": 16.00366761388557,
+   "amp": 103.23215854826321,
+   "amp_sd": 24.63978236786242,
+   "amp_over_sd": 4.189653829203806,
+   "mixing_ratio": 5.735872747419307e-05,
+   "needed": true,
+   "source": "NIST pattern, BEB cross-section scaling"
+  },
+  "H2S": {
+   "dBIC": -1.6863463523969813,
+   "amp": 19.862793928015606,
+   "amp_sd": 12.175309842560303,
+   "amp_over_sd": 1.6313994620968701,
+   "mixing_ratio": 2.6770833949124e-05,
+   "needed": false,
+   "source": "NIST pattern, BEB cross-section scaling"
+  },
+  "O2": {
+   "dBIC": -4.037631942931625,
+   "amp": 1.0670849699590117,
+   "amp_sd": 9.88063032202153,
+   "amp_over_sd": 0.10799766160471949,
+   "mixing_ratio": 1.9785365553122205e-06,
+   "needed": false,
+   "source": "flight calibration (1998-0728_0927-OxygenCal-mod.csv)"
+  },
+  "PH3": {
+   "dBIC": 0.8303926436267375,
+   "amp": 28.403815692935463,
+   "amp_sd": 12.90380832548461,
+   "amp_over_sd": 2.201196342698212,
+   "mixing_ratio": 5.9046401816809626e-05,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  },
+  "CH3SH": {
+   "dBIC": -4.043051267834471,
+   "amp": 0.0,
+   "amp_sd": 0.0,
+   "amp_over_sd": null,
+   "mixing_ratio": 0.0,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  },
+  "DMS": {
+   "dBIC": -4.043051267834471,
+   "amp": 0.0,
+   "amp_sd": 0.0,
+   "amp_over_sd": null,
+   "mixing_ratio": 0.0,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  },
+  "CH3COOH": {
+   "dBIC": 2.451282014253138,
+   "amp": 28.004118211167594,
+   "amp_sd": 11.57824187810821,
+   "amp_over_sd": 2.41868484921851,
+   "mixing_ratio": 5.82203857789606e-05,
+   "needed": false,
+   "source": "NIST pattern, sensitivity = H2O (Amendment 1.1, factor-2 systematic)"
+  }
+ },
+ "residual_top": [
+  [
+   4,
+   -12.644507336522388
+  ],
+  [
+   50,
+   -12.332627310603936
+  ],
+  [
+   48,
+   -10.759770494179085
+  ],
+  [
+   6,
+   -8.429671557681592
+  ],
+  [
+   53,
+   -5.010129844932849
+  ],
+  [
+   19,
+   -4.3090243908048755
+  ],
+  [
+   17,
+   3.4001090223696746
+  ],
+  [
+   18,
+   3.1778942404221557
+  ],
+  [
+   43,
+   2.7881634218583775
+  ],
+  [
+   39,
+   2.7800706941047815
+  ]
+ ]
+}

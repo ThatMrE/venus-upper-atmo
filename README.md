@@ -29,7 +29,7 @@ The questions that remain need measurements inside the clouds and lab work in co
 | Find the data and the script for one analysis | [`DATA_AND_SCRIPTS.md`](DATA_AND_SCRIPTS.md) |
 | Rerun a test or add a new one | [Quick start](#quick-start) below, then [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Pick an unsolved problem | [the open questions](https://venus-cloud-evidence.netlify.app/#open), or section 9 of the findings summary |
-| See the next target: moons of Jupiter and Saturn | [`moons/`](moons/README.md) (a plan, no tests run yet) |
+| See the next target: moons of Jupiter and Saturn | [`moons/`](moons/README.md) (first Enceladus and Europa tests run) |
 
 ## Quick start
 

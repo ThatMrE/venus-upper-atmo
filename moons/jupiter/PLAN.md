@@ -1,6 +1,6 @@
 # Jupiter system: plan and candidates
 
-Status: **plan only. No test has been run and nothing is pre-registered yet.**
+Status: **first tests run on 2027-01-02.** The JWST plume test passed its Enceladus control and set a Europa limit of about 130 kg/s; the band test failed its controls, so no organic result. See [`jwst_europa/NOTES.md`](jwst_europa/NOTES.md). The Io ALMA control and ranks 3 to 7 not started.
 
 Moons in scope: Europa, Io (lifeless control), Ganymede and Callisto (controls).
 

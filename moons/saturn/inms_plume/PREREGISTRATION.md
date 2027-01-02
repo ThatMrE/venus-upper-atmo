@@ -99,3 +99,19 @@ Changes:
    given by every row of the version-06 E21 file (counts divided by rate is 0.0311 s in all 2,045 rows checked).
 2. Scans are ordered by TIME_CA, not SCLK (SCLK is a text field in version 06). The E21 fits were rerun with this
    fix; the rerun replaces the first run.
+
+### Amendment 4 (2027-01-02, after the first Titan fit failed, before any other change)
+
+The first Titan T5 fit returned no N2. The reason: at mass 28 the C1 counter reads 0 in every scan below 1100 km
+while C2 reads about 456 counts; the instrument hands the brightest masses to C2. Step 1 used C2 only when C1 was
+above 5e5, which misses this case. New rule: also use C2 x k when C1 = 0 and C2 >= 3 (C1 = 0 cannot coexist with
+real C2 counts of 3 or more, since k is about 2,400 to 3,900). In the Enceladus closed-source windows C1 is never
+zero at mass 18 (checked for E21 and E14), so those fits are unchanged; all fits are rerun with the new rule.
+
+### Amendment 5 (2027-01-02, after the rerun with Amendment 4)
+
+The Amendment 4 threshold (C2 >= 3) was wrong: C2 records stray counts of 1 to 4 even when C1 works normally
+(in E18, 279 rows with 1e3 < C1 < 5e4 have C2 of 1 to 6). With C1 = 0 at empty masses (for example 84 and 92 in the
+E18 background window), those stray counts times k (about 2,600) became false signals and gave E18 a reduced
+chi-square near 3,900. New threshold: C1 = 0 and C2 >= 50. Titan's mass-28 rows (C2 about 456) still switch.
+All fits are rerun.

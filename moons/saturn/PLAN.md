@@ -1,6 +1,6 @@
 # Saturn system: plan and candidates
 
-Status: **plan only. No test has been run and nothing is pre-registered yet.**
+Status: **first tests run on 2027-01-02.** Titan control passed; Enceladus H2, CO2 and CH4 reproduce Waite et al. 2017; the wall-made H2 term is measured. See [`inms_plume/NOTES.md`](inms_plume/NOTES.md). Ranks 2 to 7 not started.
 
 Moons in scope: Enceladus, Titan (organic control), Dione and Rhea (radiolysis controls).
 
