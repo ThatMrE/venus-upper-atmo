@@ -207,3 +207,12 @@ mixing ratio (base + C3H6 model), with its pattern perturbed the same way. Recov
   jointly only: "a weak shared propene-like signal, not detected on any single flyby"; neither: "the E14 propene
   hint does not survive a posterior with a pattern-error term". Even if supported, the note says INMS at unit mass
   resolution cannot tell propene from other C3 species with the same main fragments (masses 39 to 42).
+
+### Amendment 8 (2027-01-02, S6 run stopped before any result was written)
+
+The first S6 run used dynesty's default sampler choice (random walk for 12 to 14 parameters). After 70 minutes
+76 of the 77 real-data fits had finished and one (Titan) was still running at 1.7% sampling efficiency, with a
+projected 4 hours left. No S6 output had been written or printed. Change: `sample='rslice'` and a vectorised
+likelihood (same model). Nothing else changes. Timing runs of the new settings printed only the run time, log
+evidence and f for Titan and E14 base: Titan log10 f = -0.06 (f about 0.9, at the top of the prior) and E14
+log10 f = -0.39 (f about 0.4). Those numbers are now known; they change no rule.
