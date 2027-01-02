@@ -55,3 +55,38 @@ Ranges are 16th to 84th percentiles of 1,000 bootstrap resamples over mass scans
   densities are not reported.
 - The fit residuals at masses 4, 6, 7, 23, 48 and 53 are negative: the background there exceeds the plume window.
   These masses carry no species in the fit sets.
+
+## S6: per-flyby posteriors for propene (Amendments 7 to 10)
+
+Script: `05_posterior.py`. Results: `results/S6_posterior.json`, `results/S6b_titan.json`, `results/k_test.json`.
+The model adds a pattern-error term (f) and uses nested sampling for the evidence. 40 null and 20 injection
+simulations ran per flyby: first with pattern error 0.2, then rescaled to the real f, as registered.
+
+| Flyby | Propene ln BF | BF | False-alarm p | Injections found (sd 0.2 / rescaled) | Rule says |
+|---|---|---|---|---|---|
+| E14 | 3.53 | 34 | 0.024 (no null above -3.4) | 11 / 10 of 20 | supported |
+| E17 | 1.40 | 4 | 0.024 | 2 / 2 of 20 (blind) | not supported |
+| E18 | 4.08 | 59 | 0.024 | 3 / 9 of 20 (blind) | supported |
+| E21 | 2.96 | 19 | 0.024 | 0 / 0 of 20 (blind) | not supported |
+
+Joint: the sum of ln BF is 12.0. The highest of 40 null sums is -17.4 (-18.4 rescaled).
+With R = 0.001 the propene ln BF values are 4.8, 3.8, 6.0 and 4.0.
+
+**Controls: two of three failed, so under Amendment 7 the verdict is not read.**
+- C1 Titan failed in S6 (CH4/N2 0.99%, H2/N2 1.45%) and again in S6b with isotopologues added (4.0%, 3.8%).
+  The K-test (Amendment 10) was inconclusive. The counter scale at Titan's brightest masses cannot be fixed from
+  these data. The fragment ratio says mass 28 is low by about 1.6 times.
+- C2 coverage failed: 57.5% (59.4% rescaled), against the 60% needed. The posteriors are slightly overconfident.
+- C3: only E14 can see propene at the E14 level. E17, E21 and (at sd 0.2) E18 are blind.
+
+If the controls had passed, the registered wording would be "propene is supported in the INMS plume spectra", and
+unit mass resolution could not tell propene from other C3 species with the same main fragments (masses 39 to 42).
+
+**Why the null test is weak (written after the results).** Every null ln BF is negative: the median is about -6,
+and no null in 480 simulations reached 0. But the real data give positive ln BF for many added species, not only
+propene. CH3SH gives ln BF 111 to 311 and DMS 37 to 308 on every flyby, and O2 gives 10 on E17. These large values
+mean the real spectra have structure that the base model does not have (most likely at masses 45 to 62), and any
+species with peaks there takes up some of it. The nulls are drawn from the base model, so they have no such
+structure. So p = 0.024, the smallest value 40 nulls allow, tests "propene against a perfect base model". It does
+not test "propene against the other things that could fill the same misfit". The propene signal is real in the sense
+that something near masses 39 to 42 is better fit with propene than without. What that something is stays open.

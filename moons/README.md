@@ -18,6 +18,7 @@ This folder extends the Venus method to the plumes and thin atmospheres of the m
 | Methanogen vs abiotic models (Affholder et al. 2021 tables) | Our ratios still favour methanogens (38 of 38 matches); with more rock-made methane allowed, 62% |
 | Enceladus plume water (JWST control) | Pass: SNR 19 |
 | Europa plume water (JWST, 23 Nov 2022) | Not seen: below about 130 kg/s |
+| Propene in INMS, per-flyby posteriors (S6) | Not calibrated: BF 34 (E14) and 59 (E18), joint sum above all nulls, but the Titan and coverage controls failed. See [NOTES](saturn/inms_plume/NOTES.md#s6-per-flyby-posteriors-for-propene-amendments-7-to-10) |
 | Europa surface organics (JWST bands) | No result: two versions of the band test both failed their CO2 and SO2 controls |
 
 Details: [`saturn/inms_plume/NOTES.md`](saturn/inms_plume/NOTES.md) and [`jupiter/jwst_europa/NOTES.md`](jupiter/jwst_europa/NOTES.md).
