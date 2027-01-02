@@ -74,3 +74,12 @@ check the downloads. No spectrum was extracted or viewed.
    `psg_config_*.txt` and `psg_h2o_*.txt`.
 3. J2b 3-sigma limit. F_Eur = max(a, 0) + 3 x (standard error of a) x max(1, standard deviation of the surrogate
    SNRs), so that the limit widens if the surrogates show more scatter than the formal error.
+
+### Amendment 2 (2027-01-02, before any test was run)
+
+With the PSG templates of Amendment 1.2, each template already carries its own target's heliocentric and
+geocentric distance, so those factors leave the J2b formula. The fitted amplitude a is the data divided by the
+1e28 molecules/s model in a 3 arcsec beam, and for a radially expanding gas the signal in an aperture scales with
+the aperture's angular size at fixed Q and geometry. The limit is therefore
+Q_Eur = 300 kg/s x (F_Eur / F_Enc) x (theta_Enc / theta_Eur), with F the fitted amplitudes (Europa: the 3-sigma
+limit of Amendment 1.3) and theta the mean angular radius (arcsec) of each off-disk aperture.

@@ -173,53 +173,46 @@ def template_fit(wav, sp, tmpl, lo, hi):
 def shifted(tmpl_w, tmpl_f, wav, shift):
     return np.interp(wav, tmpl_w + shift, tmpl_f, left=0, right=0)
 
-wavN, spN, nN, pixN, radN = offdisk('Enceladus', lambda r, rad: r > 3)
-band = (wavN >= 2.60) & (wavN <= 2.80) & np.isfinite(spN)
-x = wavN[band] - 2.70
-c = np.polyfit(x, spN[band], 3); resid = spN[band] - np.polyval(c, x)
-tw = wavN[band]; tf = np.convolve(resid, np.ones(2) / 2, mode='same')
-tf = np.where(tf > 0, tf, 0)                 # emission template
-def plume_stat(wav, sp, tw, tf, shift0=0.0):
-    tm = shifted(tw, tf, wav, shift0)
-    a, e = template_fit(wav, sp, tm, 2.60 + shift0, 2.80 + shift0)
+HERE = os.path.dirname(os.path.abspath(__file__))
+def psg(t):
+    a = np.loadtxt(os.path.join(HERE, f'psg_h2o_{t.lower()}.txt'))
+    return a[:, 0], a[:, 1]            # wavelength (micron), H2O emission for 1e28 molecules/s (Jy)
+def plume_stat(wav, sp, tw, tf):
+    tm = np.interp(wav, tw, tf, left=0, right=0)
+    a, e = template_fit(wav, sp, tm, 2.60, 2.80)
     sur = []
-    for s in np.concatenate([np.arange(1.75, 2.55, 0.002), np.arange(2.85, 3.10 - 0.2, 0.002)]):
+    for s in np.concatenate([np.arange(1.75, 2.55, 0.002), np.arange(2.85, 2.90, 0.002)]):
         sh = s - 2.70
-        tm = shifted(tw, tf, wav, sh)
+        tm = np.interp(wav, tw + sh, tf, left=0, right=0)
         aa, ee = template_fit(wav, sp, tm, 2.60 + sh, 2.80 + sh)
         if ee > 0: sur.append(aa / ee)
-    sur = np.array(sur)
-    snr = a / e
+    sur = np.array(sur); snr = a / e
     return dict(amp=float(a), err=float(e), snr=float(snr), p=float((1 + np.sum(sur >= snr)) / (1 + len(sur))),
                 n_surrogates=int(len(sur)), sur_sd=float(np.std(sur)))
+
+wavN, spN, nN, pixN, radN = offdisk('Enceladus', lambda r, rad: r > 3)
+tw, tf = psg('Enceladus')
 R['J2a_Enceladus_H2O'] = plume_stat(wavN, spN, tw, tf); R['J2a_Enceladus_H2O']['n_spaxels'] = int(nN)
 print('J2a', R['J2a_Enceladus_H2O'], flush=True)
 
 wavU, spU, nU, pixU, radU = offdisk('Europa', lambda r, rad: r > 1.2 * rad)
-dop = HOR['Europa']['delta_rate_kms'] - HOR['Enceladus']['delta_rate_kms']
-shift = 2.70 * dop / 299792.458
-R['J2b_Europa_H2O'] = plume_stat(wavU, spU, tw, tf, shift); R['J2b_Europa_H2O']['n_spaxels'] = int(nU)
+tw, tf = psg('Europa')
+R['J2b_Europa_H2O'] = plume_stat(wavU, spU, tw, tf); R['J2b_Europa_H2O']['n_spaxels'] = int(nU)
 print('J2b', R['J2b_Europa_H2O'], flush=True)
 
 # production-rate limit (Section 3, J2b), with 3-sigma amplitude limit from the surrogate spread
 A = R['J2a_Enceladus_H2O']; B = R['J2b_Europa_H2O']
 F_enc = A['amp']; F_eur3 = max(B['amp'], 0) + 3 * B['err'] * max(B['sur_sd'], 1.0)
-def mean_radius_km(n_sp, pix, delta_au, rmin_pix):
-    # mean projected radius of the off-disk aperture (uniform over the spaxels used), km
-    return None
-# aperture mean radii from the spaxel maps
-def aperture_km(t, rule):
+# the PSG amplitude is in units of the 1e28/s model at each geometry; Section 3 scaling uses the measured ratio
+# aperture mean radii (arcsec) from the spaxel maps (Amendment 2)
+def aperture_arcsec(t, rule):
     wav, d, pix = load(t, 'g235h'); img, r, rad = geometry(t, d, pix)
     off = rule(r, rad) & np.isfinite(img) & (img != 0)
-    km_per_pix = pix / 206265 * HOR[t]['delta_au'] * 1.496e8
-    return float(np.mean(r[off]) * km_per_pix)
-rhoN = aperture_km('Enceladus', lambda r, rad: r > 3)
-rhoU = aperture_km('Europa', lambda r, rad: r > 1.2 * rad)
-hN, hU = HOR['Enceladus'], HOR['Europa']
-if F_enc > 0:
-    Q = 300 * (F_eur3 / F_enc) * (rhoN / rhoU) * (hU['r_h_au'] / hN['r_h_au']) ** 2 * (hU['delta_au'] / hN['delta_au']) ** 2
-else:
-    Q = None
-R['J2b_limit'] = dict(Q_limit_kg_s=Q, rho_enc_km=rhoN, rho_eur_km=rhoU, F_enc=F_enc, F_eur_3sigma=F_eur3)
+    return float(np.mean(r[off]) * pix)
+thN = aperture_arcsec('Enceladus', lambda r, rad: r > 3)
+thU = aperture_arcsec('Europa', lambda r, rad: r > 1.2 * rad)
+Q = 300 * (F_eur3 / F_enc) * (thN / thU) if F_enc > 0 else None
+R['J2b_limit'] = dict(Q_limit_kg_s=Q, theta_enc_arcsec=thN, theta_eur_arcsec=thU, F_enc=F_enc, F_eur_3sigma=F_eur3,
+                      formula='Q_Eur = 300 kg/s x (F_Eur,3sigma / F_Enc) x (theta_Enc / theta_Eur)')
 print('J2b limit', R['J2b_limit'])
 json.dump(R, open(OUT, 'w'), indent=1, default=float)
