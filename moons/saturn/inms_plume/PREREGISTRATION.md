@@ -236,3 +236,28 @@ term, sampler and priors). No per-mass error floor is added.
 reported as a diagnostic (no pass rule). If C1 fails, S6b stops and no Enceladus fit is rerun. If C1 passes, the
 Enceladus real-data fits, null simulations and injections of Amendment 7 are rerun with the isotopologues, and
 every Amendment 7 rule applies unchanged.
+
+### Amendment 10 (2027-01-02): K-test, a direct check of the C2 scale factor k. Written before any k check was run.
+
+**Why.** After Amendment 9 the Titan gate still failed, and the fit gave 14N/15N = 76 (49 to 127), against about
+168 for Titan's N2. One explanation: mass 28 at Titan is read only by the C2 counter (C1 reads 0) and scaled by
+k = median C1/C2 over rows with 1e3 < C1 < 5e4 (k = 3,164 for E14; the Titan value is in the fit output), while mass
+29 is read by C1. If k is wrong at the brightest peaks, N2 is wrong. The Titan isotope ratio is NOT used to set k.
+
+**Data.** The Titan T5 files used in S0 (200510618, 200510619), closed source, DATA_RELIABILITY = 0.
+
+**Checks.**
+- K1 (count-level dependence): C1/C2 in rows where both counters read (C1 > 0, C2 >= 50), binned by C1 counts
+  (decades from 1e3 upward), all masses pooled. Reports the median ratio per bin and the number of rows.
+- K2 (same mass, two counters): at mass 28 only, rows where C1 > 0 and C2 >= 50 (expected at higher altitudes on
+  the way in and out). Median C1/C2 and its bootstrap 68% range.
+- K3 (fragment ratio, independent of C1/C2 overlap): in the S0 window (altitude < 1100 km), k_frag = k x
+  [(R14 - CH4 part) / R28] / (P14 / P28), where R is the mean rate, P the flight-calibration N2 pattern (closed
+  source, 70 eV), and the CH4 part of mass 14 is R16 x (P14/P16 for CH4). 68% range by bootstrap over scans.
+
+**Rule.** k is "confirmed" if K2 (or, if K2 has fewer than 20 rows, the highest K1 bin with at least 20 rows) and
+K3 each lie within 20% of the k that the fits used. k is "off" if K3 and either K2 or the top K1 bin both differ
+from it by more than 30% in the same direction. Otherwise "inconclusive".
+If k is "off", the Titan S6b gate (Amendment 9 model) is rerun once with mass 28 rescaled by K3 / k, labelled as a
+third attempt written after two failures; the C1 rule is unchanged. The Enceladus spectra are not changed (no mass
+switches to C2 there, Amendments 4 and 5).
