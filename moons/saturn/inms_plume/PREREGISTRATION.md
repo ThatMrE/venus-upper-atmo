@@ -72,3 +72,23 @@ Any change after this commit is added as a dated amendment below, with the reaso
 2. HCN is in the calibration table for the closed source only. For the open source (E21) its sensitivity is the
    closed-source value times the open/closed N2 sensitivity ratio at 70 eV (3.09e-4 / 6.29e-4).
 3. The computed cross sections are saved in `xs70.json`.
+
+### Amendment 2 (2027-01-02, before any fit was run)
+
+What was seen first: while checking the E21 file format, I printed which masses each ion-source mode sampled in each
+minute around closest approach, and the mean C1 count rates of the four open-source masses within +/- 60 s
+(masses 2, 18, 28, 44). No fit had been run and no other spectrum had been viewed.
+
+Why the change: in the E21 file, TIME_CA is in milliseconds, and within +/- 60 s of closest approach the open-source
+neutral beam (OSNB) mode sampled only masses 2, 18, 28 and 44. Full scans of masses 1 to 60 come only from the
+closed source (CSN), which ran all through the pass. Section 3 step 3 (a full OSNB mass scan) cannot be done.
+
+Changes:
+1. E21 OSNB gives only H2/H2O (mass 2 over mass 18) and CO2/H2O (mass 44 over mass 18), after subtracting the
+   fragment contributions of H2O at mass 2 and 18 from the NIST pattern. Sensitivities from the OS rows at 70 eV.
+   Background for the OSNB masses: 600 to 1800 s before closest approach; a mass with no background samples there
+   uses zero background, and this is reported.
+2. The full species fit (Section 3 steps 5 to 7: CH4, NH3, extra species) runs on the E21 CSN spectra in the same
+   +/- 60 s window, with the CS calibration rows, and on the E14, E17 and E18 CSN spectra.
+3. S2 (wall-made H2) gains a same-flyby comparison: H2/H2O from E21 CSN divided by H2/H2O from E21 OSNB.
+4. TIME_CA windows are applied after converting milliseconds to seconds.
