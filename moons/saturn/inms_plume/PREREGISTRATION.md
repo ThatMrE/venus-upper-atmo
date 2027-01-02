@@ -1,0 +1,65 @@
+# Pre-registered test: Enceladus plume gas in Cassini INMS, with Titan as the control
+
+Written 2027-01-02, before any INMS science data file was downloaded or viewed. Only these had been looked at: the
+archive directory listings, the L1A label and format files (column names, row counts), the flight calibration table
+`CALIB/2004001_CAL_01.CSV` (cracking patterns and sensitivities), and NIST WebBook electron-impact spectra. This file
+is committed and pushed before the download starts; the commit hash and time are the timestamp.
+
+## 1. Questions
+
+- S0 (control): does the pipeline recover Titan's published upper-atmosphere composition?
+- S1: what are the H2, CO2 and CH4 abundances relative to H2O in the E21 open-source plume spectra, and do they
+  agree with Waite et al. 2017 (H2 0.4 to 1.4%, CO2 0.3 to 0.8%, CH4 0.1 to 0.3%)?
+- S2 (instrument nuisance): is H2/H2O higher in closed-source plume passes (E14, E17, E18) than in the open-source
+  E21 pass, as expected if ice grains make H2 on the titanium walls?
+- S3: which other species (Section 4 list) are needed to fit the plume spectrum?
+- S4: what methanogenesis affinity follows from the S1 ratios?
+
+## 2. Data (PDS PPI, CO-S-INMS-3-L1A-U-V1.0)
+
+For each flyby, the one-hour L1A file containing closest approach, identified by the TIME_CA column, plus the hour
+before and after if closest approach is within 15 minutes of a file edge.
+
+| ID | Flyby | Date | Mode used |
+|---|---|---|---|
+| T | Titan T5 | 2005-04-16 (DOY 106) | closed source neutral (CSN) |
+| E21 | Enceladus E21 | 2015-10-28 (DOY 301) | open source neutral beam (OSNB) |
+| E14, E17, E18 | Enceladus | 2011-10-01, 2012-03-27, 2012-04-14 | CSN |
+
+## 3. Processing (fixed)
+
+1. Keep rows with DATA_RELIABILITY = 0 and the SOURCE value for the mode above. Counts: C1COUNTS; where C1 > 5e5 in
+   an integration, use C2COUNTS times k, with k the median C1/C2 over rows with 1e3 < C1 < 5e4 in the same file.
+2. Time windows. Plume (or Titan) window: |TIME_CA| <= 60 s for Enceladus; altitude below 1100 km for Titan.
+   Background: 600 <= |TIME_CA| <= 1800 s, same mode. Signal per mass = mean count rate in window minus background.
+3. Mass spectrum: masses 1 to 99 (unit resolution) from every complete mass scan in the window.
+4. Species and cracking patterns: the flight calibration table (OS rows for E21, CS rows for the others, 70 eV) where
+   a species is present; otherwise the NIST WebBook 70 eV spectra fetched on 2027-01-02 and saved in this folder.
+   Sensitivity for a species not in the table = table N2 sensitivity for that source times the ratio of total
+   electron-impact ionisation cross sections at 70 eV (species over N2), with a stated 30% systematic.
+5. Fit: non-negative least squares of the signal spectrum (masses 1 to 60) against the species patterns.
+   Base set: H2O, CO2, CH4, NH3, H2, CO, N2, HCN, C2H2, C2H4, C2H6. Titan set: N2, CH4, H2, Ar, HCN, C2H2, C2H4, C2H6.
+6. Uncertainty: bootstrap over complete mass scans (1,000 resamples).
+7. Extra species (S3): add each of CH3OH, H2CO, C3H6, H2S, O2, PH3, CH3SH, DMS, CH3COOH one at a time to the base set.
+   A species is "needed" if (a) the fit improves by delta BIC > 10 and (b) its abundance is above 3 bootstrap sigma.
+   Nine species are tested, so a species that passes (a) and (b) is also reported with the look-elsewhere caveat.
+8. Mixing ratios: abundance divided by sensitivity, normalised to H2O (Enceladus) or N2 (Titan).
+
+## 4. Pass and fail rules
+
+- S0 passes if Titan CH4/N2 at the lowest altitudes is between 1% and 4%, and H2/N2 is between 0.1% and 1%. If S0
+  fails, S1 to S4 are still run but reported as uncalibrated.
+- S1 reports the three ratios with bootstrap ranges. Agreement with Waite 2017 means each range overlaps theirs.
+- S2: H2/H2O (CSN) divided by H2/H2O (E21 OSNB), with bootstrap range. A ratio above 2 confirms a wall-made H2 term.
+- S4: affinity A = -dG for CO2 + 4 H2 -> CH4 + 2 H2O, computed with the Waite 2017 ocean assumptions (273 to 363 K,
+  pH 9 to 11), reported as a range. This is a habitability number. It is not evidence for or against life.
+
+## 5. What this test cannot do
+
+It cannot separate biological from abiotic CH4: the abiotic-versus-biotic model comparison needs the Affholder et al.
+2021 model. If that code is public and runs, the S1 ratios go into it unchanged and the result is reported;
+otherwise that step is reported as not done. INMS cannot measure isotopes at the precision needed.
+
+## 6. Changes
+
+Any change after this commit is added as a dated amendment below, with the reason, before the affected step runs.

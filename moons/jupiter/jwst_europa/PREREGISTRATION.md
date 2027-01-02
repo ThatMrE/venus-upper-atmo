@@ -1,0 +1,59 @@
+# Pre-registered test: Europa surface organics and plume water in JWST NIRSpec, with Io, Ganymede, Callisto and Enceladus as controls
+
+Written 2027-01-02, before any JWST spectrum was downloaded or viewed. Only MAST metadata (programme IDs,
+observation IDs, dates, gratings, exposure times, file sizes) had been looked at. This file is committed and pushed
+before the download starts.
+
+## 1. Data (MAST, all public, calibration level 3 combined cubes `*_s3d.fits`)
+
+| Target | Programme / observation | Date | Gratings |
+|---|---|---|---|
+| Europa | 1250 o002 | 2022-11-23 | G235H, G395H |
+| Enceladus | 1250 o006 | 2022-11-09 | G235H, G395H |
+| Io | 1373 o016 (G140H), o024 (G395H) | 2022-11-15 | G140H, G395H |
+| Ganymede | 1373 o019 | 2022-08-07 | G395H |
+| Callisto | 2060 o002 | 2022-11-25 | G395H |
+
+## 2. Shared band statistic
+
+For a feature at centre l0 (microns) in a spectrum:
+1. Recipes: half-width h in {0.010, 0.020} microns and polynomial order k in {1, 2, 3} (6 recipes).
+2. Fit the polynomial over l0 +/- 0.12 microns, excluding |l - l0| < h and the masks, subtract it.
+3. SNR = s * mean(residual within h) / (rms of fitted residuals / sqrt(N within h)), with s = -1 for an absorption
+   feature and +1 for emission. T(l0) = max over recipes.
+4. Surrogates: the same T at centres every 0.005 microns over the grating range, excluding masks and keeping only
+   centres whose whole window is in the band. p = (1 + #{T_surrogate >= T(l0)}) / (1 + N_surrogates).
+5. Masks (+/- 0.06 microns): 3.10 (water ice), 3.50 (H2O2), 4.27 (CO2), 4.38 (13CO2), 4.07 (SO2 on Io), the detector
+   gap, every test feature, and any spectral element flagged NaN.
+6. Threshold: a feature passes if p < 0.01 / (number of features in that test).
+7. Injection: add a Gaussian feature (sigma = h/2) of known depth at 50 surrogate centres, rerun, and report the
+   depth recovered at p < 0.01 in 50% of cases as the upper limit.
+
+## 3. Tests
+
+- J0a (control): Io SO 1.707 micron emission in the G140H disk spectrum. Must pass.
+- J0b (control): Io SO2 4.07 micron absorption in the G395H disk spectrum (run with that mask lifted). Must pass.
+- J0c (control): Europa CO2 4.27 micron absorption in the disk spectrum (mask lifted). Must pass.
+- J1 (Europa organics): regions defined from the CO2 control: the 25% of on-disk spaxels with the deepest 4.27
+  micron band ("CO2-rich") and the 25% with the shallowest ("CO2-poor"). Spaxels with under 50% of the median disk
+  flux are off-disk. Test spectrum: CO2-rich sum divided by CO2-poor sum. Features: aromatic C-H 3.29, aliphatic C-H
+  3.38 and 3.42, nitrile 4.44, CO 4.67, OCS 4.93 microns (6 features; threshold p < 0.00167), all as absorption.
+- J1 controls: the same six features, same split, on Ganymede and Callisto (using their own CO2 maps), and the same
+  six on the Io G395H disk spectrum. The count of passes on the controls is the empirical false-positive rate.
+  A Europa pass that also passes on any control is reported as not specific to Europa.
+- J2a (control): Enceladus off-disk H2O. Spectrum: sum of spaxels more than 3 spaxels from the disk centroid.
+  Statistic: least-squares amplitude of the H2O nu3 emission template (below) plus a cubic continuum over
+  2.60 to 2.80 microns, divided by its standard error; surrogates: the template shifted to centres over 1.75 to 2.55
+  and 2.85 to 3.10 microns in 0.002 micron steps. Must pass at p < 0.01.
+- Template: the J2a residual spectrum itself (after the cubic), smoothed over 2 spectral elements. If J2a fails,
+  a PSG fluorescence model at the Enceladus geometry is used instead and the change is recorded.
+- J2b (Europa plume): the same statistic on Europa's off-disk spectrum (spaxels more than 1.2 disk radii from the
+  centroid), with the template Doppler-shifted to Europa's geocentric range rate. Limit on the production rate:
+  Q_Eur = Q_Enc x (F_Eur / F_Enc) x (rho_Enc / rho_Eur) x (r_h,Eur / r_h,Enc)^2 x (Delta_Eur / Delta_Enc)^2,
+  with F the 3-sigma template-amplitude limit (Europa) and measured amplitude (Enceladus), rho the aperture's mean
+  projected radius in km, r_h and Delta from JPL Horizons, and Q_Enc = 300 kg/s (Villanueva et al. 2023). This
+  assumes the same outflow speed and a radially expanding gas.
+
+## 4. Changes
+
+Any change after this commit is added as a dated amendment below, with the reason, before the affected step runs.
