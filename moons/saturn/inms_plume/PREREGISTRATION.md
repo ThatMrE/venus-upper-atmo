@@ -63,3 +63,12 @@ otherwise that step is reported as not done. INMS cannot measure isotopes at the
 ## 6. Changes
 
 Any change after this commit is added as a dated amendment below, with the reason, before the affected step runs.
+
+### Amendment 1 (2027-01-02, before any fit was run; the downloads were in progress and no data file had been opened)
+
+1. The NIST database has no orbital constants for HCN, CH3OH, H2CO, PH3, CH3SH, DMS or CH3COOH. For these species the
+   sensitivity is set equal to the H2O sensitivity, with a factor-2 systematic on their mixing ratios. This does not
+   change whether a species is "needed" (Section 3 step 7), only its ratio.
+2. HCN is in the calibration table for the closed source only. For the open source (E21) its sensitivity is the
+   closed-source value times the open/closed N2 sensitivity ratio at 70 eV (3.09e-4 / 6.29e-4).
+3. The computed cross sections are saved in `xs70.json`.
