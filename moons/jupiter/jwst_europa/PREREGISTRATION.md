@@ -83,3 +83,32 @@ geocentric distance, so those factors leave the J2b formula. The fitted amplitud
 the aperture's angular size at fixed Q and geometry. The limit is therefore
 Q_Eur = 300 kg/s x (F_Eur / F_Enc) x (theta_Enc / theta_Eur), with F the fitted amplitudes (Europa: the 3-sigma
 limit of Amendment 1.3) and theta the mean angular radius (arcsec) of each off-disk aperture.
+
+### Amendment 3 (2027-01-02): a new band test, registered after the first one failed its controls
+
+**What I had seen.** All first-run results (J0a p = 0.76, J0b p = 0.18, J0c p = 0.26; J1 with the 3.38 micron
+masking artifact; 10%-deep injected bands recovered 10% of the time), and one labelled post-hoc check (CO2 with
+comparison positions restricted to 3.7 to 5.2 micron: p = 0.20). The first J1 result stays on record as failed.
+This amendment replaces the band statistic for a second run. It does not change J2.
+
+**Changes.**
+1. *Solar division.* Each disk spectrum is divided by a PSG model of sunlight reflected from a surface of constant
+   albedo (no atmosphere, no gas), at the target's date and geometry from `horizons.json`, at the grating's resolving
+   power (2700). This removes solar lines with the right Doppler shift. If PSG will not run that model, the fallback
+   is PSG's stellar spectrum shifted by the Horizons velocities. The J1 ratio spectra are divided too (the solar term
+   cancels in a ratio, so this changes them only through rounding).
+2. *Statistic.* At centre l0: fit the points within +/-0.06 micron by a quadratic continuum plus one Gaussian at l0
+   with fixed FWHM w in {0.010, 0.020} micron. T = amplitude / its standard error (residual scatter), signed so that
+   the expected sign (absorption or emission) is positive; take the larger T over the two widths.
+3. *Masks.* Other listed features and gaps are masked by +/-0.03 micron (not 0.06). A centre with fewer than 30
+   unmasked points in its window is "not testable": no T is computed and, if it is a test band, it is reported as
+   not testable.
+4. *Comparison positions.* Every 0.005 micron across the grating, excluding +/-0.03 of masks and test bands and
+   windows that touch a gap. p = (1 + number of positions with T >= T0) / (1 + number of positions).
+5. *Controls.* Same three as before (J0a Io SO 1.707 emission, G140H; J0b Io SO2 4.07; J0c Europa CO2 4.27); each
+   must give p < 0.01. Also, on the Europa J1 ratio spectrum, a 5%-deep injected band (FWHM 0.010) must be recovered
+   at p < 0.01 in at least half of 50 injections. If any control fails, J1 is reported as not validated again and
+   the band work stops here.
+6. *J1 rule.* Features, spectra and threshold as before (p < 0.00167). Added: a Europa band counts only if no
+   control body (Ganymede, Callisto, Io) gives p < 0.01 at the same band; otherwise it is reported as a common-mode
+   artifact.

@@ -115,3 +115,42 @@ The Amendment 4 threshold (C2 >= 3) was wrong: C2 records stray counts of 1 to 4
 E18 background window), those stray counts times k (about 2,600) became false signals and gave E18 a reduced
 chi-square near 3,900. New threshold: C1 = 0 and C2 >= 50. Titan's mass-28 rows (C2 about 456) still switch.
 All fits are rerun.
+
+### Amendment 6 (2027-01-02): S5, the life versus non-life model comparison. Written before any S5 number was computed.
+
+Section 5 said the Affholder et al. 2021 comparison runs only if the code is public. It is:
+gitlab.com/antonin.affholder/enceladus_bayesian_methanogenesis, commit 337953ce (27 Jun 2022), MIT licence.
+What I had looked at before writing this: the README, the licence, the start of `likelihoods.py`, the prior
+bounds files, the header rows of the tables, the observation box file, and the count of each model label in the
+tables. No fit or classification has been run.
+
+**Inputs.** Only the plain-text simulation tables are used: `data/hydrothermal_methane/total_table.csv`
+(their standard scenario, 40,000 simulations) and `data/higher_methane/total_table.csv` (their scenario with more
+hydrothermal CH4). Each row has log10 R1 (H2:CH4), log10 FH2 and log10 FCH4 (escape fluxes, mol/yr) and one label:
+uninhabitable (abiotic, conditions not habitable), habitable (abiotic, habitable but empty) or inhabited
+(methanogens present). Their code is not run and their pickled `.npy` files are not loaded.
+
+**Observation boxes.**
+- Theirs (control): `data/observations/observations.csv`, R1 1.33 to 14, FH2 2.52e9 to 8.83e9, FCH4 6.31e8 to 1.89e9.
+- Ours: R1 from H2/H2O (E21 open source, 16th to 84th percentile) and CH4/H2O (E21 closed source): lower bound =
+  H2 p16 / CH4 p84, upper bound = H2 p84 / CH4 p16. Fluxes = mixing ratio x 6.3072e11 mol/yr, the water flux that
+  their box implies (every bound of their box divided by the matching Waite 2017 ratio gives this number).
+
+**Methods.**
+1. ABC rejection: count the simulations of each label inside the box in all three variables.
+   P(label | data) = n_in(label) / n_in(all). The priors are already built into the simulations
+   (P(inhabited | habitable) = 0.5).
+2. ABC random forest: `RandomForestClassifier(n_estimators=500, random_state=20270102, oob_score=True)` on the three
+   log variables of all rows; report the class probabilities at the box centre (mean of the log bounds) and the
+   out-of-bag accuracy.
+If a box holds fewer than 20 simulations, method 1 is reported as "box outside the simulated range" and only
+method 2 is used.
+
+**S5a control.** With their box and the standard scenario, method 1 must give P(inhabited) larger than both abiotic
+labels (the paper's result: abiotic-only hydrothermal activity is rejected). If it does not, the reuse is not
+validated and S5b is not interpreted.
+
+**S5b test.** Our box, both scenarios, both methods. Wording fixed in advance: if P(inhabited) > 0.5 in the
+standard scenario, "the reanalysed ratios favour the methanogen model, as the paper found"; if it is below 0.5,
+"the reanalysed ratios no longer favour methanogens". In both cases the note states that this is a model
+comparison under the authors' assumptions, not a detection of life.
