@@ -2,7 +2,10 @@
 Bayes factors for the extra species, and null and injection simulations for propene.
 
 Usage:
-  python3 -I 05_posterior.py <inms_data_dir> <out.json>
+  python3 -I 05_posterior.py <inms_data_dir> <out.json> [--iso] [--titan-only]
+
+--iso: S6b (Amendment 9), add the calibration-table isotopologue rows of the base species.
+--titan-only: run only the Titan control (S6b runs it first as a gate).
 
 The spectra, errors and patterns come from 01_fit.py itself: its source is run up to the base NNLS fit,
 so the processing is identical. The script stops if it does not reproduce chi2_base in results/*_csn.json.
@@ -14,11 +17,14 @@ import dynesty
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA, OUT = sys.argv[1], sys.argv[2]
+ISO, TITAN_ONLY = '--iso' in sys.argv, '--titan-only' in sys.argv
 FLYBYS = {'T': '20051061', 'E14': '20112741', 'E17': '20120871', 'E18': '20121051', 'E21': '20153011'}
 ENC = ['E14', 'E17', 'E18', 'E21']
 R_BASE = {'H2': 0.2, 'CO2': 0.05, 'CO': 0.05, 'CH4': 0.02, 'NH3': 0.02, 'N2': 0.02,
           'HCN': 0.01, 'C2H2': 0.01, 'C2H4': 0.01, 'C2H6': 0.01, 'Ar': 0.01}
 R_TITAN = {'CH4': 0.1, 'H2': 0.05}
+R_BASE.update({'N2(ISO)': 0.05, 'CH4(ISO)': 0.01, 'CO(iso)': 0.01, 'Ar(iso)': 0.01})   # Amendment 9
+ISO_OF = {'N2': 'N2(ISO)', 'CH4': 'CH4(ISO)', 'CO': 'CO(iso)', 'Ar': 'Ar(iso)'}
 N_NULL, N_INJ, SEED = 40, 20, 20270102
 SAMPLE = 'rslice'   # Amendment 8
 
@@ -43,6 +49,33 @@ def build(flyby):
     return dict(y=g['y0'][use], sig=g['sig0'][use], pats=pats, sens=sens, ref=REF,
                 base=list(g['BASE']), extra=list(g['EXTRA']), a_ref=float(g['a0'][g['BASE'].index(REF)]),
                 masses=[int(m) for m in g['MASSES'][use]], files=[os.path.basename(f) for f in files])
+
+
+def add_isotopologues(d):
+    """Amendment 9: calibration-table isotopologue rows (closed source, 70 eV, primary), built as in 01_fit.species()."""
+    import csv
+    rows = list(csv.reader(open(os.path.join(HERE, '2004001_CAL_01.CSV'))))
+    hdr = rows[0]
+    masses_all = np.arange(1, 61); use = np.isin(masses_all, d['masses'])
+    for r in rows[1:]:
+        c = dict(zip(hdr, r))
+        if c['Source'] != 'CS' or c['El_En'] != '70' or c['Filament'] != 'Primary':
+            continue
+        name = c['Formula'].strip()
+        parent = [p for p, i in ISO_OF.items() if i == name]
+        if not parent or parent[0] not in d['base']:
+            continue
+        pat = {}
+        for k in range(1, 40):
+            m, fr = c.get(f'Mass_{k}', ''), c.get(f'Frac_{k}', '')
+            if m and fr:
+                pat[int(float(m))] = float(fr)
+        v = np.array([pat.get(int(m), 0.0) for m in masses_all])
+        fmaj = pat.get(int(float(c['MajPk'])), 0) / v.sum()
+        d['pats'][name] = (v / v.sum())[use]
+        d['sens'][name] = float(c['Sens']) / fmaj
+        d['base'].append(name)
+    return d
 
 
 D = {}
@@ -112,10 +145,23 @@ def perturbed(fb, rng, sd=0.2):
 
 
 def main():
-    for fb in FLYBYS:
+    for fb in (['T'] if TITAN_ONLY else FLYBYS):
         D[fb] = build(fb)
+        if ISO:
+            add_isotopologues(D[fb])
         print(fb, 'spectrum rebuilt, chi2 reproduced; files', D[fb]['files'], flush=True)
     res = dict(spectra={fb: dict(files=D[fb]['files'], masses=D[fb]['masses']) for fb in D})
+    if TITAN_ONLY:
+        r = run(('T', None, None, None, SEED))
+        t = r['post']
+        r['C1_titan'] = dict(CH4_N2=t['CH4'], H2_N2=t['H2'],
+                             passed=bool(0.01 <= t['CH4'][1] <= 0.04 and 0.001 <= t['H2'][1] <= 0.01))
+        if 'N2(ISO)' in t:
+            r['14N_15N'] = [2 / x if x > 0 else None for x in t['N2(ISO)'][::-1]]
+        r['species'] = D['T']['base']
+        json.dump(r, open(OUT, 'w'), indent=1, default=float)
+        print(json.dumps({k: r[k] for k in ('C1_titan', 'log10f', 'species')} | {'14N_15N': r.get('14N_15N')}), flush=True)
+        return
     with Pool(4) as pool:
         # 1. real data
         jobs = [('T', None, None, None, SEED)]
