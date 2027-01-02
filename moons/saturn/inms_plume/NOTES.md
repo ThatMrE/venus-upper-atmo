@@ -2,7 +2,7 @@
 
 Rules: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed 2027-01-02 before any science file was downloaded,
 with five dated amendments (each explains what had been seen and why the rule changed). Code: `01_fit.py` (fits),
-`02_affinity.py` (S4), `03_figure.py`. Numbers: `results/*.json`. Data: PDS PPI CO-S-INMS-3-L1A-U-V1.0.
+`02_affinity.py` (S4), `03_figure.py`, `04_model_comparison.py` (S5). Numbers: `results/*.json`. Data: PDS PPI CO-S-INMS-3-L1A-U-V1.0.
 
 ![INMS results](inms_plume.png)
 
@@ -17,6 +17,9 @@ with five dated amendments (each explains what had been seen and why the rule ch
 | S2 wall-made H2 | closed/open H2 ratio in the same flyby: 6.2 (about 3 to 13) | Confirmed (rule: above 2) |
 | S3 extra species | propene (C3H6) passes on E14 only (delta BIC 16, 4.2 sigma); delta BIC above 10 but under 3 sigma on E21 and E18; nothing else passes on any flyby | Tentative propene; no PH3, H2S, DMS, CH3SH, acetic acid, methanol or formaldehyde |
 | S4 methanogenesis affinity | 47 to 126 kJ/mol | Same as Waite 2017 (50 to 120) |
+| S5a model comparison control (their data, standard scenario) | 165 of 165 matching simulations are "inhabited" | Pass: reproduces Affholder et al. 2021 |
+| S5b model comparison, our E21 ratios, standard scenario | 38 of 38 matching simulations are "inhabited"; random forest 1.00 | Favours the methanogen model, as the paper found |
+| S5b model comparison, our E21 ratios, higher hydrothermal CH4 | 58 of 94 inhabited (0.62), 30 habitable but empty, 6 uninhabitable; random forest 0.72 | Still favours methanogens, but abiotic models now match a third of the time |
 
 Ranges are 16th to 84th percentiles of 1,000 bootstrap resamples over mass scans.
 
@@ -29,8 +32,16 @@ Ranges are 16th to 84th percentiles of 1,000 bootstrap resamples over mass scans
    wall chemistry. This is why Waite 2017 used the open source, and it is now a measured nuisance term.
 3. The energy is there; the test for life is not. The affinity for methanogenesis stays at about 50 to 120 kJ/mol.
    That says microbes like Earth's methanogens could live on this chemistry. It says nothing about whether they do:
-   the abiotic-versus-biotic model comparison (Affholder et al. 2021) was not run in this session, as Section 5 of
-   the pre-registration allows.
+   the model comparison below asks the next question.
+5. The model comparison (S5, Amendment 6) reuses the simulation tables of
+   [Affholder et al. 2021](https://doi.org/10.1038/s41550-021-01372-6) (code: gitlab.com/antonin.affholder/enceladus_bayesian_methanogenesis,
+   MIT licence; only its plain-text tables were read, its code was not run). Our ratios narrow the H2:CH4 range to
+   2.1 to 7.5 (theirs 1.3 to 14) and put both escape fluxes higher. Under the authors' standard assumptions every
+   simulation that matches comes from the methanogen model, so the reanalysis keeps their conclusion. Under their
+   "more hydrothermal methane" assumption, abiotic models match 38% of the time. So the answer rests on how much
+   methane rock-water chemistry can make on its own, which nobody has measured for Enceladus. This is a model
+   comparison under the authors' assumptions, with P(inhabited | habitable) = 0.5 built in. It is not a detection
+   of life.
 4. Propene is the one tentative extra. It is needed on one of four flybys at the pre-registered bar and close on
    two more. Peter et al. 2024 also reported C3H6. Nine species were tried, so one pass is what chance gives about
    once in several tries; treat it as a lead, not a detection.

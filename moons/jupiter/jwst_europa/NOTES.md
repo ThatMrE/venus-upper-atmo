@@ -33,6 +33,30 @@ models: `psg_*.txt`. Data: MAST programmes 1250, 1373 and 2060 (level-3 cubes).
    micron, the polynomial fits the noise exactly, and the statistic divides by almost zero. Without the control
    moons this would have looked like an aliphatic C-H detection on Europa at p = 0.005.
 
+## Second try at the band test (Amendment 3, registered and pushed before the rerun)
+
+Changes: spectra divided by a PSG model of reflected sunlight at each moon's geometry (`psg_sun/`), a quadratic
+plus fixed-width Gaussian statistic, masks cut to +/-0.03 micron, and a 30-point minimum. Code: `03_band_v2.py`.
+Numbers: `results/band_v2.json`.
+
+| Check | Result | Verdict |
+|---|---|---|
+| J0a Io SO 1.707 micron | p = 0.81 | Fail |
+| J0b Io SO2 4.07 micron | p = 0.94 | Fail |
+| J0c Europa CO2 4.27 micron | p = 0.16 | Fail |
+| J0d 5%-deep injected bands on the Europa ratio spectrum | 98% recovered | Pass |
+| 3.38 micron artifact | gone (p = 0.47 to 0.84 on all four moons) | Fixed |
+
+The controls failed again, so J1 is not validated and, as registered, the band work stops here. For the record, no
+Europa band reached p < 0.00167 (lowest: 3.29 micron, p = 0.019, with Ganymede at p = 0.035 at the same place).
+
+Why, from one after-the-fact look (not a test): Europa's CO2 band is real and about 14% deep in the disk spectrum,
+but it is about 0.05 micron wide on a sloping continuum, so a +/-0.06 micron quadratic absorbs most of it. And 15% of
+all comparison positions score as high as CO2, led by 3.0 to 3.2 micron, where the real structure of water ice looks
+like narrow bands. The test finds narrow injected bands well; it cannot tell a broad known band from ice structure.
+A third version would need lab band shapes as templates and would leave the 2.9 to 3.7 micron ice band out of the
+comparison positions. That would be a new registration, and it is not done here.
+
 ## Limits and next step
 
 - J2b assumes the same outflow speed as Enceladus and radial expansion, and uses Q_Enc = 300 kg/s

@@ -1,0 +1,109 @@
+{
+ "boxes": {
+  "theirs": {
+   "R1": [
+    1.3333333333333337,
+    13.999999999999998
+   ],
+   "FH2": [
+    2522880000.0,
+    8830080000.0
+   ],
+   "FCH4": [
+    630720000.0,
+    1892160000.0
+   ]
+  },
+  "ours": {
+   "R1": [
+    2.071810021968893,
+    7.472436985242054
+   ],
+   "FH2": [
+    6503306802.426338,
+    10854558282.662764
+   ],
+   "FCH4": [
+    1452612889.7574306,
+    3138949388.9242234
+   ]
+  }
+ },
+ "standard_theirs": {
+  "n_inside": {
+   "uninhabitable": 0,
+   "habitable": 0,
+   "inhabited": 165
+  },
+  "n_total_inside": 165,
+  "rejection": {
+   "uninhabitable": 0.0,
+   "habitable": 0.0,
+   "inhabited": 1.0
+  },
+  "random_forest": {
+   "uninhabitable": 0.0,
+   "habitable": 0.0,
+   "inhabited": 1.0
+  },
+  "oob_accuracy": 0.92015
+ },
+ "standard_ours": {
+  "n_inside": {
+   "uninhabitable": 0,
+   "habitable": 0,
+   "inhabited": 38
+  },
+  "n_total_inside": 38,
+  "rejection": {
+   "uninhabitable": 0.0,
+   "habitable": 0.0,
+   "inhabited": 1.0
+  },
+  "random_forest": {
+   "uninhabitable": 0.0,
+   "habitable": 0.0,
+   "inhabited": 1.0
+  },
+  "oob_accuracy": 0.92015
+ },
+ "higher_methane_theirs": {
+  "n_inside": {
+   "uninhabitable": 15,
+   "habitable": 95,
+   "inhabited": 227
+  },
+  "n_total_inside": 337,
+  "rejection": {
+   "uninhabitable": 0.04451038575667656,
+   "habitable": 0.2818991097922849,
+   "inhabited": 0.6735905044510386
+  },
+  "random_forest": {
+   "uninhabitable": 0.0,
+   "habitable": 0.042,
+   "inhabited": 0.958
+  },
+  "oob_accuracy": 0.898075
+ },
+ "higher_methane_ours": {
+  "n_inside": {
+   "uninhabitable": 6,
+   "habitable": 30,
+   "inhabited": 58
+  },
+  "n_total_inside": 94,
+  "rejection": {
+   "uninhabitable": 0.06382978723404255,
+   "habitable": 0.3191489361702128,
+   "inhabited": 0.6170212765957447
+  },
+  "random_forest": {
+   "uninhabitable": 0.0,
+   "habitable": 0.278,
+   "inhabited": 0.722
+  },
+  "oob_accuracy": 0.898075
+ },
+ "S5a_control_pass": true
+}

@@ -15,9 +15,10 @@ This folder extends the Venus method to the plumes and thin atmospheres of the m
 | Enceladus plume H2, CO2, CH4 (Cassini INMS, E21) | 1.34%, 0.26%, 0.33% of H2O: all overlap Waite et al. 2017 |
 | Instrument-made H2 | Closed source reads about 6 times the open-source H2 in the same pass |
 | Methanogenesis affinity | 47 to 126 kJ/mol: energy for life, not evidence of it |
+| Methanogen vs abiotic models (Affholder et al. 2021 tables) | Our ratios still favour methanogens (38 of 38 matches); with more rock-made methane allowed, 62% |
 | Enceladus plume water (JWST control) | Pass: SNR 19 |
 | Europa plume water (JWST, 23 Nov 2022) | Not seen: below about 130 kg/s |
-| Europa surface organics (JWST bands) | No result: the band test failed its CO2 and SO2 controls |
+| Europa surface organics (JWST bands) | No result: two versions of the band test both failed their CO2 and SO2 controls |
 
 Details: [`saturn/inms_plume/NOTES.md`](saturn/inms_plume/NOTES.md) and [`jupiter/jwst_europa/NOTES.md`](jupiter/jwst_europa/NOTES.md).
 
