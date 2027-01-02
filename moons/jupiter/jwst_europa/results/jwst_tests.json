@@ -1,0 +1,542 @@
+{
+ "J0a_Io_SO_1.707": {
+  "l0": 1.707,
+  "T": -3.3384609875834306,
+  "p": 0.7589285714285714,
+  "n_surrogates": 111,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "limit_depth": null
+  },
+  "target": "Io",
+  "grating": "g140h",
+  "sign": "emission",
+  "gaps": []
+ },
+ "J0b_Io_SO2_4.07": {
+  "l0": 4.07,
+  "T": 7.620525667738583,
+  "p": 0.1757188498402556,
+  "n_surrogates": 312,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J0c_Europa_CO2_4.27": {
+  "l0": 4.27,
+  "T": 6.291591184190876,
+  "p": 0.26409495548961426,
+  "n_surrogates": 336,
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Europa_split": {
+  "n_on": 73,
+  "n_rich": 19,
+  "n_poor": 19,
+  "depth_rich": 0.17338088430737975,
+  "depth_poor": 0.0894422084281199
+ },
+ "J1_Europa_3.29": {
+  "l0": 3.29,
+  "T": 5.252088564405954,
+  "p": 0.2756756756756757,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Europa_3.38": {
+  "l0": 3.38,
+  "T": 3519.541176984282,
+  "p": 0.005405405405405406,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Europa_3.42": {
+  "l0": 3.42,
+  "T": -Infinity,
+  "p": 1.0,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Europa_4.44": {
+  "l0": 4.44,
+  "T": 5.764784704883433,
+  "p": 0.25405405405405407,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Europa_4.67": {
+  "l0": 4.67,
+  "T": 9.43127653447068,
+  "p": 0.16216216216216217,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Europa_4.93": {
+  "l0": 4.93,
+  "T": -0.39876929285817164,
+  "p": 0.772972972972973,
+  "n_surrogates": 184,
+  "injection": {
+   "depths": [
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "recovered_fraction": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.08,
+    0.1
+   ],
+   "limit_depth": null
+  },
+  "target": "Europa",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.0793023847800205,
+    4.120532384753458
+   ]
+  ]
+ },
+ "J1_Ganymede_split": {
+  "n_on": 205,
+  "n_rich": 52,
+  "n_poor": 52,
+  "depth_rich": 0.14224513365304747,
+  "depth_poor": 0.10806215094044286
+ },
+ "J1_Ganymede_3.29": {
+  "l0": 3.29,
+  "T": 24.64802273049353,
+  "p": 0.058823529411764705,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Ganymede_3.38": {
+  "l0": 3.38,
+  "T": 166.6302344365375,
+  "p": 0.0053475935828877,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Ganymede_3.42": {
+  "l0": 3.42,
+  "T": -Infinity,
+  "p": 1.0,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Ganymede_4.44": {
+  "l0": 4.44,
+  "T": -3.6148968117397984,
+  "p": 0.9572192513368984,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Ganymede_4.67": {
+  "l0": 4.67,
+  "T": 17.37961790009097,
+  "p": 0.0855614973262032,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Ganymede_4.93": {
+  "l0": 4.93,
+  "T": 5.853802374007453,
+  "p": 0.3422459893048128,
+  "n_surrogates": 186,
+  "target": "Ganymede",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.088612384774023,
+    4.107897384761599
+   ]
+  ]
+ },
+ "J1_Callisto_split": {
+  "n_on": 166,
+  "n_rich": 42,
+  "n_poor": 42,
+  "depth_rich": 0.1481795698030528,
+  "depth_poor": 0.12581552480894742
+ },
+ "J1_Callisto_3.29": {
+  "l0": 3.29,
+  "T": 0.4982489939613373,
+  "p": 0.7903225806451613,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Callisto_3.38": {
+  "l0": 3.38,
+  "T": 8288.125623653648,
+  "p": 0.005376344086021506,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Callisto_3.42": {
+  "l0": 3.42,
+  "T": -Infinity,
+  "p": 1.0,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Callisto_4.44": {
+  "l0": 4.44,
+  "T": 6.87227635365357,
+  "p": 0.1774193548387097,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Callisto_4.67": {
+  "l0": 4.67,
+  "T": 1.8198036922634735,
+  "p": 0.6666666666666666,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Callisto_4.93": {
+  "l0": 4.93,
+  "T": 0.20357929924296003,
+  "p": 0.8172043010752689,
+  "n_surrogates": 185,
+  "target": "Callisto",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": [
+   [
+    4.084622384776593,
+    4.106567384762456
+   ]
+  ]
+ },
+ "J1_Io_3.29": {
+  "l0": 3.29,
+  "T": -2.0630632512487046,
+  "p": 0.8625592417061612,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Io_3.38": {
+  "l0": 3.38,
+  "T": 9435.424898908555,
+  "p": 0.004739336492890996,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Io_3.42": {
+  "l0": 3.42,
+  "T": -Infinity,
+  "p": 1.0,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Io_4.44": {
+  "l0": 4.44,
+  "T": 16.144912910677792,
+  "p": 0.18009478672985782,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Io_4.67": {
+  "l0": 4.67,
+  "T": 1.329399859936828,
+  "p": 0.7061611374407583,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J1_Io_4.93": {
+  "l0": 4.93,
+  "T": 1.120563077949824,
+  "p": 0.7109004739336493,
+  "n_surrogates": 210,
+  "target": "Io",
+  "grating": "g395h",
+  "sign": "absorption",
+  "gaps": []
+ },
+ "J2a_Enceladus_H2O": {
+  "amp": 13719703269.32656,
+  "err": 712840132.4169099,
+  "snr": 19.246535997923427,
+  "p": 0.002347417840375587,
+  "n_surrogates": 425,
+  "sur_sd": 1.6285033673941467,
+  "n_spaxels": 1414
+ },
+ "J2b_Europa_H2O": {
+  "amp": -873677690.4689119,
+  "err": 1021683929.1072959,
+  "snr": -0.8551350036721185,
+  "p": 0.6173708920187794,
+  "n_surrogates": 425,
+  "sur_sd": 2.0396396861199526,
+  "n_spaxels": 1326
+ },
+ "J2b_limit": {
+  "Q_limit_kg_s": 131.48778569041247,
+  "theta_enc_arcsec": 1.4780219927974407,
+  "theta_eur_arcsec": 1.5366087123104337,
+  "F_enc": 13719703269.32656,
+  "F_eur_3sigma": 6251601265.434614,
+  "formula": "Q_Eur = 300 kg/s x (F_Eur,3sigma / F_Enc) x (theta_Enc / theta_Eur)"
+ }
+}
